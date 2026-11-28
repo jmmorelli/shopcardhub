@@ -7864,6 +7864,359 @@
     },
     "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
    }
+  },
+  {
+   "day": "2026-11-27",
+   "generatedAt": "2026-11-28T17:14:30.311Z",
+   "sessions28": 1869,
+   "keyEvents28": 143,
+   "blendedKeyEventRate28": 4.17,
+   "blendedKeyEventRate7": 4.33,
+   "sessions7": 323,
+   "keyEvents7": 25,
+   "organicKeyEventRate28": 18.29,
+   "organicKeyEventRate7": 15,
+   "organicSessions28": 175,
+   "directSessions28": 1543,
+   "directAvgSessionDurationSec28": 7,
+   "returningUsers28": 25,
+   "returningShare28": 1.37,
+   "returningShare7": 0.94,
+   "clicks7": 25,
+   "buystripClicks7": 2,
+   "buyboxClicks7": 0,
+   "trackCardFromPage7": 0,
+   "newsletterSignup7": 0,
+   "signupSubmit7": 0,
+   "signupView7": 78,
+   "searchHits7": 0,
+   "searchMisses7": 0,
+   "searchMissTerms28": [],
+   "searchMissTermsNote": "no search_miss event with a search_term yet (sent since Nov 28, Q-088)",
+   "boxSort7": 0,
+   "boxFilter7": 8,
+   "boxProfile7": 0,
+   "keyEventsYesterday": 1,
+   "sessionsYesterday": 65,
+   "topCountry7": "Singapore",
+   "nonUSTopCountry7": {
+    "country": "Singapore",
+    "activeUsers": 174,
+    "sessions": 173,
+    "keyEvents": 0,
+    "averageSessionDuration": 0.43233249132947976
+   },
+   "bots": {
+    "rule": "avg session < 2s over >= 10 sessions, OR 0 key events + avg < 10s over >= 30 sessions; 7d, by country",
+    "suspects": [
+     {
+      "country": "Singapore",
+      "sessions": 173,
+      "keyEvents": 0,
+      "avgSessionSec": 0.432
+     }
+    ],
+    "botSessions7": 173,
+    "botShare7": 52.91,
+    "cleanSessions7": 154,
+    "cleanKeyEvents7": 25,
+    "cleanKeyEventsPerSession7": 16.23,
+    "rawKeyEventsPerSession7": 7.65
+   },
+   "retentionSplit28": {
+    "surfaces": {
+     "views": 354,
+     "returningViews": 123,
+     "keyEvents": 22,
+     "landings": 237,
+     "returningLandings": 24,
+     "views7": 66,
+     "engagementSec7": 404,
+     "returningViewShare": 34.75,
+     "returningLandingShare": 10.13,
+     "engagementSecPerView7": 6.1,
+     "keyEventsPer100Views": 6.21
+    },
+    "guides": {
+     "views": 1810,
+     "returningViews": 34,
+     "keyEvents": 121,
+     "landings": 1634,
+     "returningLandings": 25,
+     "views7": 344,
+     "engagementSec7": 1386,
+     "returningViewShare": 1.88,
+     "returningLandingShare": 1.53,
+     "engagementSecPerView7": 4,
+     "keyEventsPer100Views": 6.69
+    },
+    "rule": "surfaces = / · /indices · *-index · /watchlist · /bowman-bangers; guides = every other path; 28d unless noted"
+   },
+   "activeUsers7": 318,
+   "activeUsers28": 1805,
+   "returningUsers7": 3,
+   "cardPageClicks7": 0,
+   "cardPageViews7": 49,
+   "cardPageClicksByEvent7": {},
+   "cardLanding7": {
+    "sessions": 104,
+    "keyEvents": 0,
+    "botSessions": 90,
+    "cleanSessions": 14,
+    "cleanKeyEvents": 0,
+    "cleanCountries": [
+     {
+      "country": "China",
+      "sessions": 12,
+      "keyEvents": 0,
+      "avgSessionSec": 0.142
+     },
+     {
+      "country": "Japan",
+      "sessions": 1,
+      "keyEvents": 0,
+      "avgSessionSec": 0.405
+     },
+     {
+      "country": "Indonesia",
+      "sessions": 1,
+      "keyEvents": 0,
+      "avgSessionSec": 1.083
+     }
+    ],
+    "rule": "landingPage matches /card* (7d, landingCountry7 top 500); bot = country flagged by summary.bots (countries7)"
+   },
+   "cardViews7Clean": 15,
+   "cardViews7Bot": 93,
+   "cardViews7CleanExCN": 3,
+   "cardViews7CleanExCNRule": "cardViews7Clean minus pageCountry7 rows with country \"China\"",
+   "cardViews7Rule": "screenPageViews on pagePath matching /card* (7d, pageCountry7 top 500) minus countries flagged by summary.bots (countries7)",
+   "o66": {
+    "buystripByPage7": [
+     {
+      "page": "/indices",
+      "n": 1
+     },
+     {
+      "page": "/pokemon-jungle-1st-edition-index",
+      "n": 1
+     }
+    ],
+    "buystripByPage28": [
+     {
+      "page": "/pokemon-base-set-1st-edition-index",
+      "n": 2
+     },
+     {
+      "page": "/bowman-chrome-2026-index",
+      "n": 1
+     },
+     {
+      "page": "/indices",
+      "n": 1
+     },
+     {
+      "page": "/lionel-messi-cards",
+      "n": 1
+     },
+     {
+      "page": "/nfl-rookie-cards-2026",
+      "n": 1
+     },
+     {
+      "page": "/pokemon-delta-reign-2026",
+      "n": 1
+     },
+     {
+      "page": "/pokemon-jungle-1st-edition-index",
+      "n": 1
+     }
+    ],
+    "ebayClicksByLanding7": [
+     {
+      "page": "/mcdonalds-pokemon-cards-2026",
+      "n": 15
+     },
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 5
+     },
+     {
+      "page": "/pokemon-black-friday-2026",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-booster-box-prices",
+      "n": 2
+     },
+     {
+      "page": "/neo-genesis-1st-edition-index",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-jungle-1st-edition-index",
+      "n": 2
+     },
+     {
+      "page": "/lionel-messi-cards",
+      "n": 1
+     }
+    ],
+    "ebayClicksByLanding28": [
+     {
+      "page": "/mcdonalds-pokemon-cards-2026",
+      "n": 78
+     },
+     {
+      "page": "/pokemon-booster-box-prices",
+      "n": 10
+     },
+     {
+      "page": "/indices",
+      "n": 10
+     },
+     {
+      "page": "/pokemon-base-set-1st-edition-index",
+      "n": 9
+     },
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 7
+     },
+     {
+      "page": "/pokemon-30th-anniversary-2026",
+      "n": 4
+     },
+     {
+      "page": "/pokemon-black-friday-2026",
+      "n": 4
+     },
+     {
+      "page": "/pokemon-base-set-shadowless-index",
+      "n": 4
+     },
+     {
+      "page": "/pokemon-fossil-index",
+      "n": 4
+     },
+     {
+      "page": "/best-football-cards-under-50",
+      "n": 3
+     }
+    ],
+    "aiByLanding": {
+     "sessions28": 115,
+     "keyEvents28": 67,
+     "bySource28": [
+      {
+       "source": "chatgpt.com",
+       "sessions": 101
+      },
+      {
+       "source": "l.meta.ai",
+       "sessions": 13
+      },
+      {
+       "source": "perplexity.ai",
+       "sessions": 1
+      }
+     ],
+     "byLanding28": [
+      {
+       "page": "/mcdonalds-pokemon-cards-2026",
+       "sessions": 52,
+       "engagedSessions": 32,
+       "keyEvents": 36,
+       "sources": {
+        "chatgpt.com": 52
+       }
+      },
+      {
+       "page": "/indices",
+       "sessions": 10,
+       "engagedSessions": 7,
+       "keyEvents": 7,
+       "sources": {
+        "l.meta.ai": 10
+       }
+      },
+      {
+       "page": "/bowman-chrome-2026-index",
+       "sessions": 8,
+       "engagedSessions": 2,
+       "keyEvents": 1,
+       "sources": {
+        "chatgpt.com": 8
+       }
+      },
+      {
+       "page": "/pokemon-booster-box-prices",
+       "sessions": 8,
+       "engagedSessions": 7,
+       "keyEvents": 8,
+       "sources": {
+        "chatgpt.com": 8
+       }
+      },
+      {
+       "page": "/pokemon-delta-reign-2026",
+       "sessions": 5,
+       "engagedSessions": 2,
+       "keyEvents": 2,
+       "sources": {
+        "chatgpt.com": 5
+       }
+      },
+      {
+       "page": "/pokemon-base-set-index",
+       "sessions": 4,
+       "engagedSessions": 2,
+       "keyEvents": 1,
+       "sources": {
+        "chatgpt.com": 4
+       }
+      },
+      {
+       "page": "(not set)",
+       "sessions": 4,
+       "engagedSessions": 1,
+       "keyEvents": 1,
+       "sources": {
+        "chatgpt.com": 3,
+        "l.meta.ai": 1
+       }
+      },
+      {
+       "page": "/pokemon-black-friday-2026",
+       "sessions": 3,
+       "engagedSessions": 3,
+       "keyEvents": 3,
+       "sources": {
+        "chatgpt.com": 3
+       }
+      },
+      {
+       "page": "/pokemon-30th-celebration-binder-collection",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "/pokemon-base-set-1st-edition-index",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      }
+     ]
+    },
+    "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
+   }
   }
  ]
 }
