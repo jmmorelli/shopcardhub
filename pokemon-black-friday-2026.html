@@ -501,6 +501,52 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
   @media (max-width:480px) { .bf-cal li { grid-template-columns:78px minmax(0,1fr); gap:8px; } }
   .sp .sp-hook { max-width:760px; }
 </style>
+<style id="ds-bf">
+  /* Cupertino run 29: Apple's store list in our place (DESIGN-SYSTEM.md "The Black Friday price list"). */
+  html body .sp .hero .container { display:block; }
+  html body .sp .sp-answer { max-width:36em; }
+  html body .sp .sp-hook { font-size:14px; line-height:1.43; color:var(--text-dim); margin:0 0 16px; }
+  html body .sp .sp-jump { display:flex; flex-wrap:wrap; gap:8px 0; margin:0; font-size:0; line-height:0; }
+  html body .sp .sp-jump a { display:inline-flex; align-items:center; min-height:40px; margin-right:8px; padding:0 12px; border-radius:980px; background:var(--ds-surface-1,#161617); color:var(--text-head,#f5f5f7); font-size:14px; font-weight:400; line-height:1.2; white-space:nowrap; transition:background-color .2s var(--ds-ease,ease); }
+  html body .sp .sp-jump a:hover { background:var(--ds-surface-3,#2a2a2c); }
+  html body .bf-cal { max-width:760px; margin:16px 0; padding:20px 24px; border:0; border-radius:18px; background:var(--ds-surface-1,#161617); }
+  html body .bf-cal h3 { font-size:21px; line-height:1.19; margin:0 0 8px; }
+  html body .bf-cal li { grid-template-columns:104px minmax(0,1fr); gap:16px; padding:6px 0; font-size:14px; line-height:1.43; }
+  html body .bf-cal time { font-family:inherit; font-size:14px; }
+  html body .bf-cal li.bf-now time { font-weight:600; }
+  html body .bf-cal-note { font-size:12px; line-height:1.33; margin:12px 0 0; }
+  html body .sp-group { padding:72px 0 0; }
+  html body .sp-jump + .sp-group { padding-top:40px; }
+  html body .sp .sp-group h2 { font-size:var(--ds-fs-h2,40px); line-height:1.1; margin:0 0 8px; text-wrap:balance; }
+  html body .sp-note { max-width:42em; margin:0 0 16px; }
+  html body .sp-list { gap:16px; }
+  html body .sp-row { background:var(--ds-surface-1,#161617); padding:24px; column-gap:24px; row-gap:8px; }
+  html body .sp-nm h3 { font-size:21px; line-height:1.19; margin:0 0 4px; }
+  html body .bf-row .sp-nm { gap:2px; }
+  html body .sp-row .sp-b, html body .sp-row .bf-ad { font-size:14px; line-height:1.43; }
+  html body .sp-px { letter-spacing:-0.02em; }
+  html body .sp .sp-buy { font-size:14px; padding:0 20px; }
+  html body .sp .sp-buy:active { transform:scale(.98); }
+  html body .sp-more { display:inline-flex; align-items:center; min-height:32px; font-size:14px; }
+  html body .sp-call { max-width:42em; }
+  html body .sp-src { font-size:12px; line-height:1.5; max-width:75ch; }
+  html body .bf-faq h3 { font-size:17px; margin:24px 0 4px; }
+  html body .bf-faq p, html body .sp-how dd { font-size:17px; line-height:1.47; max-width:42em; }
+  @media (max-width:600px) {
+    html body .sp .sp-jump { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
+    html body .sp .sp-jump::-webkit-scrollbar { display:none; }
+    html body .bf-cal { padding:20px; border-radius:12px; }
+    html body .bf-cal h3 { font-size:17px; }
+    html body .bf-cal li { grid-template-columns:84px minmax(0,1fr); gap:12px; }
+    html body .sp-group { padding-top:48px; }
+    html body .sp-jump + .sp-group { padding-top:32px; }
+    html body .sp-row { padding:20px; row-gap:12px; }
+    html body .sp-nm h3 { font-size:17px; }
+    html body .sp-row .sp-b, html body .sp-row .bf-ad { font-size:12px; line-height:1.33; }
+    html body .sp-more { min-height:44px; margin:-8px 0; }
+  }
+  @media (prefers-reduced-motion:reduce) { html body .sp .sp-jump a, html body .sp .sp-buy { transition:none; } html body .sp .sp-buy:active { transform:none; } }
+</style>
 </head>
 <body>
 
