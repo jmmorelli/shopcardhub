@@ -44,10 +44,12 @@ const CSS = `<style id="sch-video-css">
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmtDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : esc(iso || ""); };
-const KIND = { breakdown: "Release breakdown", answer: "Video answer" };
+const KIND = { breakdown: "Release breakdown", answer: "Video answer", prices: "Video answer" };
 // Q-008 (Build Loop, Nov 26 2026; O-81): an answer video sits on a tool page, not an index, so its caption points at the tool.
 const CAPTION = { breakdown: "The numbers in the video are the marks of its recording date; the index above is the live read.",
-  answer: "The numbers in the video are from its recording date; the tool on this page is the live read." };
+  answer: "The numbers in the video are from its recording date; the tool on this page is the live read.",
+  // Q-093 (Build Loop, Nov 28 2026): a video on a sold-price page (/pokemon-booster-box-prices) points at the page's tables.
+  prices: "The numbers in the video are from its recording date; the sold prices on this page are the live read." };
 
 function videoTile(v) {
   if (!/^[A-Za-z0-9_-]{6,20}$/.test(v.id || "")) throw new Error(`bad YouTube id: ${JSON.stringify(v.id)}`);
@@ -63,7 +65,7 @@ function videoTile(v) {
 }
 
 function block(videos) {
-  return `${START_FULL}\n${CSS}\n<section class="sch-video" id="video" aria-label="${videos.every((v) => v.kind === "answer") ? "Video answer" : "Release breakdown video"}">\n${videos.map(videoTile).join("\n")}\n</section>\n${END}`;
+  return `${START_FULL}\n${CSS}\n<section class="sch-video" id="video" aria-label="${videos.every((v) => v.kind === "answer" || v.kind === "prices") ? "Video answer" : "Release breakdown video"}">\n${videos.map(videoTile).join("\n")}\n</section>\n${END}`;
 }
 
 // Where a NEW block goes: directly under the index block — right after its <!-- TK:END --> marker (the last
@@ -77,12 +79,16 @@ function block(videos) {
 // fallback when a page has no method block.
 // Q-008 (Nov 26 2026): a page with no index chart (a tool page) gets the tile directly before the section headed
 // "How the Break-Even Works" — below the tool and its tables, never on the first screen. No such heading: skipped and named.
-const NO_CHART_BEFORE_H2 = "How the Break-Even Works";
+const NO_CHART_BEFORE_H2 = ["How the Break-Even Works",
+  // Q-093 (Nov 28 2026): the sealed-price page (/pokemon-booster-box-prices) has no chart and no break-even section; the
+  // tile goes directly before its "Reading the numbers" method section — below the price tables, the buy strip and the
+  // deal row, never on the first screen.
+  "Reading the numbers"];
 function insertionPoint(html) {
   const chart = html.indexOf('class="idx-chart"');
   if (chart === -1) {
-    const h = html.indexOf(`<h2>${NO_CHART_BEFORE_H2}</h2>`);
-    if (h === -1) return -1;
+    const h = NO_CHART_BEFORE_H2.map((t) => html.indexOf(`<h2>${t}</h2>`)).find((i) => i !== -1);
+    if (h === undefined) return -1;
     const sec = html.lastIndexOf("<section", h);
     if (sec === -1) return -1;
     return html.lastIndexOf("\n", sec) + 1;
