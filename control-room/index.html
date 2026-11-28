@@ -418,15 +418,31 @@ a.readout.hot em.dl{border-color:#1a1304;color:#1a1304}
 @media (max-width:700px){.readout{gap:7px;padding:9px 10px}a.readout.hot::after{content:"\2193"}}
 /* Last 24 hours */
 .shift{display:flex;flex-direction:column;gap:5px}
-.sh-row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center}
+.sh-row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center}
+.sh-n{font-family:var(--mono);font-size:13px;font-weight:600;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.sh-row.quiet .sh-name,.sh-row.quiet .sh-n{color:var(--muted);opacity:.6;font-weight:400}
+.sh-row.quiet .sh-track{opacity:.55}
+.sh-row.busy .sh-name{color:var(--ink)}
+.sh-now{position:absolute;right:0;top:-2px;bottom:-2px;width:2px;border-radius:1px;background:var(--accent);opacity:.7}
+.sh-read{font-size:13.5px;margin-top:10px;min-height:1.5em;overflow-wrap:anywhere;color:var(--ink)}
+.sh-read time{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.sh-read b{font-weight:600;margin-right:4px}
 .sh-name{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sh-track{position:relative;height:16px;border-radius:4px;background:linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%,transparent 25%) 0 0/100% 100%,var(--bg2);background-size:25% 100%,auto}
-.sh-dot{position:absolute;top:4px;width:8px;height:8px;border-radius:2px;transform:translateX(-50%);opacity:.75}
+.sh-dot{position:absolute;top:4px;width:8px;height:8px;padding:0;border:0;border-radius:2px;transform:translateX(-50%);opacity:.8;cursor:pointer}
+.sh-dot::before{content:"";position:absolute;left:-7px;right:-7px;top:-7px;bottom:-7px}
 .sh-dot.act{top:2px;width:12px;height:12px;opacity:1}
-.sh-dot.open{outline:1px solid var(--ink);outline-offset:1px}
+.sh-dot.open{opacity:1}
+.sh-dot.on{outline:2px solid var(--ink);outline-offset:2px;opacity:1;z-index:2}
+.sh-dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px;z-index:2}
+.day .sh-dot:not(.open){box-shadow:inset 0 0 0 1px rgba(20,24,40,.28)}
+@media (prefers-reduced-motion:no-preference){
+  .sh-dot.pop{animation:shpop .32s cubic-bezier(.3,1.4,.5,1) both}
+  @keyframes shpop{from{transform:translateX(-50%) scale(.45)}to{transform:translateX(-50%) scale(1)}}
+}
 .sh-axis .sh-track{background:none;height:14px}
 .sh-tick{position:absolute;top:0;font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
-@media (max-width:600px){.sh-row{grid-template-columns:5.6em minmax(0,1fr);gap:6px}.sh-name{font-size:9px}}
+@media (max-width:600px){.sh-row{grid-template-columns:5.6em minmax(0,1fr) 1.6em;gap:6px}.sh-name{font-size:9px}.sh-n{font-size:12px}.sh-tick.mid{display:none}}
 
 /* Control-room panels: run log, dispatch, gate */
 .trio{display:grid;grid-template-columns:1.25fr 1fr .9fr;gap:14px}
@@ -720,7 +736,8 @@ details.fold>summary{min-height:44px}
       <span class="meta" id="shift-count"></span>
     </div>
     <div class="shift" id="shift"></div>
-    <div class="srcline">One mark per report the Chief ruled on, by team. Bigger marks needed a decision; outlined marks are still open. Hover or tap and hold for what it said.</div>
+    <div class="sh-read" id="shift-read" aria-live="polite"></div>
+    <div class="srcline">One mark per report the Chief ruled on, by team, with the count at the right. Bigger marks needed a decision; outlined marks are still open; faded rows were quiet. Tap any mark to read what it said.</div>
   </section>
 
   <div class="note" id="notice" hidden></div>
@@ -799,7 +816,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Nov 27, 2026: the mission has a climb track showing where this month sits against each rung and how much is left to the next one.</span>
+    <span id="design">Design updated Nov 28, 2026: the last 24 hours shows a count per team, fades quiet teams, and reads out any mark you tap.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
@@ -1333,21 +1350,42 @@ details.fold>summary{min-height:44px}
       var lg=document.querySelector(".floorwrap .legend"),tk=document.getElementById("floor-ticker");if(lg)lg.hidden=true;if(tk)tk.hidden=true;
       Array.prototype.forEach.call(document.querySelectorAll("#viewsw button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-view")===v))})}
   })();
+  var shSeen=null,shPick=null;
+  function shRead(x,latest){var rd=document.getElementById("shift-read");if(!rd)return;while(rd.firstChild)rd.removeChild(rd.firstChild);
+    if(!x){rd.textContent=S?"No reports ruled in the last 24 hours.":"";return}
+    rd.appendChild(el("time",null,hhmm(x.r.at)));rd.appendChild(el("b",null,(latest?"Latest · ":"")+TEAM[x.team].n));
+    rd.appendChild(document.createTextNode("· "+(x.r.agent?x.r.agent+" · ":"")+(x.r.ruling?x.r.ruling+": ":"")+(x.r.said||"")))}
   function drawShift(){
     var box=document.getElementById("shift");if(!box)return;while(box.firstChild)box.removeChild(box.firstChild);
-    var sec=document.getElementById("shift-sec"),now=Date.now(),n=0;
+    var sec=document.getElementById("shift-sec"),now=Date.now(),n=0,first=shSeen===null,seen=shSeen||{},all=[],nextSeen={};
+    model.scrolls.forEach(function(s){if(!s||!s.r)return;var t=new Date(s.r.at).getTime();if(!isNaN(t))all.push({team:s.team,r:s.r,t:t,k:tyKey(s.r)})});
+    all.sort(function(a,b){return a.t-b.t});
+    var most=0;ORDER.forEach(function(id){var c=all.filter(function(x){return x.team===id}).length;if(c>most)most=c});
     ORDER.forEach(function(id){
-      var row=el("div","sh-row");row.appendChild(el("span","sh-name",TEAM[id].n));var track=el("div","sh-track");
-      model.scrolls.forEach(function(s){if(s.team!==id)return;n++;
-        var u=1-(now-new Date(s.r.at).getTime())/864e5,d=el("i","sh-dot"+(s.r.ruling==="ACT"||s.r.ruling==="KILL"?" act":"")+(s.r.status==="open"?" open":""));
-        d.style.left=(Math.max(0,Math.min(1,u))*100)+"%";d.style.background=TEAM[id].c;d.title=(s.r.ruling||"")+": "+(s.r.said||"");track.appendChild(d)});
-      row.appendChild(track);box.appendChild(row);
+      var mine=all.filter(function(x){return x.team===id}),cnt=mine.length;n+=cnt;
+      var row=el("div","sh-row"+(cnt?"":" quiet")+(cnt&&cnt===most&&most>1?" busy":""));row.appendChild(el("span","sh-name",TEAM[id].n));var track=el("div","sh-track");
+      mine.forEach(function(x,i){
+        var u=1-(now-x.t)/864e5,line=hhmm(x.r.at)+" · "+TEAM[id].n+" · "+(x.r.ruling?x.r.ruling+": ":"")+(x.r.said||"");
+        var d=el("button","sh-dot"+(x.r.ruling==="ACT"||x.r.ruling==="KILL"?" act":"")+(x.r.status==="open"?" open":""));
+        d.type="button";d.style.left=(Math.max(0,Math.min(1,u))*100)+"%";d.style.background=x.r.status==="open"?"transparent":TEAM[id].c;
+        if(x.r.status==="open")d.style.boxShadow="inset 0 0 0 1.5px "+TEAM[id].c;
+        d.title=line;d.setAttribute("aria-label",line);
+        if(shPick===x.k)d.classList.add("on");
+        if(!reduce&&(first||!seen[x.k])){d.classList.add("pop");d.style.animationDelay=(first?Math.min(900,all.indexOf(x)*40):0)+"ms"}
+        nextSeen[x.k]=1;
+        d.addEventListener("click",function(){shPick=x.k;Array.prototype.forEach.call(box.querySelectorAll(".sh-dot.on"),function(e){e.classList.remove("on")});d.classList.add("on");shRead(x)});
+        track.appendChild(d)});
+      track.appendChild(el("i","sh-now"));
+      row.appendChild(track);row.appendChild(el("span","sh-n",String(cnt)));box.appendChild(row);
     });
     var ax=el("div","sh-row sh-axis");ax.appendChild(el("span","sh-name",""));var tr=el("div","sh-track");
-    [["24 h ago",0],["18 h",25],["12 h",50],["6 h",75],["now",100]].forEach(function(a){var l=el("span","sh-tick",a[0]);l.style.left=a[1]+"%";if(a[1]===100)l.style.transform="translateX(-100%)";else if(a[1])l.style.transform="translateX(-50%)";tr.appendChild(l)});
-    ax.appendChild(tr);box.appendChild(ax);
+    [["24 h ago",0],["18 h",25],["12 h",50],["6 h",75],["now",100]].forEach(function(a){var l=el("span","sh-tick"+(a[1]===25||a[1]===75?" mid":""),a[0]);l.style.left=a[1]+"%";if(a[1]===100)l.style.transform="translateX(-100%)";else if(a[1])l.style.transform="translateX(-50%)";tr.appendChild(l)});
+    ax.appendChild(tr);ax.appendChild(el("span","sh-n",""));box.appendChild(ax);
+    if(S)shSeen=nextSeen;
     if(sec)sec.hidden=!S;
-    var c=document.getElementById("shift-count");if(c)c.textContent=n+" reports ruled in the last 24 hours";
+    var c=document.getElementById("shift-count");if(c)c.textContent=n+(n===1?" report":" reports")+" ruled in the last 24 hours";
+    var pick=null;all.forEach(function(x){if(x.k===shPick)pick=x});
+    if(pick)shRead(pick);else{shPick=null;shRead(all.length?all[all.length-1]:null,true)}
   }
 
   /* ── control-room panels under the floor: run log, dispatch, your gate ── */
