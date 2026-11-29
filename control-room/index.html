@@ -450,16 +450,31 @@ a.readout.hot em.dl{border-color:#1a1304;color:#1a1304}
 .tbar{font-family:var(--mono);font-size:11px;letter-spacing:.14em;font-weight:500;color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 30%,transparent),transparent);border-bottom:1px solid var(--line);padding:7px 14px;display:flex;justify-content:space-between}
 .tbar span{color:var(--muted);letter-spacing:.06em}
 #runlog{list-style:none;margin:8px 14px 0;padding:0;font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:5px}
-#runlog li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;color:var(--muted)}
+#runlog li{display:grid;grid-template-columns:3.9em minmax(0,1fr);gap:8px;color:var(--muted);border-radius:3px}
+#runlog li time{white-space:nowrap}
+#runlog li.old{opacity:.72}
+#runlog li.rl-div{display:flex;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+#runlog li.rl-div::after{content:"";flex:1;height:1px;background:var(--line)}
 #runlog li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #runlog li.new{color:var(--ink)} #runlog li.new time{color:var(--accent)}
 #dispatch{margin:10px 14px 0;display:flex;flex-direction:column;gap:7px}
-.dp-row{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.dp-row{display:grid;grid-template-columns:10em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted);width:100%;min-height:30px;margin:0;padding:3px 6px;background:none;border:1px solid transparent;border-radius:6px;text-align:left;cursor:pointer}
+.dp-row:hover{border-color:var(--line)}
+.dp-row:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dp-row[aria-pressed="true"]{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.dp-row[aria-pressed="true"] .dp-name{color:var(--ink)}
+.dp-row.warn .dp-n{color:var(--warn)}.dp-row.bad .dp-n{color:var(--bad)}
+#dispatch{gap:3px!important;margin-left:8px!important;margin-right:8px!important}
+.dp-read{margin:8px 14px 0;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;min-height:3em}
+.dp-read b{color:var(--ink);font-weight:600}
+.dp-read .w{color:var(--warn)}.dp-read .x{color:var(--bad)}
+.gb-track{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:2px 0 2px}
+.gb-track i{display:block;height:100%;border-radius:3px;background:var(--accent);transform-origin:left center}
 .dp-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em}
 .dp-bar{display:flex;gap:3px}
 .dp-bar i{flex:1;max-width:26px;height:8px;border-radius:2px;background:var(--line)}
 .dp-bar i.late{background:var(--warn)} .dp-bar i.down{background:var(--bad)}
-.dp-n{text-align:right;color:var(--ink)}
+.dp-n{text-align:right;color:var(--ink);font-weight:600}
 .term .srcline{margin:10px 14px 0}
 #gatebox{margin:10px 14px 0;display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;color:var(--muted)}
 .gb-big{font-size:34px;color:var(--ink);font-weight:500;letter-spacing:-.02em;line-height:1.05}
@@ -507,6 +522,8 @@ a.readout.hot em.dl{border-color:#1a1304;color:#1a1304}
 @keyframes wl{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion: no-preference){.wl{animation:wl 1.2s linear infinite}.dp-bar i.in{animation:dpin 2.4s ease-in-out infinite}@keyframes dpin{50%{opacity:.55}}}
 @media (max-width:900px){.trio{grid-template-columns:1fr}}
+@media (max-width:600px){.dp-row{min-height:44px;font-size:11.5px}#runlog{font-size:12.5px}}
+@media (prefers-reduced-motion: no-preference){#runlog li.flash{animation:rlflash 1.4s ease-out}@keyframes rlflash{from{background:color-mix(in srgb,var(--accent) 22%,transparent)}to{background:transparent}}.gb-track i.grow{animation:gbgrow .6s cubic-bezier(.2,.8,.2,1) both}@keyframes gbgrow{from{transform:scaleX(0)}to{transform:none}}}
 @media (max-width:760px){.wire{grid-template-columns:22px minmax(0,1fr)}.wire-src{grid-column:1/-1;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.wire-bus{grid-column:1;grid-row:2;justify-self:start;width:8px}.wire-bus span{display:none}.wire .teams{grid-column:2;grid-row:2;grid-template-columns:1fr}}
 
 /* This week on one page (written by the Chief on Fridays) */
@@ -713,7 +730,7 @@ details.fold>summary{min-height:44px}
 
   <section class="trio rise" id="trio" aria-label="Run log, dispatch and your gate" hidden>
     <div class="panel term"><div class="tbar">RUN LOG <span>newest first</span></div><ol id="runlog"></ol></div>
-    <div class="panel term"><div class="tbar">DISPATCH <span>one block per lane</span></div><div id="dispatch"></div><div class="srcline" id="dispatch-src"></div></div>
+    <div class="panel term"><div class="tbar">DISPATCH <span>tap a team</span></div><div id="dispatch"></div><div class="dp-read" id="dispatch-read" aria-live="polite"></div><div class="srcline" id="dispatch-src"></div></div>
     <div class="panel term"><div class="tbar">EARNED / WAITING ON MO</div><div id="gatebox"></div></div>
   </section>
 
@@ -816,7 +833,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Nov 28, 2026: the last 24 hours shows a count per team, fades quiet teams, and reads out any mark you tap.</span>
+    <span id="design">Design updated Nov 29, 2026: run log shows how long ago, dispatch reads out any team you tap, earnings bar.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
@@ -1390,26 +1407,50 @@ details.fold>summary{min-height:44px}
 
   /* ── control-room panels under the floor: run log, dispatch, your gate ── */
   function hhmm(iso){var d=new Date(iso);if(isNaN(d))return "";return d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",hour12:false})}
+  var dpPick=null,rlTop=null,gbGrown=false;
+  function rlAge(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return "now";if(m<60)return m+"m";var t0=new Date();t0.setHours(0,0,0,0);
+    if(d>=t0)return Math.round(m/60)+"h";if(m<7*1440)return d.toLocaleDateString(undefined,{weekday:"short"});return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+  function dpRead(t,picked){var rd=document.getElementById("dispatch-read");if(!rd)return;while(rd.firstChild)rd.removeChild(rd.firstChild);if(!t)return;
+    rd.appendChild(el("b",null,(picked?"":"Look here first: ")+t.n));rd.appendChild(document.createTextNode(" · "+t.inn+" of "+t.tot+" reported today or yesterday"));
+    function list(lbl,names,cls){if(!names.length)return;rd.appendChild(document.createTextNode(" · "));rd.appendChild(el("span",cls,lbl+": "+names.join(", ")))}
+    list("down",t.down,"x");list("late",t.late,"w");list("quiet",t.quiet,null);
+    if(!t.down.length&&!t.late.length&&!t.quiet.length)rd.appendChild(document.createTextNode(" · every lane is in"))}
   function drawPanels(){
     var trio=document.getElementById("trio");if(!trio)return;trio.hidden=!S;if(!S)return;
     var rl=document.getElementById("runlog");while(rl.firstChild)rl.removeChild(rl.firstChild);
+    var t0=new Date();t0.setHours(0,0,0,0);var divDone=false,top=null;
     arr(S.feed).filter(function(f){return f&&f.text}).slice(0,7).forEach(function(f,i){
-      var li=el("li",i===0?"new":null);li.appendChild(el("time",null,hhmm(f.at)));li.appendChild(el("span",null,f.text));rl.appendChild(li)});
+      var d=new Date(f.at),ok=!isNaN(d),old=ok&&d<t0;
+      if(old&&!divDone&&i>0){rl.appendChild(el("li","rl-div","earlier"))}if(old)divDone=true;
+      var li=el("li",(i===0?"new":"")+(old?" old":"")||null),tm=el("time",null,ok?rlAge(d):"");
+      if(ok){tm.setAttribute("datetime",d.toISOString());tm.title=d.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}
+      li.appendChild(tm);li.appendChild(el("span",null,f.text));
+      if(i===0){top=String(f.at||"")+"|"+f.text;if(rlTop!==null&&top!==rlTop)li.className+=" flash"}
+      rl.appendChild(li)});
+    rlTop=top;
     var dp=document.getElementById("dispatch");while(dp.firstChild)dp.removeChild(dp.firstChild);
-    var tot=0,inn=0;
+    var tot=0,inn=0,teams=[];
     ORDER.forEach(function(id){
       var ag=arr(model.agents[id]);if(!ag.length)return;
-      var row=el("div","dp-row");row.appendChild(el("span","dp-name",TEAM[id].n));
-      var bar=el("div","dp-bar"),n=0;
-      ag.forEach(function(a,i){var seg=el("i",a.state==="down"?"down":(a.state==="late"||a.state==="blocked")?"late":a.active?"in":null);if(a.active&&a.state!=="down"){n++;seg.style.background=TEAM[id].c;seg.style.animationDelay=(i*0.12)+"s"}seg.title=a.name+(a.last?" · last "+a.last:"");bar.appendChild(seg)});
-      tot+=ag.length;inn+=n;
+      var row=el("button","dp-row");row.type="button";row.appendChild(el("span","dp-name",TEAM[id].n));
+      var bar=el("div","dp-bar"),n=0,t={id:id,n:TEAM[id].n,tot:ag.length,down:[],late:[],quiet:[]};
+      ag.forEach(function(a,i){var seg=el("i",a.state==="down"?"down":(a.state==="late"||a.state==="blocked")?"late":a.active?"in":null);if(a.active&&a.state!=="down"){n++;seg.style.background=TEAM[id].c;seg.style.animationDelay=(i*0.12)+"s"}seg.title=a.name+(a.last?" · last "+a.last:"");bar.appendChild(seg);
+        var nm=String(a.name||"?");if(a.state==="down")t.down.push(nm);else if(a.state==="late"||a.state==="blocked")t.late.push(nm);else if(!a.active)t.quiet.push(nm)});
+      t.inn=n;tot+=ag.length;inn+=n;teams.push(t);
+      if(t.down.length)row.className+=" bad";else if(t.late.length)row.className+=" warn";
+      row.setAttribute("aria-pressed",dpPick===id?"true":"false");
+      row.setAttribute("aria-label",t.n+", "+n+" of "+ag.length+" lanes reported");
+      row.addEventListener("click",function(){dpPick=dpPick===id?null:id;drawPanels()});
       row.appendChild(bar);row.appendChild(el("span","dp-n",n+"/"+ag.length));dp.appendChild(row);
     });
+    var pk=null;teams.forEach(function(t){if(t.id===dpPick)pk=t});
+    if(pk)dpRead(pk,true);else{dpPick=null;var worst=null,ws=-1;teams.forEach(function(t){var sc=t.down.length*100+t.late.length*10+(t.tot-t.inn)/t.tot;if(sc>ws){ws=sc;worst=t}});if(ws>0)dpRead(worst,false);else{dpRead(null);var rd0=document.getElementById("dispatch-read");if(rd0&&teams.length)rd0.textContent="Every lane reported today or yesterday. Tap a team to see its lanes."}}
     var ds=document.getElementById("dispatch-src");if(ds)ds.textContent=inn+" of "+tot+" lanes reported today or yesterday";
     var gb=document.getElementById("gatebox");while(gb.firstChild)gb.removeChild(gb.firstChild);
     var g=S.goal||{},cur=g.current&&typeof g.current.value==="number"?g.current.value:null,rung=arr(g.ladder)[0]||{};
     var big=el("div","gb-big",cur==null?"—":"$"+cur.toFixed(2));big.appendChild(el("small",null,"earned / 30 days"));gb.appendChild(big);
     if(rung.target)gb.appendChild(el("div","gb-line","goal "+(rung.label||"$"+rung.target)+" / mo"+(cur!=null?" · "+Math.floor(Math.min(1,cur/rung.target)*100)+"% there":"")));
+    if(rung.target&&cur!=null){var tr=el("div","gb-track"),fi=el("i",gbGrown?null:"grow");fi.style.width=Math.max(1.5,Math.min(100,cur/rung.target*100))+"%";tr.setAttribute("role","img");tr.setAttribute("aria-label",Math.floor(Math.min(1,cur/rung.target)*100)+"% of the first rung");tr.appendChild(fi);gb.appendChild(tr);gbGrown=true}
     var openO=arr(S.orders).filter(function(o){return o&&o.status!=="done"}).length,w=model.orbs.filter(function(o){return !o.answered}).length,sent=model.orbs.filter(function(o){return o.answered&&!o.acted}).length;
     gb.appendChild(el("div","gb-line",openO+" orders open · "+model.scrolls.length+" reports in, last 24 h"));
     var aw=el("a","gb-await"+(w?"":" clear"),w?"▸ "+w+" await your decision":"▸ nothing awaits you");aw.href="#h-mo";gb.appendChild(aw);
