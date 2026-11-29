@@ -285,8 +285,9 @@ jobs:
             else echo "::warning::build-card-template failed - card shells keep their previous bake"; git checkout -- card.html 'card-*.html' 2>/dev/null || true; fi
             # sitemap <lastmod> = each page's last content commit (B63, Oct 9 2026). Pages baked above are "today".
             # Never blocks the feed: a failure leaves sitemap.xml as it was.
-            if node tools/sitemap-lastmod.mjs | tail -2; then git add sitemap.xml
-            else echo "::warning::sitemap-lastmod failed - sitemap.xml keeps its previous dates"; git checkout -- sitemap.xml; fi
+            # IX-1 (Nov 28 2026): it also keeps the split - /card- pages in sitemap-cards.xml, the rest in sitemap.xml.
+            if node tools/sitemap-lastmod.mjs | tail -3; then git add sitemap.xml sitemap-cards.xml
+            else echo "::warning::sitemap-lastmod failed - sitemap.xml keeps its previous dates"; git checkout -- sitemap.xml sitemap-cards.xml; fi
             if git diff --cached --quiet; then echo "Feed unchanged."; exit 0; fi
             git commit -q -m "feed: nightly $(date -u +%F)"
             if git push -q origin main; then echo "Feed published."; exit 0; fi

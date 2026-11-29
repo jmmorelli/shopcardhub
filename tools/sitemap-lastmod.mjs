@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// tools/sitemap-lastmod.mjs — real <lastmod> dates for sitemap.xml (B63, Google index fixes, Oct 9 2026).
+// tools/sitemap-lastmod.mjs — real <lastmod> dates for sitemap.xml and sitemap-cards.xml (B63, Google index fixes, Oct 9 2026),
+// and the card/core split between the two files (IX-1, Nov 28 2026).
 //
 // Why: 17 sitemap URLs carried 2026-06-16 (the hand-typed launch date) including / and /best-hobby-boxes-2026, while
 // the pages changed weekly. Google reads lastmod as a crawl hint; a stale one tells it the page is dead. Search
@@ -22,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { CARDS_FILE, isCardLoc } from "./lib/sitemap-files.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -128,28 +130,57 @@ function contentDate(file) {
   return { date, how: `oldest in window ${sha.slice(0, 7)}` };
 }
 
-const smPath = path.join(REPO, "sitemap.xml");
-let xml = fs.readFileSync(smPath, "utf8");
-const urls = [...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
-let changed = 0, missing = 0, same = 0;
+// IX-1 (CoS indexing ruling 1, Nov 28 2026): the sitemap is two files. sitemap.xml keeps every URL that is not a /card-
+// page; sitemap-cards.xml keeps the /card- pages. Any tool may still append a card URL to sitemap.xml: this step moves it
+// (its <url> row byte-for-byte, lastmod and all) so the split holds after every nightly. Nothing is dropped. The split
+// runs even from a shallow clone (it moves rows, it dates nothing).
+const HEAD = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+const files = { main: path.join(REPO, "sitemap.xml"), cards: path.join(REPO, CARDS_FILE) };
+const text = { main: fs.readFileSync(files.main, "utf8"), cards: fs.existsSync(files.cards) ? fs.readFileSync(files.cards, "utf8") : `${HEAD}\n</urlset>\n` };
+const orig = { ...text };
+const locOf = (u) => (u.match(/<loc>\s*([^<\s]+)\s*<\/loc>/) || [])[1] || "";
+let moved = 0;
+for (const [from, to, want] of [["main", "cards", true], ["cards", "main", false]]) {
+  const have = new Set([...text[to].matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => locOf(m[0])));
+  for (const m of [...text[from].matchAll(/[ \t]*<url>[\s\S]*?<\/url>\n?/g)]) {
+    const loc = locOf(m[0]);
+    if (!loc || isCardLoc(loc) !== want) continue;
+    text[from] = text[from].replace(m[0], "");
+    if (!have.has(loc)) { text[to] = text[to].replace(/<\/urlset>\s*$/, `${m[0].endsWith("\n") ? m[0] : m[0] + "\n"}</urlset>\n`); have.add(loc); }
+    moved++;
+  }
+}
+if (moved) console.log(`sitemap split: ${moved} url(s) moved between sitemap.xml and ${CARDS_FILE}`);
+
+let changed = 0, missing = 0, same = 0, total = 0;
 const report = [];
-for (const u of urls) {
-  const loc = (u.match(/<loc>\s*([^<\s]+)\s*<\/loc>/) || [])[1];
-  if (!loc) continue;
-  const p = new URL(loc).pathname.replace(/\/$/, "");
-  const file = p ? `${p.slice(1)}.html` : "index.html";
-  if (!fs.existsSync(path.join(REPO, file))) { missing++; report.push(`?  ${p || "/"}  (no file ${file})`); continue; }
-  const cur = (u.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/) || [])[1] || null;
-  const d = contentDate(file);
-  if (!d) { report.push(`?  ${p || "/"}  (no git history) keeps ${cur}`); continue; }
-  if (cur === d.date) { same++; if (VERBOSE) report.push(`=  ${p || "/"}  ${cur}`); continue; }
-  changed++;
-  report.push(`${cur ? "~" : "+"}  ${p || "/"}  ${cur || "(none)"} -> ${d.date}  [${d.how}]`);
-  const nu = cur ? u.replace(/<lastmod>\s*[^<]*<\/lastmod>/, `<lastmod>${d.date}</lastmod>`) : u.replace(/(<loc>[^<]*<\/loc>)/, `$1\n    <lastmod>${d.date}</lastmod>`);
-  xml = xml.replace(u, nu);
+for (const key of ["main", "cards"]) {
+  let xml = text[key];
+  const urls = [...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
+  total += urls.length;
+  for (const u of urls) {
+    const loc = locOf(u);
+    if (!loc) continue;
+    const p = new URL(loc).pathname.replace(/\/$/, "");
+    const file = p ? `${p.slice(1)}.html` : "index.html";
+    if (!fs.existsSync(path.join(REPO, file))) { missing++; report.push(`?  ${p || "/"}  (no file ${file})`); continue; }
+    const cur = (u.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/) || [])[1] || null;
+    const d = contentDate(file);
+    if (!d) { report.push(`?  ${p || "/"}  (no git history) keeps ${cur}`); continue; }
+    if (cur === d.date) { same++; if (VERBOSE) report.push(`=  ${p || "/"}  ${cur}`); continue; }
+    changed++;
+    report.push(`${cur ? "~" : "+"}  ${p || "/"}  ${cur || "(none)"} -> ${d.date}  [${d.how}]`);
+    const nu = cur ? u.replace(/<lastmod>\s*[^<]*<\/lastmod>/, `<lastmod>${d.date}</lastmod>`) : u.replace(/(<loc>[^<]*<\/loc>)/, `$1\n    <lastmod>${d.date}</lastmod>`);
+    xml = xml.replace(u, nu);
+  }
+  text[key + "Dated"] = xml;
 }
 for (const l of report) console.log(l);
-console.log(`sitemap-lastmod: ${urls.length} urls · ${changed} to update · ${same} already right · ${missing} without a file${shallow ? " · SHALLOW CLONE" : ""}`);
-if (shallow) { console.log("refusing to write from a shallow clone (every date would be the checkout commit) - fetch full history first"); process.exit(CHECK && changed ? 1 : 0); }
-if (CHECK) process.exit(changed ? 1 : 0);
-if (changed) { fs.writeFileSync(smPath, xml); console.log("wrote sitemap.xml"); }
+console.log(`sitemap-lastmod: ${total} urls · ${changed} to update · ${same} already right · ${missing} without a file${moved ? ` · ${moved} split` : ""}${shallow ? " · SHALLOW CLONE" : ""}`);
+if (CHECK) process.exit(changed || moved ? 1 : 0);
+// a shallow clone would date every page to the one commit it has: keep the split, skip the dates
+const out = shallow ? { main: text.main, cards: text.cards } : { main: text.mainDated, cards: text.cardsDated };
+if (shallow && changed) console.log("refusing to write dates from a shallow clone (every date would be the checkout commit) - fetch full history first");
+for (const key of ["main", "cards"]) {
+  if (out[key] !== orig[key]) { fs.writeFileSync(files[key], out[key]); console.log(`wrote ${key === "main" ? "sitemap.xml" : CARDS_FILE}`); }
+}

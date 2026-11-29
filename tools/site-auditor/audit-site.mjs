@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
+import { sitemapText } from "../lib/sitemap-files.mjs"; // IX-1: the sitemap is sitemap.xml + sitemap-cards.xml
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const JSON_OUT = process.argv.includes("--json");
@@ -174,7 +175,7 @@ try {
 
 /* ---------- 7. Sitemap coverage (both directions) ---------- */
 try {
-  const xml = read("sitemap.xml");
+  const xml = sitemapText(REPO); // IX-1: both sitemap files
   const inMap = new Set([...xml.matchAll(/shopcardhub\.com\/([a-z0-9-]*)/g)].map(m => m[1]).filter(Boolean));
   for (const f of pages) {
     const slug = f.replace(/\.html$/, "");

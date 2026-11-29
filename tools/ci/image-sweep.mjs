@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { sitemapText } from "../lib/sitemap-files.mjs"; // IX-1: sitemap.xml + sitemap-cards.xml
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -32,7 +33,7 @@ try { ({ chromium } = require("playwright")); } catch (e) {
 }
 const exe = process.env.CHROMIUM_PATH || (fs.existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : undefined);
 
-const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+const sitemap = sitemapText(ROOT);
 let pages = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 if (ONLY) pages = ONLY.map((p) => (p.startsWith("/") ? p : "/" + p));
 

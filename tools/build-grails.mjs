@@ -28,6 +28,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sitemapText } from "./lib/sitemap-files.mjs"; // IX-1: sitemap.xml + sitemap-cards.xml
 import { soldRows, medianOf } from "./league/lib.mjs";
 import { ladderFromHtml, histFromHtml } from "./build-card-ladder.mjs";
 import { ebaySearchUrl, SACAT_TCG, assertClean } from "./lib/epn.mjs";
@@ -208,7 +209,7 @@ function block(D, tape) {
   // and sitemap.xml lists it; otherwise plain text. The sector boards' .cardlk style (sidx-css) applies.
   let STATICP = {}, SMAP = new Set();
   try { STATICP = JSON.parse(fs.readFileSync(path.join(ROOT, "js/card-pages.json"), "utf8")).static || {}; } catch (e) {}
-  try { SMAP = new Set([...fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/www\.shopcardhub\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1])); } catch (e) {}
+  try { SMAP = new Set([...sitemapText(ROOT).matchAll(/<loc>https:\/\/www\.shopcardhub\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1])); } catch (e) {}
   const cardHref = (id) => (STATICP[id] && SMAP.has(STATICP[id]) ? STATICP[id] : null);
   const rows = cards.map((c, i) => {
     const cid = `gstar-${c.key}`;

@@ -38,6 +38,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sitemapText } from './lib/sitemap-files.mjs'; // IX-1: sitemap.xml + sitemap-cards.xml
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.shopcardhub.com';
@@ -346,7 +347,7 @@ ${tr}
   return { block, text: text + cardsText, q: mv.question };
 }
 // ---------- a named list of Pokémon, one priced card each (optional pages[slug].searched, P11 Nov 24) ----------
-const SITEMAP = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
+const SITEMAP = sitemapText(ROOT);
 const slugify = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ROW_CAP = 60; // the sold source caps its table at 60 rows: a count at the cap prints as "60+"
 function searchedAnswer(slug, p) {

@@ -10,13 +10,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sitemapText } from "./lib/sitemap-files.mjs"; // IX-1: sitemap.xml + sitemap-cards.xml
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const TICKERS = ["PB26", "CR26", "AH26", "PRIS25", "DR25", "PF25"];
 const IDX = JSON.parse(fs.readFileSync(path.join(ROOT, "data/indices.json"), "utf8"));
 const STATIC = JSON.parse(fs.readFileSync(path.join(ROOT, "js/card-pages.json"), "utf8")).static || {};
-const SITEMAP = new Set([...fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/www\.shopcardhub\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]));
+const SITEMAP = new Set([...sitemapText(ROOT).matchAll(/<loc>https:\/\/www\.shopcardhub\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]));
 const rowRe = /<tr class="hrow" data-i="\d+"[^>]*>[\s\S]*?<\/tr>/g;
 let total = 0;
 for (const tk of TICKERS) {

@@ -7,12 +7,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sitemapText } from './lib/sitemap-files.mjs'; // IX-1: sitemap.xml + sitemap-cards.xml
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.shopcardhub.com';
 const check = process.argv.includes('--check');
 
-const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+const sitemap = sitemapText(ROOT);
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE, '') || '/');
 const inSitemap = new Set(locs);
 

@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sitemapText } from "./lib/sitemap-files.mjs"; // IX-1: sitemap.xml + sitemap-cards.xml
 import { ebaySearchUrl, SACAT_TCG } from "./lib/epn.mjs";
 import { rawNot, RAW_EXTRA } from "./lib/card-files.mjs";
 import { cardLocalNav, stubRawLink, cardCrumbHtml } from "./lib/local-nav.mjs";   // run 9: the sticky local nav on static card pages; run 11: the crumb
@@ -184,7 +185,7 @@ console.log("wrote card.html");
 // The id → URL map for links and search is written by tools/build-nav.js (js/card-pages.json) from the files on disk.
 // Slug rule (keep in step with build-nav.js / js/card-page.js): <card name>-<number>-<set path minus "pokemon-">.
 const GATE_N90 = 20, GATE_RAW = 25;
-const SITEMAP = new Set([...(fs.existsSync(path.join(ROOT, "sitemap.xml")) ? fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8") : "").matchAll(/<loc>https:\/\/www\.shopcardhub\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]));
+const SITEMAP = new Set([...sitemapText(ROOT).matchAll(/<loc>https:\/\/www\.shopcardhub\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]));
 // --tickers=pris25,ah26 limits the run (the deploy's scope-cut lever if the full set is ever too big to ship).
 const ONLY = ((process.argv.find((a) => a.startsWith("--tickers=")) || "").split("=")[1] || "").split(",").filter(Boolean);
 // --keep-robots (Night Crew Nov 9 2026; CoS ruling Nov 6, BLOCKED "Price Truth rulings" (4), BET-20261029-1 freeze): re-bake
