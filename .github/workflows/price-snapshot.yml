@@ -232,6 +232,9 @@ jobs:
             # Q-080 (Build Loop, Nov 28): the home search hint prints only examples whose first search row is the named, priced card.
             if node tools/build-home-hint.mjs > /dev/null; then git add index.html home-v2.html
             else echo "::warning::build-home-hint failed - hint keeps its previous text"; git checkout -- home-v2.html 2>/dev/null || true; fi
+            # Q-099 (Build Loop, Nov 29; IX-3): plain-HTML crawl links - every set index by name on /indices, the priority pages in Where to start.
+            if node tools/build-crawl-links.mjs > /dev/null; then git add index.html indices.html
+            else echo "::warning::build-crawl-links failed - links keep their previous bake"; git checkout -- indices.html 2>/dev/null || true; fi
             # Q-084 (Build Loop, Nov 28): nicknames from the Pokémon KB list; an id that lost its price drops out tonight.
             if node tools/build-search-aliases.mjs --lenient > /dev/null; then git add data/search-aliases.json
             else echo "::warning::build-search-aliases failed - nickname list keeps its previous file"; git checkout -- data/search-aliases.json 2>/dev/null || true; fi
