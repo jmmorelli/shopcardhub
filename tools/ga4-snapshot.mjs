@@ -132,6 +132,11 @@ const REPORTS = {
   // event's search_term parameter (sent on search_miss and search_hit since Q-088, 0c4485d); no custom dimension is registered.
   // Optional: if GA4 rejects it, or every row is "(not set)", the field says so and the row goes needs-mo (a custom dimension).
   searchMissTerms28: { dateRanges: RANGES.d28, dimensions: d("searchTerm"), metrics: m("eventCount"), dimensionFilter: { filter: { fieldName: "eventName", stringFilter: { value: "search_miss" } } }, orderBys: [{ metric: { metricName: "eventCount" }, desc: true }], limit: 51 },
+  // Q-095 (Build Loop, Nov 29 2026; review Nov 28, BLOCKED "Measurement instrument queue"): the sign-up funnel by block.
+  // js/signup.js sends location (the page's data-signup source) and variant (follow | tape | watchlist) on signup_view,
+  // signup_submit and newsletter_signup. GA4 reads event parameters only through event-scoped custom dimensions, so this
+  // report is optional: rejected (dimensions not registered) or all "(not set)" → signupByBlockNote says so (a GA4 admin sign-in).
+  signupByBlock7: { dateRanges: RANGES.d7, dimensions: d("eventName", "customEvent:variant", "customEvent:location"), metrics: m("eventCount", "totalUsers"), dimensionFilter: { filter: { fieldName: "eventName", inListFilter: { values: ["signup_view", "signup_submit", "newsletter_signup"] } } }, orderBys: [{ metric: { metricName: "eventCount" }, desc: true }], limit: 200 },
   totals28: { dateRanges: RANGES.d28, metrics: m("sessions", "activeUsers", "keyEvents", "sessionKeyEventRate", "engagementRate"), limit: 1 },
   totals7: { dateRanges: RANGES.d7, metrics: m("sessions", "activeUsers", "keyEvents", "sessionKeyEventRate", "engagementRate"), limit: 1 },
 };
@@ -268,6 +273,8 @@ function derive(rep) {
     searchHits7: funnel("search_hit"), searchMisses7: funnel("search_miss"),
     // Q-085: top 50 missed-search terms, 28 days, with counts; null when the report was skipped; [] with a note when GA4 holds none.
     ...searchMissTerms(rep),
+    // Q-095: signup_view / signup_submit / newsletter_signup by variant × location, 7 days; null + note when GA4 cannot split it.
+    ...signupByBlock(rep),
     // box screener (Box Desk, Oct 20 2026; spec §7 kill read: ≥ 25% of BHB sessions interact by Nov 19, < 10% by Dec 17 strips it back)
     boxSort7: ev(rep.events7.rows, "box_sort"), boxFilter7: ev(rep.events7.rows, "box_filter"), boxProfile7: ev(rep.events7.rows, "box_profile"),
     keyEventsYesterday: (rep.daily28.rows.at(-1) || {}).keyEvents ?? null, sessionsYesterday: (rep.daily28.rows.at(-1) || {}).sessions ?? null,
@@ -374,8 +381,18 @@ function searchMissTerms(rep) {
   return { searchMissTerms28: rows, searchMissTermsNote: rows.length ? null : notSet ? `all ${notSet} search_miss events are (not set): searchTerm is not filled from search_term; needs an event-scoped custom dimension` : "no search_miss event with a search_term yet (sent since Nov 28, Q-088)" };
 }
 
+function signupByBlock(rep) {
+  const r = rep.signupByBlock7;
+  const NEED = "needs event-scoped custom dimensions variant and location registered in GA4 admin";
+  if (!r || !Array.isArray(r.rows)) return { signupByBlock7: null, signupByBlockNote: `report skipped (GA4 rejected customEvent:variant / customEvent:location or the call failed): ${NEED}` };
+  const ns = (v) => !v || v === "(not set)";
+  const rows = r.rows.filter((x) => !(ns(x["customEvent:variant"]) && ns(x["customEvent:location"]))).map((x) => ({ event: x.eventName, variant: ns(x["customEvent:variant"]) ? null : String(x["customEvent:variant"]).slice(0, 40), location: ns(x["customEvent:location"]) ? null : String(x["customEvent:location"]).slice(0, 80), count: x.eventCount || 0, users: x.totalUsers || 0 }));
+  const notSet = r.rows.filter((x) => ns(x["customEvent:variant"]) && ns(x["customEvent:location"])).reduce((n, x) => n + (x.eventCount || 0), 0);
+  return { signupByBlock7: rows, signupByBlockNote: rows.length ? null : notSet ? `all ${notSet} sign-up events are (not set): ${NEED}` : "no sign-up event in the last 7 days" };
+}
+
 async function main() {
-  if (DRY) { console.log(JSON.stringify({ property: PROPERTY, reports: REPORTS, searchFields: ["searchHits7", "searchMisses7", "searchMissTerms28"], cardFields: ["cardViews7Clean", "cardViews7CleanExCN", "cardViews7Bot"] }, null, 2)); return; }
+  if (DRY) { console.log(JSON.stringify({ property: PROPERTY, reports: REPORTS, searchFields: ["searchHits7", "searchMisses7", "searchMissTerms28"], cardFields: ["cardViews7Clean", "cardViews7CleanExCN", "cardViews7Bot"], signupFields: ["signupByBlock7", "signupByBlockNote"] }, null, 2)); return; }
   let token = process.env.GA4_ACCESS_TOKEN;
   if (!token) {
     const keyRaw = process.env.GA4_SA_KEY;
@@ -385,7 +402,7 @@ async function main() {
   const rep = {};
   // The two distribution reports (added 2026-09-29) are optional: if GA4 rejects one, the snapshot still ships.
   // The Oct 21 2026 instrument reports are optional too: a rejected new report must never cost the nightly file.
-  const OPTIONAL = new Set(["searchMissTerms28", "leagueCampaignDaily28", "referralDaily28", "pageClicks7", "cardClicks7", "pageCountry7", "landingCountry7", "instruments7", "ebayClicksByLanding7", "ebayClicksByLanding28", "aiLanding28", "pageClicksDaily7"]);
+  const OPTIONAL = new Set(["searchMissTerms28", "signupByBlock7", "leagueCampaignDaily28", "referralDaily28", "pageClicks7", "cardClicks7", "pageCountry7", "landingCountry7", "instruments7", "ebayClicksByLanding7", "ebayClicksByLanding28", "aiLanding28", "pageClicksDaily7"]);
   for (const [name, body] of Object.entries(REPORTS)) {
     if (!OPTIONAL.has(name)) { rep[name] = await runReport(token, body); continue; }
     try { rep[name] = await runReport(token, body); } catch (e) { console.error(`optional report ${name} skipped: ${String(e.message || e).slice(0, 200)}`); }
