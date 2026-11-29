@@ -18,6 +18,11 @@
 //   BF26:street → "Streets <Weekday>, <Mon D>." before the street date, "Released <Mon D>." after (from releaseDate)
 //   BF26:main   → "the college prospects' Bowman Chrome autographs" (G42: no "first Bowman" claim until the per-player prior check)
 //   BF26:levelnote, BCS26:levelnote → "First price: the Monday or Thursday after enough cards sell" while no level (Q-068)
+//   BF26:label  → "The Bowman Chrome Autos:" (Q-101, Bowman KB G42 run 46: no "1st" label until the per-player prior check)
+// Page description (Q-101, Bowman KB G42 run 46, Nov 29 2026): the generator owns the BF26 description text, written the same
+// in <meta name="description">, og:description and the WebPage JSON-LD "description" (attributes cannot hold sub-markers, so it
+// replaces the value the meta tag holds now in those three places). No "1st" claim; the street word from releaseDate
+// ("Streets <Mon D>." before, "Released <Mon D>." after).
 // It never touches anything else on the page.
 //
 // Usage: node tools/build-prelaunch-eyebrow.mjs [--check]   (--check: exit 1 if any page would change; writes nothing)
@@ -47,12 +52,25 @@ const LINES = [
     } },
   { tk: "BF26", name: "main", typed: "the college prospects' first Bowman autographs",
     text: () => "the college prospects' Bowman Chrome autographs" },
+  { tk: "BF26", name: "label", typed: "The 1st Bowman Chrome Autos:",
+    text: () => "The Bowman Chrome Autos:" },
   // Q-068 (Site Sweep U-F30, Nov 27 2026): the hero level note in plain words while the set has no level yet; source is each
   // page's own subline ("the first level prints once enough cards have real, dated sales"). Once a level exists the line is
   // left as last written (the Index Keeper replaces the level box).
   ...["BF26", "BCS26"].map((tk) => ({ tk, name: "levelnote", typed: "first mark: the Monday or Thursday after the screen fills",
     text: (x) => (Array.isArray(x.history) && x.history.length ? null : "First price: the Monday or Thursday after enough cards sell") })),
 ];
+
+// page descriptions: tk · fn(index entry) → text (Q-101)
+const DESCS = {
+  BF26: (x) => {
+    const rd = /^\d{4}-\d{2}-\d{2}$/.test(x.releaseDate || "") ? x.releaseDate : null;
+    if (!rd) return null;
+    const street = rd > TODAY ? `Streets ${monD(rd)}.` : `Released ${monD(rd)}.`;
+    return `BF26: the Bowman Chrome Autos in 2026 Bowman Football, priced from dated sold comps once they trade. ${street} NFL rookie Chrome autos as a sub-index, and a serial tier ladder from /99 to /5.`;
+  },
+};
+const escAttr = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const MONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monD = (iso) => `${MONS[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
@@ -84,6 +102,24 @@ for (const p of PAGES) {
     else if (ls !== -1 || le !== -1) skipped.push(`${p.file}: half a LINE:${L.tk}:${L.name} pair — fix the markers`);
     else if (html.split(L.typed).length === 2) html = html.replace(L.typed, LS + t + LE);
     else skipped.push(`${p.file}: LINE:${L.tk}:${L.name} phrase not found once — nothing to do`);
+  }
+  if (DESCS[p.tk]) {
+    const t = DESCS[p.tk](x);
+    const m = html.match(/<meta name="description" content="([^"]*)">/);
+    if (t == null) skipped.push(`${p.file}: description has no source value`);
+    else if (!m) skipped.push(`${p.file}: no meta description — nothing to do`);
+    else {
+      const oldV = m[1], newV = escAttr(t);
+      if (oldV !== newV) {
+        const og = `<meta property="og:description" content="${oldV}">`;
+        const ld = `"description":${JSON.stringify(oldV.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&"))}`;
+        html = html.replace(m[0], `<meta name="description" content="${newV}">`);
+        if (html.split(og).length === 2) html = html.replace(og, `<meta property="og:description" content="${newV}">`);
+        else skipped.push(`${p.file}: og:description not found once with the old text`);
+        if (html.split(ld).length === 2) html = html.replace(ld, `"description":${JSON.stringify(t)}`);
+        else skipped.push(`${p.file}: JSON-LD description not found once with the old text`);
+      }
+    }
   }
   const S = `<!-- EYEBROW:${p.tk} -->`, E = `<!-- /EYEBROW:${p.tk} -->`;
   const body = `${S}${words(x, p.cap)}${E}`;
