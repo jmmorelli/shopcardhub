@@ -1,117 +1,131 @@
 {
  "_comment": "GA4 nightly snapshot — read-only Data API pull by tools/ga4-snapshot.mjs. Windows end on 'yesterday' (GA4 finishes processing a day ~24h after it ends). Rates are percentages. Never a source of user-level data.",
  "property": "541047014",
- "generatedAt": "2026-11-28T17:14:30.311Z",
- "day": "2026-11-27",
+ "generatedAt": "2026-11-29T17:15:07.546Z",
+ "day": "2026-11-28",
  "summary": {
-  "sessions28": 1869,
+  "sessions28": 1840,
   "keyEvents28": 143,
-  "blendedKeyEventRate28": 4.17,
-  "blendedKeyEventRate7": 4.33,
-  "sessions7": 323,
-  "keyEvents7": 25,
+  "blendedKeyEventRate28": 4.24,
+  "blendedKeyEventRate7": 3.28,
+  "sessions7": 335,
+  "keyEvents7": 18,
   "organicKeyEventRate28": 18.29,
-  "organicKeyEventRate7": 15,
+  "organicKeyEventRate7": 11.76,
   "organicSessions28": 175,
-  "directSessions28": 1543,
+  "directSessions28": 1525,
   "directAvgSessionDurationSec28": 7,
   "returningUsers28": 25,
-  "returningShare28": 1.37,
-  "returningShare7": 0.94,
-  "clicks7": 25,
+  "returningShare28": 1.39,
+  "returningShare7": 0.91,
+  "clicks7": 18,
   "buystripClicks7": 2,
   "buyboxClicks7": 0,
   "trackCardFromPage7": 0,
   "newsletterSignup7": 0,
   "signupSubmit7": 0,
-  "signupView7": 78,
+  "signupView7": 66,
   "searchHits7": 0,
   "searchMisses7": 0,
   "searchMissTerms28": [],
   "searchMissTermsNote": "no search_miss event with a search_term yet (sent since Nov 28, Q-088)",
+  "signupByBlock7": null,
+  "signupByBlockNote": "report skipped (GA4 rejected customEvent:variant / customEvent:location or the call failed): needs event-scoped custom dimensions variant and location registered in GA4 admin",
   "boxSort7": 0,
-  "boxFilter7": 8,
+  "boxFilter7": 3,
   "boxProfile7": 0,
-  "keyEventsYesterday": 1,
-  "sessionsYesterday": 65,
+  "keyEventsYesterday": 0,
+  "sessionsYesterday": 47,
   "topCountry7": "Singapore",
   "nonUSTopCountry7": {
    "country": "Singapore",
-   "activeUsers": 174,
-   "sessions": 173,
+   "activeUsers": 183,
+   "sessions": 182,
    "keyEvents": 0,
-   "averageSessionDuration": 0.43233249132947976
+   "averageSessionDuration": 0.40421721978021974
   },
   "bots": {
    "rule": "avg session < 2s over >= 10 sessions, OR 0 key events + avg < 10s over >= 30 sessions; 7d, by country",
    "suspects": [
     {
      "country": "Singapore",
-     "sessions": 173,
+     "sessions": 182,
      "keyEvents": 0,
-     "avgSessionSec": 0.432
+     "avgSessionSec": 0.404
     }
    ],
-   "botSessions7": 173,
-   "botShare7": 52.91,
-   "cleanSessions7": 154,
-   "cleanKeyEvents7": 25,
-   "cleanKeyEventsPerSession7": 16.23,
-   "rawKeyEventsPerSession7": 7.65
+   "botSessions7": 182,
+   "botShare7": 53.85,
+   "cleanSessions7": 156,
+   "cleanKeyEvents7": 18,
+   "cleanKeyEventsPerSession7": 11.54,
+   "rawKeyEventsPerSession7": 5.33
   },
   "retentionSplit28": {
    "surfaces": {
-    "views": 354,
-    "returningViews": 123,
+    "views": 338,
+    "returningViews": 124,
     "keyEvents": 22,
-    "landings": 237,
-    "returningLandings": 24,
-    "views7": 66,
-    "engagementSec7": 404,
-    "returningViewShare": 34.75,
-    "returningLandingShare": 10.13,
-    "engagementSecPerView7": 6.1,
-    "keyEventsPer100Views": 6.21
+    "landings": 221,
+    "returningLandings": 25,
+    "views7": 74,
+    "engagementSec7": 398,
+    "returningViewShare": 36.69,
+    "returningLandingShare": 11.31,
+    "engagementSecPerView7": 5.4,
+    "keyEventsPer100Views": 6.51
    },
    "guides": {
-    "views": 1810,
+    "views": 1798,
     "returningViews": 34,
     "keyEvents": 121,
-    "landings": 1634,
+    "landings": 1620,
     "returningLandings": 25,
-    "views7": 344,
-    "engagementSec7": 1386,
-    "returningViewShare": 1.88,
-    "returningLandingShare": 1.53,
-    "engagementSecPerView7": 4,
-    "keyEventsPer100Views": 6.69
+    "views7": 343,
+    "engagementSec7": 990,
+    "returningViewShare": 1.89,
+    "returningLandingShare": 1.54,
+    "engagementSecPerView7": 2.9,
+    "keyEventsPer100Views": 6.73
    },
    "rule": "surfaces = / · /indices · *-index · /watchlist · /bowman-bangers; guides = every other path; 28d unless noted"
   },
-  "activeUsers7": 318,
-  "activeUsers28": 1805,
+  "activeUsers7": 329,
+  "activeUsers28": 1775,
   "returningUsers7": 3,
   "cardPageClicks7": 0,
-  "cardPageViews7": 49,
+  "cardPageViews7": 56,
   "cardPageClicksByEvent7": {},
   "cardLanding7": {
-   "sessions": 104,
+   "sessions": 113,
    "keyEvents": 0,
-   "botSessions": 90,
-   "cleanSessions": 14,
+   "botSessions": 96,
+   "cleanSessions": 17,
    "cleanKeyEvents": 0,
    "cleanCountries": [
     {
      "country": "China",
-     "sessions": 12,
+     "sessions": 13,
      "keyEvents": 0,
-     "avgSessionSec": 0.142
+     "avgSessionSec": 0.131
     },
     {
      "country": "Japan",
      "sessions": 1,
      "keyEvents": 0,
      "avgSessionSec": 0.405
+    },
+    {
+     "country": "United States",
+     "sessions": 1,
+     "keyEvents": 0,
+     "avgSessionSec": 4.828
+    },
+    {
+     "country": "Canada",
+     "sessions": 1,
+     "keyEvents": 0,
+     "avgSessionSec": 4.86
     },
     {
      "country": "Indonesia",
@@ -122,9 +136,9 @@
    ],
    "rule": "landingPage matches /card* (7d, landingCountry7 top 500); bot = country flagged by summary.bots (countries7)"
   },
-  "cardViews7Clean": 15,
-  "cardViews7Bot": 93,
-  "cardViews7CleanExCN": 3,
+  "cardViews7Clean": 18,
+  "cardViews7Bot": 100,
+  "cardViews7CleanExCN": 5,
   "cardViews7CleanExCNRule": "cardViews7Clean minus pageCountry7 rows with country \"China\"",
   "cardViews7Rule": "screenPageViews on pagePath matching /card* (7d, pageCountry7 top 500) minus countries flagged by summary.bots (countries7)",
   "o66": {
@@ -171,7 +185,7 @@
    "ebayClicksByLanding7": [
     {
      "page": "/mcdonalds-pokemon-cards-2026",
-     "n": 15
+     "n": 9
     },
     {
      "page": "/best-hobby-boxes-2026",
@@ -192,10 +206,6 @@
     {
      "page": "/pokemon-jungle-1st-edition-index",
      "n": 2
-    },
-    {
-     "page": "/lionel-messi-cards",
-     "n": 1
     }
    ],
    "ebayClicksByLanding28": [
@@ -309,12 +319,12 @@
     }
    ],
    "aiByLanding": {
-    "sessions28": 115,
+    "sessions28": 118,
     "keyEvents28": 67,
     "bySource28": [
      {
       "source": "chatgpt.com",
-      "sessions": 101
+      "sessions": 104
      },
      {
       "source": "l.meta.ai",
@@ -328,11 +338,11 @@
     "byLanding28": [
      {
       "page": "/mcdonalds-pokemon-cards-2026",
-      "sessions": 52,
-      "engagedSessions": 32,
+      "sessions": 54,
+      "engagedSessions": 33,
       "keyEvents": 36,
       "sources": {
-       "chatgpt.com": 52
+       "chatgpt.com": 54
       }
      },
      {
@@ -372,22 +382,22 @@
       }
      },
      {
+      "page": "(not set)",
+      "sessions": 5,
+      "engagedSessions": 1,
+      "keyEvents": 1,
+      "sources": {
+       "chatgpt.com": 3,
+       "l.meta.ai": 2
+      }
+     },
+     {
       "page": "/pokemon-base-set-index",
       "sessions": 4,
       "engagedSessions": 2,
       "keyEvents": 1,
       "sources": {
        "chatgpt.com": 4
-      }
-     },
-     {
-      "page": "(not set)",
-      "sessions": 4,
-      "engagedSessions": 1,
-      "keyEvents": 1,
-      "sources": {
-       "chatgpt.com": 3,
-       "l.meta.ai": 1
       }
      },
      {
@@ -448,6 +458,15 @@
       "page": "/card-latios-203-surging-sparks",
       "sessions": 1,
       "engagedSessions": 1,
+      "keyEvents": 0,
+      "sources": {
+       "chatgpt.com": 1
+      }
+     },
+     {
+      "page": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+      "sessions": 1,
+      "engagedSessions": 0,
       "keyEvents": 0,
       "sources": {
        "chatgpt.com": 1
@@ -535,15 +554,6 @@
       }
      },
      {
-      "page": "",
-      "sessions": 1,
-      "engagedSessions": 0,
-      "keyEvents": 0,
-      "sources": {
-       "l.meta.ai": 1
-      }
-     },
-     {
       "page": "/pokemon-fossil-index",
       "sessions": 1,
       "engagedSessions": 1,
@@ -569,15 +579,6 @@
  "reports": {
   "daily28": {
    "rows": [
-    {
-     "date": "20261031",
-     "sessions": 77,
-     "activeUsers": 77,
-     "newUsers": 77,
-     "keyEvents": 0,
-     "engagementRate": 0.05194805194805195,
-     "averageSessionDuration": 1.667148207792208
-    },
     {
      "date": "20261101",
      "sessions": 60,
@@ -820,12 +821,21 @@
      "keyEvents": 1,
      "engagementRate": 0.13846153846153847,
      "averageSessionDuration": 3.844012707692307
+    },
+    {
+     "date": "20261128",
+     "sessions": 47,
+     "activeUsers": 47,
+     "newUsers": 47,
+     "keyEvents": 0,
+     "engagementRate": 0.06382978723404255,
+     "averageSessionDuration": 4.756128936170213
     }
    ],
    "rowCount": 28,
    "check": {
-    "start": "2026-10-31",
-    "end": "2026-11-27",
+    "start": "2026-11-01",
+    "end": "2026-11-28",
     "expected": 28,
     "got": 28,
     "backfilled": [],
@@ -834,12 +844,6 @@
   },
   "instruments7": {
    "rows": [
-    {
-     "eventName": "signup_view",
-     "date": "20261121",
-     "eventCount": 12,
-     "totalUsers": 12
-    },
     {
      "eventName": "signup_view",
      "date": "20261122",
@@ -877,36 +881,36 @@
      "totalUsers": 2
     }
    ],
-   "rowCount": 7
+   "rowCount": 6
   },
   "channels28": {
    "rows": [
     {
      "sessionDefaultChannelGroup": "Direct",
-     "sessions": 1543,
-     "engagedSessions": 50,
-     "engagementRate": 0.03240440699935191,
-     "averageSessionDuration": 6.719370475048607,
+     "sessions": 1525,
+     "engagedSessions": 48,
+     "engagementRate": 0.031475409836065574,
+     "averageSessionDuration": 6.780184150819672,
      "keyEvents": 16,
-     "sessionKeyEventRate": 0.005832793259883344
+     "sessionKeyEventRate": 0.005901639344262295
     },
     {
      "sessionDefaultChannelGroup": "Organic Search",
      "sessions": 175,
      "engagedSessions": 117,
      "engagementRate": 0.6685714285714286,
-     "averageSessionDuration": 89.30826985142856,
+     "averageSessionDuration": 89.17835608571428,
      "keyEvents": 58,
      "sessionKeyEventRate": 0.18285714285714286
     },
     {
      "sessionDefaultChannelGroup": "AI Assistant",
-     "sessions": 102,
-     "engagedSessions": 63,
-     "engagementRate": 0.6176470588235294,
-     "averageSessionDuration": 63.79585799019608,
+     "sessions": 105,
+     "engagedSessions": 64,
+     "engagementRate": 0.6095238095238096,
+     "averageSessionDuration": 63.36464652380952,
      "keyEvents": 58,
-     "sessionKeyEventRate": 0.3137254901960784
+     "sessionKeyEventRate": 0.3047619047619048
     },
     {
      "sessionDefaultChannelGroup": "Referral",
@@ -916,15 +920,6 @@
      "averageSessionDuration": 476.09821470588236,
      "keyEvents": 9,
      "sessionKeyEventRate": 0.23529411764705882
-    },
-    {
-     "sessionDefaultChannelGroup": "Paid Social",
-     "sessions": 15,
-     "engagedSessions": 0,
-     "engagementRate": 0,
-     "averageSessionDuration": 0,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
     },
     {
      "sessionDefaultChannelGroup": "Organic Social",
@@ -943,6 +938,15 @@
      "averageSessionDuration": 1.6825133333333333,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
+    },
+    {
+     "sessionDefaultChannelGroup": "Paid Social",
+     "sessions": 1,
+     "engagedSessions": 0,
+     "engagementRate": 0,
+     "averageSessionDuration": 0,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
     }
    ],
    "rowCount": 7
@@ -951,24 +955,24 @@
    "rows": [
     {
      "sessionDefaultChannelGroup": "Direct",
-     "sessions": 262,
+     "sessions": 279,
      "engagedSessions": 10,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
      "sessionDefaultChannelGroup": "AI Assistant",
-     "sessions": 32,
-     "engagedSessions": 21,
-     "keyEvents": 21,
-     "sessionKeyEventRate": 0.34375
+     "sessions": 30,
+     "engagedSessions": 19,
+     "keyEvents": 15,
+     "sessionKeyEventRate": 0.3
     },
     {
      "sessionDefaultChannelGroup": "Organic Search",
-     "sessions": 20,
-     "engagedSessions": 17,
-     "keyEvents": 4,
-     "sessionKeyEventRate": 0.15
+     "sessions": 17,
+     "engagedSessions": 13,
+     "keyEvents": 3,
+     "sessionKeyEventRate": 0.11764705882352941
     },
     {
      "sessionDefaultChannelGroup": "Organic Social",
@@ -998,18 +1002,18 @@
    "rows": [
     {
      "sessionSourceMedium": "(direct) / (none)",
-     "sessions": 262,
+     "sessions": 279,
      "keyEvents": 0
     },
     {
      "sessionSourceMedium": "chatgpt.com / ai-assistant",
-     "sessions": 32,
-     "keyEvents": 21
+     "sessions": 30,
+     "keyEvents": 15
     },
     {
      "sessionSourceMedium": "bing / organic",
-     "sessions": 16,
-     "keyEvents": 3
+     "sessions": 14,
+     "keyEvents": 2
     },
     {
      "sessionSourceMedium": "x / social",
@@ -1027,17 +1031,17 @@
      "keyEvents": 0
     },
     {
-     "sessionSourceMedium": "yahoo / organic",
-     "sessions": 2,
-     "keyEvents": 0
-    },
-    {
      "sessionSourceMedium": "(not set)",
      "sessions": 1,
      "keyEvents": 0
     },
     {
      "sessionSourceMedium": "insidethevault.beehiiv.com / referral",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
+     "sessionSourceMedium": "yahoo / organic",
      "sessions": 1,
      "keyEvents": 0
     }
@@ -1048,91 +1052,75 @@
    "rows": [
     {
      "landingPage": "/card",
-     "sessions": 249,
-     "activeUsers": 249,
-     "averageSessionDuration": 0.32995598795180725,
+     "sessions": 235,
+     "activeUsers": 235,
+     "averageSessionDuration": 0.3417981319148936,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
      "landingPage": "/mcdonalds-pokemon-cards-2026",
-     "sessions": 145,
-     "activeUsers": 139,
-     "averageSessionDuration": 95.63068484137932,
+     "sessions": 149,
+     "activeUsers": 143,
+     "averageSessionDuration": 94.31002038926175,
      "keyEvents": 78,
-     "sessionKeyEventRate": 0.25517241379310346
+     "sessionKeyEventRate": 0.2483221476510067
     },
     {
      "landingPage": "/best-hobby-boxes-2026",
      "sessions": 73,
      "activeUsers": 71,
-     "averageSessionDuration": 28.444870972602743,
+     "averageSessionDuration": 28.507737479452054,
      "keyEvents": 5,
      "sessionKeyEventRate": 0.0547945205479452
     },
     {
      "landingPage": "/",
-     "sessions": 52,
-     "activeUsers": 41,
-     "averageSessionDuration": 53.802322346153844,
+     "sessions": 58,
+     "activeUsers": 47,
+     "averageSessionDuration": 48.25756710344827,
      "keyEvents": 2,
-     "sessionKeyEventRate": 0.038461538461538464
+     "sessionKeyEventRate": 0.034482758620689655
     },
     {
      "landingPage": "/topps-flagship-basketball-2026-27",
-     "sessions": 39,
-     "activeUsers": 39,
-     "averageSessionDuration": 3.250568307692308,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/watchlist",
-     "sessions": 30,
-     "activeUsers": 30,
-     "averageSessionDuration": 0.3938466333333333,
+     "sessions": 35,
+     "activeUsers": 35,
+     "averageSessionDuration": 3.6220618285714288,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
      "landingPage": "/indices",
-     "sessions": 27,
-     "activeUsers": 18,
-     "averageSessionDuration": 284.3163137777778,
+     "sessions": 28,
+     "activeUsers": 19,
+     "averageSessionDuration": 274.16215971428574,
      "keyEvents": 7,
-     "sessionKeyEventRate": 0.1111111111111111
+     "sessionKeyEventRate": 0.10714285714285714
     },
     {
      "landingPage": "/pokemon-black-friday-2026",
-     "sessions": 26,
-     "activeUsers": 26,
-     "averageSessionDuration": 12.778395653846154,
+     "sessions": 28,
+     "activeUsers": 28,
+     "averageSessionDuration": 11.865653107142858,
      "keyEvents": 3,
-     "sessionKeyEventRate": 0.07692307692307693
-    },
-    {
-     "landingPage": "/topps-chrome-updates-basketball",
-     "sessions": 22,
-     "activeUsers": 22,
-     "averageSessionDuration": 4.333234954545454,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
+     "sessionKeyEventRate": 0.07142857142857142
     },
     {
      "landingPage": "/cooper-flagg-rookie-cards",
-     "sessions": 21,
-     "activeUsers": 21,
-     "averageSessionDuration": 16.44827695238095,
+     "sessions": 22,
+     "activeUsers": 22,
+     "averageSessionDuration": 15.677101909090908,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
-     "landingPage": "/pokemon-delta-reign-2026",
+     "landingPage": "/topps-chrome-updates-basketball",
      "sessions": 21,
      "activeUsers": 21,
-     "averageSessionDuration": 17.94551823809524,
-     "keyEvents": 2,
-     "sessionKeyEventRate": 0.047619047619047616
+     "averageSessionDuration": 4.510667142857143,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
     },
     {
      "landingPage": "/bowman-chrome-2026-index",
@@ -1151,42 +1139,42 @@
      "sessionKeyEventRate": 0.25
     },
     {
+     "landingPage": "/pokemon-delta-reign-2026",
+     "sessions": 20,
+     "activeUsers": 20,
+     "averageSessionDuration": 15.51404015,
+     "keyEvents": 2,
+     "sessionKeyEventRate": 0.05
+    },
+    {
+     "landingPage": "(not set)",
+     "sessions": 18,
+     "activeUsers": 12,
+     "averageSessionDuration": 1.6186350555555555,
+     "keyEvents": 1,
+     "sessionKeyEventRate": 0.05555555555555555
+    },
+    {
      "landingPage": "/topps-cosmic-chrome-baseball-2026",
-     "sessions": 19,
-     "activeUsers": 19,
-     "averageSessionDuration": 5.301890526315789,
+     "sessions": 18,
+     "activeUsers": 18,
+     "averageSessionDuration": 5.5781397777777775,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/watchlist",
+     "sessions": 18,
+     "activeUsers": 18,
+     "averageSessionDuration": 0.3889306111111111,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
      "landingPage": "/topps-chrome-basketball-2026",
-     "sessions": 17,
-     "activeUsers": 17,
-     "averageSessionDuration": 5.181653176470588,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/lionel-messi-cards",
      "sessions": 16,
-     "activeUsers": 15,
-     "averageSessionDuration": 4.548101625,
-     "keyEvents": 2,
-     "sessionKeyEventRate": 0.125
-    },
-    {
-     "landingPage": "(not set)",
-     "sessions": 15,
-     "activeUsers": 10,
-     "averageSessionDuration": 1.9423620666666668,
-     "keyEvents": 1,
-     "sessionKeyEventRate": 0.06666666666666667
-    },
-    {
-     "landingPage": "/destined-rivals-index",
-     "sessions": 15,
-     "activeUsers": 15,
-     "averageSessionDuration": 0,
+     "activeUsers": 16,
+     "averageSessionDuration": 5.4681660625,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
@@ -1199,10 +1187,18 @@
      "sessionKeyEventRate": 0.06666666666666667
     },
     {
+     "landingPage": "/lionel-messi-cards",
+     "sessions": 15,
+     "activeUsers": 14,
+     "averageSessionDuration": 4.8311074666666665,
+     "keyEvents": 2,
+     "sessionKeyEventRate": 0.13333333333333333
+    },
+    {
      "landingPage": "/cristiano-ronaldo-cards",
      "sessions": 14,
      "activeUsers": 14,
-     "averageSessionDuration": 5.7925755,
+     "averageSessionDuration": 5.7522492142857145,
      "keyEvents": 2,
      "sessionKeyEventRate": 0.07142857142857142
     },
@@ -1303,20 +1299,20 @@
      "sessionKeyEventRate": 0
     },
     {
-     "landingPage": "/world-cup-2026-soccer-cards",
-     "sessions": 12,
-     "activeUsers": 12,
-     "averageSessionDuration": 2.4131217499999997,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
      "landingPage": "/psa-grading-guide",
      "sessions": 11,
      "activeUsers": 11,
      "averageSessionDuration": 0,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/tag-grading-guide",
+     "sessions": 11,
+     "activeUsers": 11,
+     "averageSessionDuration": 45.748176909090915,
+     "keyEvents": 2,
+     "sessionKeyEventRate": 0.09090909090909091
     },
     {
      "landingPage": "/topps-chrome-formula-1-2026",
@@ -1331,6 +1327,14 @@
      "sessions": 11,
      "activeUsers": 11,
      "averageSessionDuration": 0.2972806363636364,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/world-cup-2026-soccer-cards",
+     "sessions": 11,
+     "activeUsers": 11,
+     "averageSessionDuration": 2.5939031818181815,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
@@ -1351,20 +1355,20 @@
      "sessionKeyEventRate": 0.1
     },
     {
-     "landingPage": "/tag-grading-guide",
-     "sessions": 10,
-     "activeUsers": 10,
-     "averageSessionDuration": 50.3229946,
-     "keyEvents": 2,
-     "sessionKeyEventRate": 0.1
-    },
-    {
      "landingPage": "/topps-chrome-baseball-2026",
      "sessions": 10,
      "activeUsers": 10,
      "averageSessionDuration": 0.9836463,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/best-football-cards-under-50",
+     "sessions": 9,
+     "activeUsers": 8,
+     "averageSessionDuration": 66.52824166666667,
+     "keyEvents": 3,
+     "sessionKeyEventRate": 0.1111111111111111
     }
    ],
    "rowCount": 528
@@ -1372,56 +1376,68 @@
   "landing7": {
    "rows": [
     {
-     "landingPage": "/mcdonalds-pokemon-cards-2026",
-     "sessions": 29,
-     "keyEvents": 15,
-     "sessionKeyEventRate": 0.2413793103448276
-    },
-    {
      "landingPage": "/",
-     "sessions": 25,
+     "sessions": 32,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
+     "landingPage": "/mcdonalds-pokemon-cards-2026",
+     "sessions": 26,
+     "keyEvents": 9,
+     "sessionKeyEventRate": 0.19230769230769232
+    },
+    {
      "landingPage": "/best-hobby-boxes-2026",
-     "sessions": 25,
+     "sessions": 24,
      "keyEvents": 3,
-     "sessionKeyEventRate": 0.08
+     "sessionKeyEventRate": 0.08333333333333333
     },
     {
      "landingPage": "/card",
-     "sessions": 22,
+     "sessions": 23,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
      "landingPage": "/pokemon-black-friday-2026",
-     "sessions": 8,
+     "sessions": 10,
      "keyEvents": 2,
-     "sessionKeyEventRate": 0.125
+     "sessionKeyEventRate": 0.1
+    },
+    {
+     "landingPage": "/pokemon-30th-celebration-binder-collection",
+     "sessions": 6,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
     },
     {
      "landingPage": "/topps-flagship-basketball-2026-27",
-     "sessions": 7,
+     "sessions": 6,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "(not set)",
+     "sessions": 4,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/cooper-flagg-rookie-cards",
+     "sessions": 4,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/indices",
+     "sessions": 4,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
      "landingPage": "/lionel-messi-cards",
-     "sessions": 5,
-     "keyEvents": 1,
-     "sessionKeyEventRate": 0.2
-    },
-    {
-     "landingPage": "/pokemon-30th-celebration-binder-collection",
-     "sessions": 5,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/topps-chrome-updates-basketball",
-     "sessions": 5,
+     "sessions": 4,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
@@ -1438,7 +1454,13 @@
      "sessionKeyEventRate": 0
     },
     {
-     "landingPage": "/topps-pristine-basketball",
+     "landingPage": "/pokemon-fossil-index",
+     "sessions": 4,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/topps-chrome-updates-basketball",
      "sessions": 4,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
@@ -1450,25 +1472,13 @@
      "sessionKeyEventRate": 0
     },
     {
-     "landingPage": "",
-     "sessions": 3,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
      "landingPage": "/bowman-chrome-2026-index",
      "sessions": 3,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
-     "landingPage": "/erling-haaland-rookie-cards",
-     "sessions": 3,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/indices",
+     "landingPage": "/cristiano-ronaldo-cards",
      "sessions": 3,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
@@ -1510,6 +1520,24 @@
      "sessionKeyEventRate": 0
     },
     {
+     "landingPage": "/card-angeibel-gomez-bcb26-auto",
+     "sessions": 2,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/card-haunter-1st-edition-6-fossil",
+     "sessions": 2,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/card-shining-celebi-106-neo-destiny",
+     "sessions": 2,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
      "landingPage": "/card-shining-magikarp-66-celebrations",
      "sessions": 2,
      "keyEvents": 0,
@@ -1528,25 +1556,13 @@
      "sessionKeyEventRate": 0
     },
     {
-     "landingPage": "/charizard-ex-worth",
-     "sessions": 2,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/cooper-flagg-rookie-cards",
-     "sessions": 2,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/cristiano-ronaldo-cards",
-     "sessions": 2,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
      "landingPage": "/delta-reign-vs-pitch-black",
+     "sessions": 2,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
+     "landingPage": "/erling-haaland-rookie-cards",
      "sessions": 2,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
@@ -1559,18 +1575,6 @@
     },
     {
      "landingPage": "/neo-discovery-index",
-     "sessions": 2,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/pokemon-booster-box-prices",
-     "sessions": 2,
-     "keyEvents": 2,
-     "sessionKeyEventRate": 0.5
-    },
-    {
-     "landingPage": "/pokemon-fossil-index",
      "sessions": 2,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
@@ -1594,72 +1598,82 @@
      "sessionKeyEventRate": 0
     },
     {
+     "landingPage": "/psa-grading-guide",
+     "sessions": 2,
+     "keyEvents": 0,
+     "sessionKeyEventRate": 0
+    },
+    {
      "landingPage": "/scarlet-violet-151-index",
      "sessions": 2,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     },
     {
-     "landingPage": "/topps-chrome-baseball-2026",
-     "sessions": 2,
-     "keyEvents": 0,
-     "sessionKeyEventRate": 0
-    },
-    {
-     "landingPage": "/topps-chrome-basketball-2026",
+     "landingPage": "/tag-grading-guide",
      "sessions": 2,
      "keyEvents": 0,
      "sessionKeyEventRate": 0
     }
    ],
-   "rowCount": 150
+   "rowCount": 153
   },
   "events7": {
    "rows": [
     {
      "eventName": "page_view",
-     "eventCount": 417,
-     "totalUsers": 317
+     "eventCount": 428,
+     "totalUsers": 328
     },
     {
      "eventName": "session_start",
-     "eventCount": 324,
-     "totalUsers": 318
+     "eventCount": 335,
+     "totalUsers": 329
     },
     {
      "eventName": "first_visit",
-     "eventCount": 315,
-     "totalUsers": 315
-    },
-    {
-     "eventName": "signup_view",
-     "eventCount": 78,
-     "totalUsers": 72
+     "eventCount": 326,
+     "totalUsers": 326
     },
     {
      "eventName": "user_engagement",
-     "eventCount": 73,
+     "eventCount": 71,
      "totalUsers": 64
     },
     {
+     "eventName": "signup_view",
+     "eventCount": 66,
+     "totalUsers": 60
+    },
+    {
      "eventName": "card_page_view",
-     "eventCount": 49,
-     "totalUsers": 48
+     "eventCount": 56,
+     "totalUsers": 55
     },
     {
      "eventName": "click",
-     "eventCount": 25,
-     "totalUsers": 14
+     "eventCount": 18,
+     "totalUsers": 11
     },
     {
      "eventName": "scroll",
-     "eventCount": 18,
-     "totalUsers": 16
+     "eventCount": 17,
+     "totalUsers": 15
+    },
+    {
+     "eventName": "grade_pick",
+     "eventCount": 4,
+     "totalUsers": 2
     },
     {
      "eventName": "box_filter",
-     "eventCount": 8,
-     "totalUsers": 4
+     "eventCount": 3,
+     "totalUsers": 2
+    },
+    {
+     "eventName": "ai_strip_view",
+     "eventCount": 2,
+     "totalUsers": 2
     },
     {
      "eventName": "buystrip_click",
@@ -1683,11 +1697,6 @@
     },
     {
      "eventName": "ai_strip_click",
-     "eventCount": 1,
-     "totalUsers": 1
-    },
-    {
-     "eventName": "ai_strip_view",
      "eventCount": 1,
      "totalUsers": 1
     },
@@ -1722,49 +1731,39 @@
      "totalUsers": 1
     }
    ],
-   "rowCount": 21
+   "rowCount": 22
   },
   "events1": {
    "rows": [
     {
-     "eventName": "session_start",
-     "eventCount": 64,
-     "totalUsers": 62
-    },
-    {
      "eventName": "page_view",
-     "eventCount": 63,
-     "totalUsers": 61
+     "eventCount": 50,
+     "totalUsers": 47
     },
     {
      "eventName": "first_visit",
-     "eventCount": 60,
-     "totalUsers": 60
+     "eventCount": 47,
+     "totalUsers": 47
     },
     {
-     "eventName": "user_engagement",
-     "eventCount": 17,
-     "totalUsers": 17
+     "eventName": "session_start",
+     "eventCount": 47,
+     "totalUsers": 47
     },
     {
      "eventName": "card_page_view",
-     "eventCount": 14,
-     "totalUsers": 14
+     "eventCount": 10,
+     "totalUsers": 10
     },
     {
-     "eventName": "scroll",
-     "eventCount": 3,
-     "totalUsers": 3
+     "eventName": "user_engagement",
+     "eventCount": 8,
+     "totalUsers": 8
     },
     {
-     "eventName": "signup_view",
-     "eventCount": 2,
+     "eventName": "grade_pick",
+     "eventCount": 4,
      "totalUsers": 2
-    },
-    {
-     "eventName": "ai_strip_click",
-     "eventCount": 1,
-     "totalUsers": 1
     },
     {
      "eventName": "ai_strip_view",
@@ -1772,117 +1771,95 @@
      "totalUsers": 1
     },
     {
-     "eventName": "click",
-     "eventCount": 1,
-     "totalUsers": 1
-    },
-    {
-     "eventName": "home_you",
-     "eventCount": 1,
-     "totalUsers": 1
-    },
-    {
-     "eventName": "view_search_results",
+     "eventName": "scroll",
      "eventCount": 1,
      "totalUsers": 1
     }
    ],
-   "rowCount": 12
+   "rowCount": 8
   },
   "returning28": {
    "rows": [
     {
      "newVsReturning": "new",
-     "activeUsers": 1801,
-     "sessions": 1800,
+     "activeUsers": 1771,
+     "sessions": 1771,
      "keyEvents": 119
     },
     {
      "newVsReturning": "returning",
      "activeUsers": 25,
-     "sessions": 49,
+     "sessions": 50,
      "keyEvents": 24
-    },
-    {
-     "newVsReturning": "",
-     "activeUsers": 0,
-     "sessions": 3,
-     "keyEvents": 0
     },
     {
      "newVsReturning": "(not set)",
      "activeUsers": 0,
-     "sessions": 18,
+     "sessions": 20,
      "keyEvents": 0
     }
    ],
-   "rowCount": 4
+   "rowCount": 3
   },
   "returning7": {
    "rows": [
     {
      "newVsReturning": "new",
-     "activeUsers": 316,
-     "sessions": 314,
-     "keyEvents": 25
+     "activeUsers": 327,
+     "sessions": 326,
+     "keyEvents": 18
     },
     {
      "newVsReturning": "returning",
      "activeUsers": 3,
-     "sessions": 5,
-     "keyEvents": 0
-    },
-    {
-     "newVsReturning": "",
-     "activeUsers": 0,
-     "sessions": 3,
+     "sessions": 6,
      "keyEvents": 0
     },
     {
      "newVsReturning": "(not set)",
      "activeUsers": 0,
-     "sessions": 1,
+     "sessions": 3,
      "keyEvents": 0
     }
    ],
-   "rowCount": 4
+   "rowCount": 3
   },
   "countries7": {
    "rows": [
     {
      "country": "Singapore",
-     "activeUsers": 174,
-     "sessions": 173,
+     "activeUsers": 183,
+     "sessions": 182,
      "keyEvents": 0,
-     "averageSessionDuration": 0.43233249132947976
+     "averageSessionDuration": 0.40421721978021974
     },
     {
      "country": "United States",
-     "activeUsers": 90,
-     "sessions": 96,
-     "keyEvents": 23,
-     "averageSessionDuration": 36.94062103125
+     "activeUsers": 87,
+     "sessions": 93,
+     "keyEvents": 17,
+     "averageSessionDuration": 33.839020150537635
     },
     {
      "country": "China",
      "activeUsers": 24,
      "sessions": 24,
      "keyEvents": 0,
-     "averageSessionDuration": 7.493003708333333
+     "averageSessionDuration": 7.285716791666666
     },
     {
      "country": "Brazil",
-     "activeUsers": 6,
-     "sessions": 7,
+     "activeUsers": 8,
+     "sessions": 9,
      "keyEvents": 0,
-     "averageSessionDuration": 5.453580285714286
+     "averageSessionDuration": 5.309436222222222
     },
     {
      "country": "Canada",
-     "activeUsers": 4,
-     "sessions": 4,
+     "activeUsers": 6,
+     "sessions": 6,
      "keyEvents": 0,
-     "averageSessionDuration": 202.90273449999998
+     "averageSessionDuration": 136.07852116666666
     },
     {
      "country": "India",
@@ -1927,13 +1904,6 @@
      "averageSessionDuration": 4.306663
     },
     {
-     "country": "Australia",
-     "activeUsers": 1,
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 7.989034
-    },
-    {
      "country": "Colombia",
      "activeUsers": 1,
      "sessions": 1,
@@ -1946,13 +1916,6 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
-    },
-    {
-     "country": "Greece",
-     "activeUsers": 1,
-     "sessions": 1,
-     "keyEvents": 1,
-     "averageSessionDuration": 26.946658
     },
     {
      "country": "Indonesia",
@@ -1976,11 +1939,25 @@
      "averageSessionDuration": 2.650885
     },
     {
+     "country": "Netherlands",
+     "activeUsers": 1,
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
      "country": "Paraguay",
      "activeUsers": 1,
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 2.310089
+    },
+    {
+     "country": "Spain",
+     "activeUsers": 1,
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 2.238222
     },
     {
      "country": "Sri Lanka",
@@ -1997,6 +1974,13 @@
      "averageSessionDuration": 2.04539
     },
     {
+     "country": "United Arab Emirates",
+     "activeUsers": 1,
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
      "country": "Vietnam",
      "activeUsers": 1,
      "sessions": 1,
@@ -2004,45 +1988,10 @@
      "averageSessionDuration": 0
     }
    ],
-   "rowCount": 22
+   "rowCount": 23
   },
   "countriesDaily7": {
    "rows": [
-    {
-     "country": "Singapore",
-     "date": "20261121",
-     "sessions": 18,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.25513166666666665
-    },
-    {
-     "country": "United States",
-     "date": "20261121",
-     "sessions": 12,
-     "keyEvents": 6,
-     "averageSessionDuration": 50.227845583333334
-    },
-    {
-     "country": "China",
-     "date": "20261121",
-     "sessions": 4,
-     "keyEvents": 0,
-     "averageSessionDuration": 1.2437215
-    },
-    {
-     "country": "Australia",
-     "date": "20261121",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 7.989034
-    },
-    {
-     "country": "Greece",
-     "date": "20261121",
-     "sessions": 1,
-     "keyEvents": 1,
-     "averageSessionDuration": 26.946658
-    },
     {
      "country": "Singapore",
      "date": "20261122",
@@ -2357,23 +2306,79 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 2.206673
+    },
+    {
+     "country": "Singapore",
+     "date": "20261128",
+     "sessions": 27,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.12468085185185185
+    },
+    {
+     "country": "United States",
+     "date": "20261128",
+     "sessions": 9,
+     "keyEvents": 0,
+     "averageSessionDuration": 22.607044666666667
+    },
+    {
+     "country": "China",
+     "date": "20261128",
+     "sessions": 4,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "country": "Brazil",
+     "date": "20261128",
+     "sessions": 2,
+     "keyEvents": 0,
+     "averageSessionDuration": 4.804932
+    },
+    {
+     "country": "Canada",
+     "date": "20261128",
+     "sessions": 2,
+     "keyEvents": 0,
+     "averageSessionDuration": 2.4300945
+    },
+    {
+     "country": "Netherlands",
+     "date": "20261128",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "country": "Spain",
+     "date": "20261128",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 2.238222
+    },
+    {
+     "country": "United Arab Emirates",
+     "date": "20261128",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
     }
    ],
-   "rowCount": 50
+   "rowCount": 53
   },
   "devices28": {
    "rows": [
     {
      "deviceCategory": "desktop",
-     "sessions": 1446,
+     "sessions": 1427,
      "keyEvents": 45,
-     "sessionKeyEventRate": 0.017980636237897647
+     "sessionKeyEventRate": 0.018220042046250877
     },
     {
      "deviceCategory": "mobile",
-     "sessions": 418,
+     "sessions": 408,
      "keyEvents": 98,
-     "sessionKeyEventRate": 0.12440191387559808
+     "sessionKeyEventRate": 0.12745098039215685
     },
     {
      "deviceCategory": "tablet",
@@ -2392,18 +2397,6 @@
   },
   "landingOrganicDaily28": {
    "rows": [
-    {
-     "landingPage": "/best-basketball-cards-under-50",
-     "date": "20261031",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/pokemon-delta-reign-2026",
-     "date": "20261031",
-     "sessions": 1,
-     "keyEvents": 0
-    },
     {
      "landingPage": "/panini-donruss-football-2026",
      "date": "20261101",
@@ -2961,6 +2954,18 @@
      "date": "20261127",
      "sessions": 1,
      "keyEvents": 0
+    },
+    {
+     "landingPage": "/best-hobby-boxes-2026",
+     "date": "20261128",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/mcdonalds-pokemon-cards-2026",
+     "date": "20261128",
+     "sessions": 1,
+     "keyEvents": 0
     }
    ],
    "rowCount": 95
@@ -2975,25 +2980,20 @@
     {
      "pagePath": "/best-hobby-boxes-2026",
      "eventName": "signup_view",
-     "eventCount": 32
+     "eventCount": 31
     },
     {
-     "pagePath": "/watchlist",
+     "pagePath": "/pokemon-30th-anniversary-2026",
      "eventName": "signup_view",
-     "eventCount": 23
+     "eventCount": 15
     },
     {
      "pagePath": "/pokemon-delta-reign-2026",
      "eventName": "signup_view",
-     "eventCount": 16
+     "eventCount": 15
     },
     {
      "pagePath": "/topps-chrome-basketball-2026",
-     "eventName": "signup_view",
-     "eventCount": 16
-    },
-    {
-     "pagePath": "/pokemon-30th-anniversary-2026",
      "eventName": "signup_view",
      "eventCount": 15
     },
@@ -3003,14 +3003,14 @@
      "eventCount": 14
     },
     {
-     "pagePath": "/lionel-messi-cards",
+     "pagePath": "/topps-flagship-basketball-2026-27",
      "eventName": "signup_view",
      "eventCount": 14
     },
     {
-     "pagePath": "/topps-flagship-basketball-2026-27",
+     "pagePath": "/lionel-messi-cards",
      "eventName": "signup_view",
-     "eventCount": 14
+     "eventCount": 13
     },
     {
      "pagePath": "/",
@@ -3023,17 +3023,22 @@
      "eventCount": 12
     },
     {
-     "pagePath": "/topps-chrome-updates-basketball",
-     "eventName": "signup_view",
-     "eventCount": 12
-    },
-    {
      "pagePath": "/nfl-rookie-cards-2026",
      "eventName": "signup_view",
      "eventCount": 11
     },
     {
+     "pagePath": "/topps-chrome-updates-basketball",
+     "eventName": "signup_view",
+     "eventCount": 11
+    },
+    {
      "pagePath": "/van-gogh-pikachu-worth",
+     "eventName": "signup_view",
+     "eventCount": 11
+    },
+    {
+     "pagePath": "/watchlist",
      "eventName": "signup_view",
      "eventCount": 11
     },
@@ -3073,11 +3078,6 @@
      "eventCount": 9
     },
     {
-     "pagePath": "/topps-flagship-football",
-     "eventName": "signup_view",
-     "eventCount": 9
-    },
-    {
      "pagePath": "/topps-update-series-2026",
      "eventName": "signup_view",
      "eventCount": 9
@@ -3088,17 +3088,12 @@
      "eventCount": 8
     },
     {
-     "pagePath": "/cristiano-ronaldo-cards",
-     "eventName": "signup_view",
-     "eventCount": 8
-    },
-    {
-     "pagePath": "/moonbreon-worth",
-     "eventName": "signup_view",
-     "eventCount": 8
-    },
-    {
      "pagePath": "/topps-definitive-basketball",
+     "eventName": "signup_view",
+     "eventCount": 8
+    },
+    {
+     "pagePath": "/topps-flagship-football",
      "eventName": "signup_view",
      "eventCount": 8
     },
@@ -3123,7 +3118,7 @@
      "eventCount": 7
     },
     {
-     "pagePath": "/cooper-flagg-rookie-cards",
+     "pagePath": "/cristiano-ronaldo-cards",
      "eventName": "signup_view",
      "eventCount": 7
     },
@@ -3138,12 +3133,12 @@
      "eventCount": 7
     },
     {
-     "pagePath": "/topps-chrome-formula-1-2026",
+     "pagePath": "/moonbreon-worth",
      "eventName": "signup_view",
      "eventCount": 7
     },
     {
-     "pagePath": "/topps-cosmic-chrome-baseball-2026",
+     "pagePath": "/topps-chrome-formula-1-2026",
      "eventName": "signup_view",
      "eventCount": 7
     },
@@ -3153,17 +3148,17 @@
      "eventCount": 7
     },
     {
-     "pagePath": "/best-charizard-cards",
-     "eventName": "signup_view",
-     "eventCount": 6
-    },
-    {
      "pagePath": "/bowman-1st-chrome-index",
      "eventName": "signup_view",
      "eventCount": 6
     },
     {
      "pagePath": "/bowman-chrome-2026-index",
+     "eventName": "signup_view",
+     "eventCount": 6
+    },
+    {
+     "pagePath": "/cooper-flagg-rookie-cards",
      "eventName": "signup_view",
      "eventCount": 6
     },
@@ -3178,9 +3173,14 @@
      "eventCount": 6
     },
     {
-     "pagePath": "/topps-pristine-basketball",
+     "pagePath": "/topps-cosmic-chrome-baseball-2026",
      "eventName": "signup_view",
      "eventCount": 6
+    },
+    {
+     "pagePath": "/best-charizard-cards",
+     "eventName": "signup_view",
+     "eventCount": 5
     },
     {
      "pagePath": "/best-pikachu-cards",
@@ -3193,19 +3193,14 @@
      "eventCount": 5
     },
     {
-     "pagePath": "/topps-inception-basketball",
-     "eventName": "signup_view",
-     "eventCount": 5
-    },
-    {
      "pagePath": "/topps-museum-collection-baseball",
      "eventName": "signup_view",
      "eventCount": 5
     },
     {
-     "pagePath": "/best-basketball-cards-under-50",
+     "pagePath": "/topps-pristine-basketball",
      "eventName": "signup_view",
-     "eventCount": 4
+     "eventCount": 5
     },
     {
      "pagePath": "/best-lugia-cards",
@@ -3258,11 +3253,6 @@
      "eventCount": 4
     },
     {
-     "pagePath": "/topps-allen-ginter-2026",
-     "eventName": "signup_view",
-     "eventCount": 4
-    },
-    {
      "pagePath": "/topps-chrome-cactus-jack-basketball",
      "eventName": "signup_view",
      "eventCount": 4
@@ -3273,12 +3263,22 @@
      "eventCount": 4
     },
     {
+     "pagePath": "/topps-inception-basketball",
+     "eventName": "signup_view",
+     "eventCount": 4
+    },
+    {
      "pagePath": "/",
      "eventName": "click",
      "eventCount": 3
     },
     {
      "pagePath": "/aquapolis-index",
+     "eventName": "signup_view",
+     "eventCount": 3
+    },
+    {
+     "pagePath": "/best-basketball-cards-under-50",
      "eventName": "signup_view",
      "eventCount": 3
     },
@@ -3309,11 +3309,6 @@
     },
     {
      "pagePath": "/erling-haaland-rookie-cards",
-     "eventName": "signup_view",
-     "eventCount": 3
-    },
-    {
-     "pagePath": "/gengar-ex-worth",
      "eventName": "signup_view",
      "eventCount": 3
     },
@@ -3363,12 +3358,12 @@
      "eventCount": 3
     },
     {
-     "pagePath": "/topps-series-2-2026",
+     "pagePath": "/topps-allen-ginter-2026",
      "eventName": "signup_view",
      "eventCount": 3
     },
     {
-     "pagePath": "/world-cup-2026-soccer-cards",
+     "pagePath": "/topps-series-2-2026",
      "eventName": "signup_view",
      "eventCount": 3
     },
@@ -3389,6 +3384,11 @@
     },
     {
      "pagePath": "/fernando-mendoza-rookie-cards",
+     "eventName": "signup_view",
+     "eventCount": 2
+    },
+    {
+     "pagePath": "/gengar-ex-worth",
      "eventName": "signup_view",
      "eventCount": 2
     },
@@ -3488,11 +3488,6 @@
      "eventCount": 2
     },
     {
-     "pagePath": "/topps-heritage-football-2026",
-     "eventName": "signup_view",
-     "eventCount": 2
-    },
-    {
      "pagePath": "/topps-holiday-baseball-2026",
      "eventName": "signup_view",
      "eventCount": 2
@@ -3504,6 +3499,11 @@
     },
     {
      "pagePath": "/wnba-cards-2026",
+     "eventName": "signup_view",
+     "eventCount": 2
+    },
+    {
+     "pagePath": "/world-cup-2026-soccer-cards",
      "eventName": "signup_view",
      "eventCount": 2
     },
@@ -3741,6 +3741,11 @@
      "pagePath": "/topps-finest-baseball",
      "eventName": "signup_view",
      "eventCount": 1
+    },
+    {
+     "pagePath": "/topps-heritage-football-2026",
+     "eventName": "signup_view",
+     "eventCount": 1
     }
    ],
    "rowCount": 155
@@ -3748,19 +3753,14 @@
   "pageClicks7": {
    "rows": [
     {
-     "pagePath": "/mcdonalds-pokemon-cards-2026",
-     "eventName": "click",
-     "eventCount": 15
-    },
-    {
      "pagePath": "/card",
      "eventName": "card_page_view",
-     "eventCount": 11
+     "eventCount": 13
     },
     {
-     "pagePath": "/best-hobby-boxes-2026",
-     "eventName": "box_filter",
-     "eventCount": 8
+     "pagePath": "/mcdonalds-pokemon-cards-2026",
+     "eventName": "click",
+     "eventCount": 9
     },
     {
      "pagePath": "/mcdonalds-pokemon-cards-2026",
@@ -3770,15 +3770,15 @@
     {
      "pagePath": "/topps-flagship-basketball-2026-27",
      "eventName": "signup_view",
-     "eventCount": 5
-    },
-    {
-     "pagePath": "/best-hobby-boxes-2026",
-     "eventName": "signup_view",
      "eventCount": 4
     },
     {
-     "pagePath": "/lionel-messi-cards",
+     "pagePath": "/best-hobby-boxes-2026",
+     "eventName": "box_filter",
+     "eventCount": 3
+    },
+    {
+     "pagePath": "/best-hobby-boxes-2026",
      "eventName": "signup_view",
      "eventCount": 3
     },
@@ -3808,8 +3808,18 @@
      "eventCount": 2
     },
     {
+     "pagePath": "/card-shining-celebi-106-neo-destiny",
+     "eventName": "card_page_view",
+     "eventCount": 2
+    },
+    {
      "pagePath": "/card-umbreon-17-celebrations",
      "eventName": "card_page_view",
+     "eventCount": 2
+    },
+    {
+     "pagePath": "/lionel-messi-cards",
+     "eventName": "signup_view",
      "eventCount": 2
     },
     {
@@ -3828,11 +3838,6 @@
      "eventCount": 2
     },
     {
-     "pagePath": "/topps-chrome-baseball-2026",
-     "eventName": "signup_view",
-     "eventCount": 2
-    },
-    {
      "pagePath": "/topps-chrome-basketball-2026",
      "eventName": "signup_view",
      "eventCount": 2
@@ -3844,16 +3849,6 @@
     },
     {
      "pagePath": "/topps-museum-collection-baseball",
-     "eventName": "signup_view",
-     "eventCount": 2
-    },
-    {
-     "pagePath": "/topps-pristine-basketball",
-     "eventName": "signup_view",
-     "eventCount": 2
-    },
-    {
-     "pagePath": "/victor-wembanyama-rookie-cards",
      "eventName": "signup_view",
      "eventCount": 2
     },
@@ -3893,6 +3888,11 @@
      "eventCount": 1
     },
     {
+     "pagePath": "/card-angeibel-gomez-bcb26-auto",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
      "pagePath": "/card-chansey-shadowless-3-base-set",
      "eventName": "card_page_view",
      "eventCount": 1
@@ -3908,17 +3908,12 @@
      "eventCount": 1
     },
     {
-     "pagePath": "/card-dark-alakazam-1-team-rocket",
-     "eventName": "card_page_view",
-     "eventCount": 1
-    },
-    {
      "pagePath": "/card-dark-ampharos-1-neo-destiny",
      "eventName": "card_page_view",
      "eventCount": 1
     },
     {
-     "pagePath": "/card-dark-dragonite-5-team-rocket",
+     "pagePath": "/card-dark-crobat-2-neo-destiny",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -3929,6 +3924,11 @@
     },
     {
      "pagePath": "/card-dark-porygon2-8-neo-destiny",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
+     "pagePath": "/card-dark-slowking-20-neo-destiny",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -3948,12 +3948,12 @@
      "eventCount": 1
     },
     {
-     "pagePath": "/card-ho-oh-1st-edition-18-neo-revelation",
+     "pagePath": "/card-haunter-1st-edition-6-fossil",
      "eventName": "card_page_view",
      "eventCount": 1
     },
     {
-     "pagePath": "/card-houndoom-1st-edition-8-neo-revelation",
+     "pagePath": "/card-ho-oh-1st-edition-18-neo-revelation",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -4018,6 +4018,11 @@
      "eventCount": 1
     },
     {
+     "pagePath": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
      "pagePath": "/card-pikachu-1st-edition-70-neo-genesis",
      "eventName": "card_page_view",
      "eventCount": 1
@@ -4038,11 +4043,6 @@
      "eventCount": 1
     },
     {
-     "pagePath": "/card-shining-celebi-106-neo-destiny",
-     "eventName": "card_page_view",
-     "eventCount": 1
-    },
-    {
      "pagePath": "/card-shining-magikarp-66-celebrations",
      "eventName": "card_page_view",
      "eventCount": 1
@@ -4058,6 +4058,11 @@
      "eventCount": 1
     },
     {
+     "pagePath": "/card-togepi-56-neo-destiny",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
      "pagePath": "/card-umbreon-13-neo-discovery",
      "eventName": "card_page_view",
      "eventCount": 1
@@ -4069,6 +4074,11 @@
     },
     {
      "pagePath": "/card-umbreon-v-188-evolving-skies",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
+     "pagePath": "/card-umbreon-vmax-95-evolving-skies",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -4108,11 +4118,6 @@
      "eventCount": 1
     },
     {
-     "pagePath": "/harry-kane-cards",
-     "eventName": "signup_view",
-     "eventCount": 1
-    },
-    {
      "pagePath": "/indices",
      "eventName": "buystrip_click",
      "eventCount": 1
@@ -4125,11 +4130,6 @@
     {
      "pagePath": "/lamine-yamal-rookie-cards",
      "eventName": "signup_view",
-     "eventCount": 1
-    },
-    {
-     "pagePath": "/lionel-messi-cards",
-     "eventName": "click",
      "eventCount": 1
     },
     {
@@ -4164,11 +4164,6 @@
     },
     {
      "pagePath": "/pokemon-black-friday-2026",
-     "eventName": "signup_view",
-     "eventCount": 1
-    },
-    {
-     "pagePath": "/pokemon-booster-box-prices",
      "eventName": "signup_view",
      "eventCount": 1
     },
@@ -4218,11 +4213,6 @@
      "eventCount": 1
     },
     {
-     "pagePath": "/topps-chrome-updates-basketball",
-     "eventName": "signup_view",
-     "eventCount": 1
-    },
-    {
      "pagePath": "/topps-holiday-baseball-2026",
      "eventName": "signup_view",
      "eventCount": 1
@@ -4233,32 +4223,20 @@
      "eventCount": 1
     },
     {
-     "pagePath": "/topps-tier-one-baseball",
+     "pagePath": "/topps-pristine-basketball",
      "eventName": "signup_view",
      "eventCount": 1
     },
     {
-     "pagePath": "/what-is-a-1st-bowman-card",
+     "pagePath": "/victor-wembanyama-rookie-cards",
      "eventName": "signup_view",
      "eventCount": 1
     }
    ],
-   "rowCount": 99
+   "rowCount": 96
   },
   "pageClicksDaily7": {
    "rows": [
-    {
-     "pagePath": "/mcdonalds-pokemon-cards-2026",
-     "date": "20261121",
-     "eventName": "click",
-     "eventCount": 6
-    },
-    {
-     "pagePath": "/lionel-messi-cards",
-     "date": "20261121",
-     "eventName": "click",
-     "eventCount": 1
-    },
     {
      "pagePath": "/mcdonalds-pokemon-cards-2026",
      "date": "20261122",
@@ -4350,10 +4328,15 @@
      "eventCount": 1
     }
    ],
-   "rowCount": 17
+   "rowCount": 15
   },
   "cardClicks7": {
    "rows": [
+    {
+     "pagePathPlusQueryString": "/card-shining-celebi-106-neo-destiny",
+     "eventName": "card_page_view",
+     "eventCount": 2
+    },
     {
      "pagePathPlusQueryString": "/card-umbreon-17-celebrations",
      "eventName": "card_page_view",
@@ -4363,6 +4346,11 @@
      "pagePathPlusQueryString": "/card?id=hf19-sv69",
      "eventName": "card_page_view",
      "eventCount": 2
+    },
+    {
+     "pagePathPlusQueryString": "/card-angeibel-gomez-bcb26-auto",
+     "eventName": "card_page_view",
+     "eventCount": 1
     },
     {
      "pagePathPlusQueryString": "/card-chansey-shadowless-3-base-set",
@@ -4380,17 +4368,12 @@
      "eventCount": 1
     },
     {
-     "pagePathPlusQueryString": "/card-dark-alakazam-1-team-rocket",
-     "eventName": "card_page_view",
-     "eventCount": 1
-    },
-    {
      "pagePathPlusQueryString": "/card-dark-ampharos-1-neo-destiny",
      "eventName": "card_page_view",
      "eventCount": 1
     },
     {
-     "pagePathPlusQueryString": "/card-dark-dragonite-5-team-rocket",
+     "pagePathPlusQueryString": "/card-dark-crobat-2-neo-destiny",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -4401,6 +4384,11 @@
     },
     {
      "pagePathPlusQueryString": "/card-dark-porygon2-8-neo-destiny",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
+     "pagePathPlusQueryString": "/card-dark-slowking-20-neo-destiny",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -4420,12 +4408,12 @@
      "eventCount": 1
     },
     {
-     "pagePathPlusQueryString": "/card-ho-oh-1st-edition-18-neo-revelation",
+     "pagePathPlusQueryString": "/card-haunter-1st-edition-6-fossil",
      "eventName": "card_page_view",
      "eventCount": 1
     },
     {
-     "pagePathPlusQueryString": "/card-houndoom-1st-edition-8-neo-revelation",
+     "pagePathPlusQueryString": "/card-ho-oh-1st-edition-18-neo-revelation",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -4490,6 +4478,11 @@
      "eventCount": 1
     },
     {
+     "pagePathPlusQueryString": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
      "pagePathPlusQueryString": "/card-pikachu-1st-edition-70-neo-genesis",
      "eventName": "card_page_view",
      "eventCount": 1
@@ -4510,11 +4503,6 @@
      "eventCount": 1
     },
     {
-     "pagePathPlusQueryString": "/card-shining-celebi-106-neo-destiny",
-     "eventName": "card_page_view",
-     "eventCount": 1
-    },
-    {
      "pagePathPlusQueryString": "/card-shining-magikarp-66-celebrations",
      "eventName": "card_page_view",
      "eventCount": 1
@@ -4530,6 +4518,11 @@
      "eventCount": 1
     },
     {
+     "pagePathPlusQueryString": "/card-togepi-56-neo-destiny",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
      "pagePathPlusQueryString": "/card-umbreon-13-neo-discovery",
      "eventName": "card_page_view",
      "eventCount": 1
@@ -4541,6 +4534,11 @@
     },
     {
      "pagePathPlusQueryString": "/card-umbreon-v-188-evolving-skies",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
+     "pagePathPlusQueryString": "/card-umbreon-vmax-95-evolving-skies",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -4565,12 +4563,22 @@
      "eventCount": 1
     },
     {
+     "pagePathPlusQueryString": "/card?id=fo1e-5",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
      "pagePathPlusQueryString": "/card?id=hf19-sv49",
      "eventName": "card_page_view",
      "eventCount": 1
     },
     {
      "pagePathPlusQueryString": "/card?id=hf19-sv56",
+     "eventName": "card_page_view",
+     "eventCount": 1
+    },
+    {
+     "pagePathPlusQueryString": "/card?id=meg25-187",
      "eventName": "card_page_view",
      "eventCount": 1
     },
@@ -4590,41 +4598,41 @@
      "eventCount": 1
     }
    ],
-   "rowCount": 47
+   "rowCount": 53
   },
   "pageCountry7": {
    "rows": [
     {
-     "pagePath": "/mcdonalds-pokemon-cards-2026",
-     "country": "United States",
-     "sessions": 23,
-     "keyEvents": 15,
-     "screenPageViews": 27,
-     "userEngagementDuration": 570
-    },
-    {
      "pagePath": "/best-hobby-boxes-2026",
      "country": "United States",
-     "sessions": 21,
+     "sessions": 20,
      "keyEvents": 1,
-     "screenPageViews": 22,
-     "userEngagementDuration": 285
+     "screenPageViews": 21,
+     "userEngagementDuration": 236
+    },
+    {
+     "pagePath": "/mcdonalds-pokemon-cards-2026",
+     "country": "United States",
+     "sessions": 20,
+     "keyEvents": 9,
+     "screenPageViews": 24,
+     "userEngagementDuration": 248
     },
     {
      "pagePath": "/card",
      "country": "Singapore",
-     "sessions": 18,
+     "sessions": 19,
      "keyEvents": 0,
-     "screenPageViews": 18,
+     "screenPageViews": 19,
      "userEngagementDuration": 0
     },
     {
      "pagePath": "/",
      "country": "United States",
-     "sessions": 7,
+     "sessions": 11,
      "keyEvents": 0,
-     "screenPageViews": 9,
-     "userEngagementDuration": 29
+     "screenPageViews": 13,
+     "userEngagementDuration": 38
     },
     {
      "pagePath": "/indices",
@@ -4635,12 +4643,12 @@
      "userEngagementDuration": 45
     },
     {
-     "pagePath": "/topps-flagship-basketball-2026-27",
-     "country": "Singapore",
-     "sessions": 5,
+     "pagePath": "/",
+     "country": "Brazil",
+     "sessions": 6,
      "keyEvents": 0,
-     "screenPageViews": 5,
-     "userEngagementDuration": 0
+     "screenPageViews": 6,
+     "userEngagementDuration": 29
     },
     {
      "pagePath": "/topps-holiday-baseball-2026",
@@ -4651,14 +4659,6 @@
      "userEngagementDuration": 8
     },
     {
-     "pagePath": "/",
-     "country": "Brazil",
-     "sessions": 4,
-     "keyEvents": 0,
-     "screenPageViews": 4,
-     "userEngagementDuration": 15
-    },
-    {
      "pagePath": "/card",
      "country": "China",
      "sessions": 4,
@@ -4667,7 +4667,23 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/cooper-flagg-rookie-cards",
+     "country": "Singapore",
+     "sessions": 4,
+     "keyEvents": 0,
+     "screenPageViews": 4,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/lionel-messi-cards",
+     "country": "Singapore",
+     "sessions": 4,
+     "keyEvents": 0,
+     "screenPageViews": 4,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/mcdonalds-pokemon-cards-2026",
      "country": "Singapore",
      "sessions": 4,
      "keyEvents": 0,
@@ -4707,6 +4723,22 @@
      "userEngagementDuration": 29
     },
     {
+     "pagePath": "/pokemon-fossil-index",
+     "country": "China",
+     "sessions": 4,
+     "keyEvents": 0,
+     "screenPageViews": 4,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/topps-flagship-basketball-2026-27",
+     "country": "Singapore",
+     "sessions": 4,
+     "keyEvents": 0,
+     "screenPageViews": 4,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/topps-flagship-basketball-2026-27",
      "country": "United States",
      "sessions": 4,
@@ -4731,7 +4763,15 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/mcdonalds-pokemon-cards-2026",
+     "pagePath": "/cristiano-ronaldo-cards",
+     "country": "Singapore",
+     "sessions": 3,
+     "keyEvents": 0,
+     "screenPageViews": 3,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/pokemon-30th-celebration-binder-collection",
      "country": "Singapore",
      "sessions": 3,
      "keyEvents": 0,
@@ -4752,14 +4792,6 @@
      "sessions": 3,
      "keyEvents": 0,
      "screenPageViews": 5,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/topps-chrome-updates-basketball",
-     "country": "Singapore",
-     "sessions": 3,
-     "keyEvents": 0,
-     "screenPageViews": 3,
      "userEngagementDuration": 0
     },
     {
@@ -4827,6 +4859,22 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/card-angeibel-gomez-bcb26-auto",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "screenPageViews": 2,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/card-haunter-1st-edition-6-fossil",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "screenPageViews": 2,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/card-shining-magikarp-66-celebrations",
      "country": "Singapore",
      "sessions": 2,
@@ -4836,22 +4884,6 @@
     },
     {
      "pagePath": "/card-umbreon-17-celebrations",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "screenPageViews": 2,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/cooper-flagg-rookie-cards",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "screenPageViews": 2,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/cristiano-ronaldo-cards",
      "country": "Singapore",
      "sessions": 2,
      "keyEvents": 0,
@@ -4883,14 +4915,6 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/pokemon-30th-celebration-binder-collection",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "screenPageViews": 2,
-     "userEngagementDuration": 0
-    },
-    {
      "pagePath": "/pokemon-black-friday-2026",
      "country": "Singapore",
      "sessions": 2,
@@ -4899,27 +4923,11 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/pokemon-booster-box-prices",
-     "country": "United States",
-     "sessions": 2,
-     "keyEvents": 2,
-     "screenPageViews": 2,
-     "userEngagementDuration": 25
-    },
-    {
      "pagePath": "/pokemon-delta-reign-2026",
      "country": "Brazil",
      "sessions": 2,
      "keyEvents": 0,
      "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/pokemon-fossil-index",
-     "country": "China",
-     "sessions": 2,
-     "keyEvents": 0,
-     "screenPageViews": 2,
      "userEngagementDuration": 0
     },
     {
@@ -4939,7 +4947,23 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/psa-grading-guide",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "screenPageViews": 2,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/scarlet-violet-151-index",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "screenPageViews": 2,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/tag-grading-guide",
      "country": "Singapore",
      "sessions": 2,
      "keyEvents": 0,
@@ -4971,6 +4995,14 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/topps-chrome-updates-basketball",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "screenPageViews": 2,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/topps-definitive-basketball",
      "country": "Singapore",
      "sessions": 2,
@@ -4988,14 +5020,6 @@
     },
     {
      "pagePath": "/topps-museum-collection-baseball",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "screenPageViews": 2,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/topps-pristine-basketball",
      "country": "Singapore",
      "sessions": 2,
      "keyEvents": 0,
@@ -5061,6 +5085,14 @@
     {
      "pagePath": "/",
      "country": "Paraguay",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 4
+    },
+    {
+     "pagePath": "/",
+     "country": "Spain",
      "sessions": 1,
      "keyEvents": 0,
      "screenPageViews": 1,
@@ -5180,6 +5212,14 @@
     },
     {
      "pagePath": "/bowman-football",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/bowman-football",
      "country": "United States",
      "sessions": 1,
      "keyEvents": 1,
@@ -5227,8 +5267,8 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/card-angeibel-gomez-bcb26-auto",
-     "country": "Singapore",
+     "pagePath": "/card-celebi-venusaur-gx-1-team-up",
+     "country": "China",
      "sessions": 1,
      "keyEvents": 0,
      "screenPageViews": 1,
@@ -5291,14 +5331,6 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/card-dark-alakazam-1-team-rocket",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
      "pagePath": "/card-dark-ampharos-1-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
@@ -5307,7 +5339,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/card-dark-charizard-4-team-rocket",
+     "pagePath": "/card-dark-crobat-2-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5316,14 +5348,6 @@
     },
     {
      "pagePath": "/card-dark-donphan-3-neo-destiny",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/card-dark-dragonite-5-team-rocket",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5355,7 +5379,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/card-dark-hypno-9-team-rocket",
+     "pagePath": "/card-dark-porygon2-8-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5363,7 +5387,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/card-dark-porygon2-8-neo-destiny",
+     "pagePath": "/card-dark-slowking-20-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5419,6 +5443,14 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/card-gengar-5-fossil",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/card-glaceon-v-175-evolving-skies",
      "country": "Singapore",
      "sessions": 1,
@@ -5435,6 +5467,14 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/card-golurk-v-182-evolving-skies",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/card-greninja-gx-sv56-hidden-fates",
      "country": "Singapore",
      "sessions": 1,
@@ -5444,14 +5484,6 @@
     },
     {
      "pagePath": "/card-gyarados-vmax-207-evolving-skies",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/card-haunter-1st-edition-6-fossil",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5484,14 +5516,6 @@
     },
     {
      "pagePath": "/card-ho-oh-7-neo-revelation",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/card-houndoom-1st-edition-8-neo-revelation",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5541,6 +5565,14 @@
     {
      "pagePath": "/card-kabutops-6-neo-discovery",
      "country": "China",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/card-leafeon-v-167-evolving-skies",
+     "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
      "screenPageViews": 1,
@@ -5651,14 +5683,6 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/card-meganium-10-neo-genesis",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
      "pagePath": "/card-mew-ex-193-scarlet-violet-151",
      "country": "Singapore",
      "sessions": 1,
@@ -5689,6 +5713,14 @@
      "keyEvents": 0,
      "screenPageViews": 1,
      "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "country": "United States",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 1
     },
     {
      "pagePath": "/card-pichu-12-neo-genesis",
@@ -5739,6 +5771,14 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/card-poliwrath-9-neo-discovery",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/card-psyduck-175-scarlet-violet-151",
      "country": "Singapore",
      "sessions": 1,
@@ -5764,6 +5804,14 @@
     },
     {
      "pagePath": "/card-shining-celebi-106-neo-destiny",
+     "country": "Canada",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/card-shining-celebi-106-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5779,6 +5827,14 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/card-smeargle-11-neo-discovery",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/card-sylveon-v-184-evolving-skies",
      "country": "Singapore",
      "sessions": 1,
@@ -5788,6 +5844,14 @@
     },
     {
      "pagePath": "/card-sylveon-vmax-211-evolving-skies",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/card-togepi-56-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5819,6 +5883,14 @@
      "userEngagementDuration": 0
     },
     {
+     "pagePath": "/card-umbreon-vmax-95-evolving-skies",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
      "pagePath": "/card-wartortle-171-scarlet-violet-151",
      "country": "Singapore",
      "sessions": 1,
@@ -5827,7 +5899,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/charizard-ex-worth",
+     "pagePath": "/card-wobbuffet-16-neo-discovery",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5836,11 +5908,11 @@
     },
     {
      "pagePath": "/charizard-ex-worth",
-     "country": "United States",
+     "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
-     "screenPageViews": 2,
-     "userEngagementDuration": 2
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
     },
     {
      "pagePath": "/deals",
@@ -5869,14 +5941,6 @@
     {
      "pagePath": "/delta-reign-vs-pitch-black",
      "country": "United States",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/erling-haaland-rookie-cards",
-     "country": "China",
      "sessions": 1,
      "keyEvents": 0,
      "screenPageViews": 1,
@@ -5923,7 +5987,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/harry-kane-cards",
+     "pagePath": "/hobby-box-roi-calculator",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -5931,8 +5995,8 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/hobby-box-roi-calculator",
-     "country": "Singapore",
+     "pagePath": "/indices",
+     "country": "Canada",
      "sessions": 1,
      "keyEvents": 0,
      "screenPageViews": 1,
@@ -5953,22 +6017,6 @@
      "keyEvents": 0,
      "screenPageViews": 1,
      "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/lionel-messi-cards",
-     "country": "Greece",
-     "sessions": 1,
-     "keyEvents": 1,
-     "screenPageViews": 1,
-     "userEngagementDuration": 13
-    },
-    {
-     "pagePath": "/mcdonalds-pokemon-cards-2026",
-     "country": "Australia",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 7
     },
     {
      "pagePath": "/mlb-cards",
@@ -6035,14 +6083,6 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/pokemon-base-set-index",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
      "pagePath": "/pokemon-black-friday-2026",
      "country": "China",
      "sessions": 1,
@@ -6057,6 +6097,30 @@
      "keyEvents": 0,
      "screenPageViews": 1,
      "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/pokemon-black-friday-2026",
+     "country": "Netherlands",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/pokemon-black-friday-2026",
+     "country": "United Arab Emirates",
+     "sessions": 1,
+     "keyEvents": 0,
+     "screenPageViews": 1,
+     "userEngagementDuration": 0
+    },
+    {
+     "pagePath": "/pokemon-booster-box-prices",
+     "country": "United States",
+     "sessions": 1,
+     "keyEvents": 2,
+     "screenPageViews": 1,
+     "userEngagementDuration": 21
     },
     {
      "pagePath": "/pokemon-card-gift-guide-2026",
@@ -6099,7 +6163,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/psa-grading-guide",
+     "pagePath": "/prismatic-evolutions-index",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -6131,14 +6195,6 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/tag-grading-guide",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
      "pagePath": "/team-up-index",
      "country": "United States",
      "sessions": 1,
@@ -6147,15 +6203,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/topps-chrome-baseball-2026",
-     "country": "China",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/topps-chrome-baseball-2026",
+     "pagePath": "/topps-chrome-cactus-jack-basketball",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -6187,23 +6235,7 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/topps-pristine-basketball",
-     "country": "China",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/topps-pristine-basketball",
-     "country": "United States",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
-     "pagePath": "/topps-tier-one-baseball",
+     "pagePath": "/topps-inception-basketball",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -6211,8 +6243,8 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/topps-tier-one-baseball",
-     "country": "United States",
+     "pagePath": "/topps-pristine-basketball",
+     "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
      "screenPageViews": 1,
@@ -6243,14 +6275,6 @@
      "userEngagementDuration": 0
     },
     {
-     "pagePath": "/what-is-a-1st-bowman-card",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "screenPageViews": 1,
-     "userEngagementDuration": 0
-    },
-    {
      "pagePath": "/world-cup-2026-soccer-cards",
      "country": "Brazil",
      "sessions": 1,
@@ -6259,55 +6283,55 @@
      "userEngagementDuration": 17
     }
    ],
-   "rowCount": 208
+   "rowCount": 210
   },
   "landingCountry7": {
    "rows": [
     {
      "landingPage": "/mcdonalds-pokemon-cards-2026",
      "country": "United States",
-     "sessions": 23,
-     "keyEvents": 15,
-     "averageSessionDuration": 75.10224852173914
+     "sessions": 20,
+     "keyEvents": 9,
+     "averageSessionDuration": 70.08870784999999
     },
     {
      "landingPage": "/best-hobby-boxes-2026",
      "country": "United States",
-     "sessions": 20,
+     "sessions": 19,
      "keyEvents": 3,
-     "averageSessionDuration": 32.108671
+     "averageSessionDuration": 30.602043736842102
     },
     {
      "landingPage": "/card",
      "country": "Singapore",
-     "sessions": 18,
+     "sessions": 19,
      "keyEvents": 0,
-     "averageSessionDuration": 0.20923666666666665
+     "averageSessionDuration": 0.31457284210526315
     },
     {
      "landingPage": "/",
      "country": "United States",
-     "sessions": 5,
+     "sessions": 9,
      "keyEvents": 0,
-     "averageSessionDuration": 8.181386400000001
-    },
-    {
-     "landingPage": "/topps-flagship-basketball-2026-27",
-     "country": "Singapore",
-     "sessions": 5,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.4216212
+     "averageSessionDuration": 5.398482777777777
     },
     {
      "landingPage": "/",
      "country": "Brazil",
-     "sessions": 4,
+     "sessions": 6,
      "keyEvents": 0,
-     "averageSessionDuration": 2.1849135
+     "averageSessionDuration": 3.058253
     },
     {
      "landingPage": "/card",
      "country": "China",
+     "sessions": 4,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/cooper-flagg-rookie-cards",
+     "country": "Singapore",
      "sessions": 4,
      "keyEvents": 0,
      "averageSessionDuration": 0
@@ -6318,6 +6342,13 @@
      "sessions": 4,
      "keyEvents": 0,
      "averageSessionDuration": 0.23382275
+    },
+    {
+     "landingPage": "/mcdonalds-pokemon-cards-2026",
+     "country": "Singapore",
+     "sessions": 4,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.2552335
     },
     {
      "landingPage": "/nfl-rookie-cards-2026",
@@ -6334,7 +6365,21 @@
      "averageSessionDuration": 31.2966155
     },
     {
-     "landingPage": "",
+     "landingPage": "/pokemon-fossil-index",
+     "country": "China",
+     "sessions": 4,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/topps-flagship-basketball-2026-27",
+     "country": "Singapore",
+     "sessions": 4,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.38438925
+    },
+    {
+     "landingPage": "(not set)",
      "country": "United States",
      "sessions": 3,
      "keyEvents": 0,
@@ -6348,6 +6393,13 @@
      "averageSessionDuration": 3.721291666666667
     },
     {
+     "landingPage": "/cristiano-ronaldo-cards",
+     "country": "Singapore",
+     "sessions": 3,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.07385033333333334
+    },
+    {
      "landingPage": "/indices",
      "country": "United States",
      "sessions": 3,
@@ -6355,18 +6407,18 @@
      "averageSessionDuration": 1.2578893333333332
     },
     {
-     "landingPage": "/mcdonalds-pokemon-cards-2026",
-     "country": "Singapore",
-     "sessions": 3,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.34031133333333335
-    },
-    {
      "landingPage": "/panini-donruss-football-2026",
      "country": "United States",
      "sessions": 3,
      "keyEvents": 0,
      "averageSessionDuration": 202.31292800000003
+    },
+    {
+     "landingPage": "/pokemon-30th-celebration-binder-collection",
+     "country": "Singapore",
+     "sessions": 3,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.21356133333333335
     },
     {
      "landingPage": "/pokemon-30th-celebration-binder-collection",
@@ -6381,13 +6433,6 @@
      "sessions": 3,
      "keyEvents": 0,
      "averageSessionDuration": 10.509148999999999
-    },
-    {
-     "landingPage": "/topps-chrome-updates-basketball",
-     "country": "Singapore",
-     "sessions": 3,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.17914433333333335
     },
     {
      "landingPage": "/topps-holiday-baseball-2026",
@@ -6422,7 +6467,7 @@
      "country": "Canada",
      "sessions": 2,
      "keyEvents": 0,
-     "averageSessionDuration": 37.666366999999994
+     "averageSessionDuration": 37.666367
     },
     {
      "landingPage": "/best-hobby-boxes-2026",
@@ -6437,6 +6482,20 @@
      "sessions": 2,
      "keyEvents": 0,
      "averageSessionDuration": 0.11419
+    },
+    {
+     "landingPage": "/card-angeibel-gomez-bcb26-auto",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.0821845
+    },
+    {
+     "landingPage": "/card-haunter-1st-edition-6-fossil",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.142027
     },
     {
      "landingPage": "/card-shining-magikarp-66-celebrations",
@@ -6460,20 +6519,6 @@
      "averageSessionDuration": 0.0378315
     },
     {
-     "landingPage": "/cooper-flagg-rookie-cards",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/cristiano-ronaldo-cards",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.1107755
-    },
-    {
      "landingPage": "/mcdonalds-pokemon-cards-2026",
      "country": "Canada",
      "sessions": 2,
@@ -6488,29 +6533,8 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/pokemon-30th-celebration-binder-collection",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.320342
-    },
-    {
      "landingPage": "/pokemon-black-friday-2026",
      "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/pokemon-booster-box-prices",
-     "country": "United States",
-     "sessions": 2,
-     "keyEvents": 2,
-     "averageSessionDuration": 12.3211255
-    },
-    {
-     "landingPage": "/pokemon-fossil-index",
-     "country": "China",
      "sessions": 2,
      "keyEvents": 0,
      "averageSessionDuration": 0
@@ -6530,7 +6554,21 @@
      "averageSessionDuration": 0
     },
     {
+     "landingPage": "/psa-grading-guide",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
      "landingPage": "/scarlet-violet-151-index",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/tag-grading-guide",
      "country": "Singapore",
      "sessions": 2,
      "keyEvents": 0,
@@ -6556,6 +6594,13 @@
      "sessions": 2,
      "keyEvents": 0,
      "averageSessionDuration": 0.2415355
+    },
+    {
+     "landingPage": "/topps-chrome-updates-basketball",
+     "country": "Singapore",
+     "sessions": 2,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
     },
     {
      "landingPage": "/topps-chrome-updates-basketball",
@@ -6600,13 +6645,6 @@
      "averageSessionDuration": 0.333871
     },
     {
-     "landingPage": "/topps-pristine-basketball",
-     "country": "Singapore",
-     "sessions": 2,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.4351675
-    },
-    {
      "landingPage": "/van-gogh-pikachu-worth",
      "country": "Singapore",
      "sessions": 2,
@@ -6618,7 +6656,7 @@
      "country": "Singapore",
      "sessions": 2,
      "keyEvents": 0,
-     "averageSessionDuration": 0.478308
+     "averageSessionDuration": 0.336343
     },
     {
      "landingPage": "(not set)",
@@ -6661,6 +6699,13 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 2.310089
+    },
+    {
+     "landingPage": "/",
+     "country": "Spain",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 2.238222
     },
     {
      "landingPage": "/",
@@ -6747,6 +6792,13 @@
      "averageSessionDuration": 0
     },
     {
+     "landingPage": "/bowman-football",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
      "landingPage": "/card",
      "country": "Japan",
      "sessions": 1,
@@ -6775,8 +6827,8 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/card-angeibel-gomez-bcb26-auto",
-     "country": "Singapore",
+     "landingPage": "/card-celebi-venusaur-gx-1-team-up",
+     "country": "China",
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
@@ -6824,13 +6876,6 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/card-dark-alakazam-1-team-rocket",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.314378
-    },
-    {
      "landingPage": "/card-dark-ampharos-1-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
@@ -6838,11 +6883,11 @@
      "averageSessionDuration": 0.318952
     },
     {
-     "landingPage": "/card-dark-charizard-4-team-rocket",
+     "landingPage": "/card-dark-crobat-2-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
-     "averageSessionDuration": 0
+     "averageSessionDuration": 0.119909
     },
     {
      "landingPage": "/card-dark-donphan-3-neo-destiny",
@@ -6850,13 +6895,6 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/card-dark-dragonite-5-team-rocket",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.091373
     },
     {
      "landingPage": "/card-dark-espeon-4-neo-destiny",
@@ -6880,18 +6918,18 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/card-dark-hypno-9-team-rocket",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
-    },
-    {
      "landingPage": "/card-dark-porygon2-8-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0.318553
+    },
+    {
+     "landingPage": "/card-dark-slowking-20-neo-destiny",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.112712
     },
     {
      "landingPage": "/card-dark-typhlosion-10-neo-destiny",
@@ -6929,7 +6967,7 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/card-gengar-1st-edition-5-fossil",
+     "landingPage": "/card-gengar-5-fossil",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -6950,18 +6988,18 @@
      "averageSessionDuration": 0
     },
     {
+     "landingPage": "/card-golurk-v-182-evolving-skies",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
      "landingPage": "/card-gyarados-vmax-207-evolving-skies",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0.267456
-    },
-    {
-     "landingPage": "/card-haunter-1st-edition-6-fossil",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
     },
     {
      "landingPage": "/card-haunter-63-skyridge",
@@ -6990,13 +7028,6 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/card-houndoom-1st-edition-8-neo-revelation",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.127339
     },
     {
      "landingPage": "/card-houndoom-4-neo-discovery",
@@ -7036,6 +7067,13 @@
     {
      "landingPage": "/card-kabutops-6-neo-discovery",
      "country": "China",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/card-leafeon-v-167-evolving-skies",
+     "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
@@ -7132,13 +7170,6 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/card-meganium-10-neo-genesis",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.059803
-    },
-    {
      "landingPage": "/card-mew-ex-193-scarlet-violet-151",
      "country": "Singapore",
      "sessions": 1,
@@ -7158,6 +7189,13 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0.344399
+    },
+    {
+     "landingPage": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "country": "United States",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 4.828374
     },
     {
      "landingPage": "/card-pichu-12-neo-genesis",
@@ -7202,6 +7240,13 @@
      "averageSessionDuration": 0.16717
     },
     {
+     "landingPage": "/card-poliwrath-9-neo-discovery",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
      "landingPage": "/card-psyduck-175-scarlet-violet-151",
      "country": "Singapore",
      "sessions": 1,
@@ -7224,6 +7269,13 @@
     },
     {
      "landingPage": "/card-shining-celebi-106-neo-destiny",
+     "country": "Canada",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 4.860189
+    },
+    {
+     "landingPage": "/card-shining-celebi-106-neo-destiny",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -7235,6 +7287,13 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 1.082536
+    },
+    {
+     "landingPage": "/card-smeargle-11-neo-discovery",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
     },
     {
      "landingPage": "/card-sylveon-v-184-evolving-skies",
@@ -7249,6 +7308,13 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0.458554
+    },
+    {
+     "landingPage": "/card-togepi-56-neo-destiny",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.082784
     },
     {
      "landingPage": "/card-tyranitar-12-neo-discovery",
@@ -7272,7 +7338,21 @@
      "averageSessionDuration": 0.151508
     },
     {
+     "landingPage": "/card-umbreon-vmax-95-evolving-skies",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0.391931
+    },
+    {
      "landingPage": "/card-wartortle-171-scarlet-violet-151",
+     "country": "Singapore",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/card-wobbuffet-16-neo-discovery",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -7284,13 +7364,6 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0.266877
-    },
-    {
-     "landingPage": "/charizard-ex-worth",
-     "country": "United States",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 21.84372
     },
     {
      "landingPage": "/delta-reign-index",
@@ -7309,13 +7382,6 @@
     {
      "landingPage": "/delta-reign-vs-pitch-black",
      "country": "United States",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/erling-haaland-rookie-cards",
-     "country": "China",
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
@@ -7356,15 +7422,15 @@
      "averageSessionDuration": 105.900512
     },
     {
-     "landingPage": "/harry-kane-cards",
+     "landingPage": "/hobby-box-roi-calculator",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
-     "averageSessionDuration": 0.465682
+     "averageSessionDuration": 0
     },
     {
-     "landingPage": "/hobby-box-roi-calculator",
-     "country": "Singapore",
+     "landingPage": "/indices",
+     "country": "Canada",
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
@@ -7389,20 +7455,6 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/lionel-messi-cards",
-     "country": "Greece",
-     "sessions": 1,
-     "keyEvents": 1,
-     "averageSessionDuration": 26.946658
-    },
-    {
-     "landingPage": "/mcdonalds-pokemon-cards-2026",
-     "country": "Australia",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 7.989034
     },
     {
      "landingPage": "/mlb-cards",
@@ -7454,13 +7506,6 @@
      "averageSessionDuration": 9.248831
     },
     {
-     "landingPage": "/pokemon-base-set-index",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
-    },
-    {
      "landingPage": "/pokemon-black-friday-2026",
      "country": "China",
      "sessions": 1,
@@ -7473,6 +7518,27 @@
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/pokemon-black-friday-2026",
+     "country": "Netherlands",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/pokemon-black-friday-2026",
+     "country": "United Arab Emirates",
+     "sessions": 1,
+     "keyEvents": 0,
+     "averageSessionDuration": 0
+    },
+    {
+     "landingPage": "/pokemon-booster-box-prices",
+     "country": "United States",
+     "sessions": 1,
+     "keyEvents": 2,
+     "averageSessionDuration": 21.019587
     },
     {
      "landingPage": "/pokemon-card-gift-guide-2026",
@@ -7517,7 +7583,7 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/psa-grading-guide",
+     "landingPage": "/prismatic-evolutions-index",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
@@ -7531,25 +7597,11 @@
      "averageSessionDuration": 0.505981
     },
     {
-     "landingPage": "/tag-grading-guide",
+     "landingPage": "/topps-chrome-cactus-jack-basketball",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
      "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/topps-chrome-baseball-2026",
-     "country": "China",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 4.974886
-    },
-    {
-     "landingPage": "/topps-chrome-baseball-2026",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.476521
     },
     {
      "landingPage": "/topps-chrome-formula-1-2026",
@@ -7573,32 +7625,18 @@
      "averageSessionDuration": 0.505851
     },
     {
-     "landingPage": "/topps-pristine-basketball",
-     "country": "China",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/topps-pristine-basketball",
-     "country": "United States",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0
-    },
-    {
-     "landingPage": "/topps-tier-one-baseball",
+     "landingPage": "/topps-inception-basketball",
      "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
-     "averageSessionDuration": 0.522499
+     "averageSessionDuration": 0
     },
     {
-     "landingPage": "/topps-tier-one-baseball",
-     "country": "United States",
+     "landingPage": "/topps-pristine-basketball",
+     "country": "Singapore",
      "sessions": 1,
      "keyEvents": 0,
-     "averageSessionDuration": 0
+     "averageSessionDuration": 0.328975
     },
     {
      "landingPage": "/van-gogh-pikachu-worth",
@@ -7629,13 +7667,6 @@
      "averageSessionDuration": 0
     },
     {
-     "landingPage": "/what-is-a-1st-bowman-card",
-     "country": "Singapore",
-     "sessions": 1,
-     "keyEvents": 0,
-     "averageSessionDuration": 0.601503
-    },
-    {
      "landingPage": "/world-cup-2026-soccer-cards",
      "country": "Brazil",
      "sessions": 1,
@@ -7643,7 +7674,7 @@
      "averageSessionDuration": 24.534243
     }
    ],
-   "rowCount": 197
+   "rowCount": 198
   },
   "leagueCampaignDaily28": {
    "rows": [],
@@ -7729,37 +7760,37 @@
   "pages7": {
    "rows": [
     {
-     "pagePath": "/mcdonalds-pokemon-cards-2026",
-     "screenPageViews": 33,
-     "activeUsers": 29,
-     "userEngagementDuration": 608,
-     "keyEvents": 15
-    },
-    {
      "pagePath": "/",
-     "screenPageViews": 29,
-     "activeUsers": 26,
-     "userEngagementDuration": 123,
+     "screenPageViews": 36,
+     "activeUsers": 33,
+     "userEngagementDuration": 150,
      "keyEvents": 0
     },
     {
+     "pagePath": "/mcdonalds-pokemon-cards-2026",
+     "screenPageViews": 30,
+     "activeUsers": 26,
+     "userEngagementDuration": 279,
+     "keyEvents": 9
+    },
+    {
      "pagePath": "/best-hobby-boxes-2026",
-     "screenPageViews": 27,
-     "activeUsers": 25,
-     "userEngagementDuration": 358,
+     "screenPageViews": 26,
+     "activeUsers": 24,
+     "userEngagementDuration": 309,
      "keyEvents": 1
     },
     {
-     "pagePath": "/topps-flagship-basketball-2026-27",
-     "screenPageViews": 25,
-     "activeUsers": 9,
+     "pagePath": "/card",
+     "screenPageViews": 24,
+     "activeUsers": 24,
      "userEngagementDuration": 0,
      "keyEvents": 0
     },
     {
-     "pagePath": "/card",
-     "screenPageViews": 23,
-     "activeUsers": 23,
+     "pagePath": "/topps-flagship-basketball-2026-27",
+     "screenPageViews": 24,
+     "activeUsers": 8,
      "userEngagementDuration": 0,
      "keyEvents": 0
     },
@@ -7769,6 +7800,13 @@
      "activeUsers": 4,
      "userEngagementDuration": 0,
      "keyEvents": 0
+    },
+    {
+     "pagePath": "/pokemon-black-friday-2026",
+     "screenPageViews": 11,
+     "activeUsers": 10,
+     "userEngagementDuration": 91,
+     "keyEvents": 2
     },
     {
      "pagePath": "/pokemon-card-gift-guide-2026",
@@ -7792,16 +7830,9 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/pokemon-black-friday-2026",
-     "screenPageViews": 9,
-     "activeUsers": 8,
-     "userEngagementDuration": 91,
-     "keyEvents": 2
-    },
-    {
      "pagePath": "/topps-chrome-updates-basketball",
-     "screenPageViews": 8,
-     "activeUsers": 6,
+     "screenPageViews": 7,
+     "activeUsers": 5,
      "userEngagementDuration": 0,
      "keyEvents": 0
     },
@@ -7814,29 +7845,43 @@
     },
     {
      "pagePath": "/indices",
-     "screenPageViews": 5,
-     "activeUsers": 4,
+     "screenPageViews": 6,
+     "activeUsers": 5,
      "userEngagementDuration": 45,
      "keyEvents": 1
     },
     {
-     "pagePath": "/lionel-messi-cards",
-     "screenPageViews": 5,
-     "activeUsers": 5,
-     "userEngagementDuration": 13,
-     "keyEvents": 1
+     "pagePath": "/pokemon-30th-celebration-binder-collection",
+     "screenPageViews": 6,
+     "activeUsers": 6,
+     "userEngagementDuration": 20,
+     "keyEvents": 0
     },
     {
-     "pagePath": "/pokemon-30th-celebration-binder-collection",
-     "screenPageViews": 5,
+     "pagePath": "/pokemon-fossil-index",
+     "screenPageViews": 6,
      "activeUsers": 5,
-     "userEngagementDuration": 20,
+     "userEngagementDuration": 0,
      "keyEvents": 0
     },
     {
      "pagePath": "/pokemon-tcg-2026",
      "screenPageViews": 5,
      "activeUsers": 3,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/cooper-flagg-rookie-cards",
+     "screenPageViews": 4,
+     "activeUsers": 4,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/lionel-messi-cards",
+     "screenPageViews": 4,
+     "activeUsers": 4,
      "userEngagementDuration": 0,
      "keyEvents": 0
     },
@@ -7849,20 +7894,6 @@
     },
     {
      "pagePath": "/nfl-rookie-cards-2026",
-     "screenPageViews": 4,
-     "activeUsers": 4,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/pokemon-fossil-index",
-     "screenPageViews": 4,
-     "activeUsers": 3,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/topps-pristine-basketball",
      "screenPageViews": 4,
      "activeUsers": 4,
      "userEngagementDuration": 0,
@@ -7890,17 +7921,10 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/charizard-ex-worth",
-     "screenPageViews": 3,
-     "activeUsers": 2,
-     "userEngagementDuration": 2,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/erling-haaland-rookie-cards",
+     "pagePath": "/cristiano-ronaldo-cards",
      "screenPageViews": 3,
      "activeUsers": 3,
-     "userEngagementDuration": 111,
+     "userEngagementDuration": 0,
      "keyEvents": 0
     },
     {
@@ -7920,7 +7944,7 @@
     {
      "pagePath": "/ascended-heroes-index",
      "screenPageViews": 2,
-     "activeUsers": 1,
+     "activeUsers": 2,
      "userEngagementDuration": 0,
      "keyEvents": 0
     },
@@ -7933,6 +7957,34 @@
     },
     {
      "pagePath": "/bowman-chrome-sapphire-2026-index",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/bowman-football",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "userEngagementDuration": 12,
+     "keyEvents": 1
+    },
+    {
+     "pagePath": "/card-angeibel-gomez-bcb26-auto",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-haunter-1st-edition-6-fossil",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-shining-celebi-106-neo-destiny",
      "screenPageViews": 2,
      "activeUsers": 2,
      "userEngagementDuration": 0,
@@ -7953,24 +8005,17 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/cooper-flagg-rookie-cards",
-     "screenPageViews": 2,
-     "activeUsers": 2,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/cristiano-ronaldo-cards",
-     "screenPageViews": 2,
-     "activeUsers": 2,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/delta-reign-vs-pitch-black",
      "screenPageViews": 2,
      "activeUsers": 2,
      "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/erling-haaland-rookie-cards",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "userEngagementDuration": 111,
      "keyEvents": 0
     },
     {
@@ -7995,14 +8040,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/pokemon-booster-box-prices",
+     "pagePath": "/pokemon-grading-premiums",
      "screenPageViews": 2,
      "activeUsers": 2,
-     "userEngagementDuration": 25,
-     "keyEvents": 2
+     "userEngagementDuration": 0,
+     "keyEvents": 0
     },
     {
-     "pagePath": "/pokemon-grading-premiums",
+     "pagePath": "/psa-grading-guide",
      "screenPageViews": 2,
      "activeUsers": 2,
      "userEngagementDuration": 0,
@@ -8023,7 +8068,7 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/topps-chrome-baseball-2026",
+     "pagePath": "/tag-grading-guide",
      "screenPageViews": 2,
      "activeUsers": 2,
      "userEngagementDuration": 0,
@@ -8052,13 +8097,6 @@
     },
     {
      "pagePath": "/topps-museum-collection-baseball",
-     "screenPageViews": 2,
-     "activeUsers": 2,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/topps-tier-one-baseball",
      "screenPageViews": 2,
      "activeUsers": 2,
      "userEngagementDuration": 0,
@@ -8107,13 +8145,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/bowman-football",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 12,
-     "keyEvents": 1
-    },
-    {
      "pagePath": "/card-abra-1st-edition-43-base-set",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -8135,7 +8166,7 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-angeibel-gomez-bcb26-auto",
+     "pagePath": "/card-celebi-venusaur-gx-1-team-up",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8191,13 +8222,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-dark-alakazam-1-team-rocket",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-dark-ampharos-1-neo-destiny",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -8205,7 +8229,7 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-dark-charizard-4-team-rocket",
+     "pagePath": "/card-dark-crobat-2-neo-destiny",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8213,13 +8237,6 @@
     },
     {
      "pagePath": "/card-dark-donphan-3-neo-destiny",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-dark-dragonite-5-team-rocket",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8247,14 +8264,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-dark-hypno-9-team-rocket",
+     "pagePath": "/card-dark-porygon2-8-neo-destiny",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-dark-porygon2-8-neo-destiny",
+     "pagePath": "/card-dark-slowking-20-neo-destiny",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8303,6 +8320,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-gengar-5-fossil",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-glaceon-v-175-evolving-skies",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -8317,6 +8341,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-golurk-v-182-evolving-skies",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-greninja-gx-sv56-hidden-fates",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -8325,13 +8356,6 @@
     },
     {
      "pagePath": "/card-gyarados-vmax-207-evolving-skies",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-haunter-1st-edition-6-fossil",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8360,13 +8384,6 @@
     },
     {
      "pagePath": "/card-ho-oh-7-neo-revelation",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-houndoom-1st-edition-8-neo-revelation",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8409,6 +8426,13 @@
     },
     {
      "pagePath": "/card-kabutops-6-neo-discovery",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-leafeon-v-167-evolving-skies",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8506,13 +8530,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-meganium-10-neo-genesis",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-mew-ex-193-scarlet-violet-151",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -8538,6 +8555,13 @@
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 1,
      "keyEvents": 0
     },
     {
@@ -8583,6 +8607,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-poliwrath-9-neo-discovery",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-psyduck-175-scarlet-violet-151",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -8604,14 +8635,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-shining-celebi-106-neo-destiny",
+     "pagePath": "/card-shining-charizard-107-neo-destiny",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-shining-charizard-107-neo-destiny",
+     "pagePath": "/card-smeargle-11-neo-discovery",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8626,6 +8657,13 @@
     },
     {
      "pagePath": "/card-sylveon-vmax-211-evolving-skies",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-togepi-56-neo-destiny",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8653,7 +8691,28 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-umbreon-vmax-95-evolving-skies",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-wartortle-171-scarlet-violet-151",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-wobbuffet-16-neo-discovery",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "userEngagementDuration": 0,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/charizard-ex-worth",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8682,13 +8741,6 @@
     },
     {
      "pagePath": "/fernando-mendoza-rookie-cards",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/harry-kane-cards",
      "screenPageViews": 1,
      "activeUsers": 1,
      "userEngagementDuration": 0,
@@ -8744,11 +8796,11 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/pokemon-base-set-index",
+     "pagePath": "/pokemon-booster-box-prices",
      "screenPageViews": 1,
      "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
+     "userEngagementDuration": 21,
+     "keyEvents": 2
     },
     {
      "pagePath": "/pokemon-delta-reign-2026",
@@ -8756,45 +8808,24 @@
      "activeUsers": 1,
      "userEngagementDuration": 0,
      "keyEvents": 0
-    },
-    {
-     "pagePath": "/pokemon-jungle-1st-edition-index",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 33,
-     "keyEvents": 1
-    },
-    {
-     "pagePath": "/pokemon-winter-releases",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/psa-grading-guide",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "userEngagementDuration": 0,
-     "keyEvents": 0
     }
    ],
-   "rowCount": 157
+   "rowCount": 161
   },
   "pagesReturning28": {
    "rows": [
     {
      "pagePath": "/card",
      "newVsReturning": "new",
-     "screenPageViews": 250,
-     "activeUsers": 250,
+     "screenPageViews": 236,
+     "activeUsers": 236,
      "keyEvents": 0
     },
     {
      "pagePath": "/mcdonalds-pokemon-cards-2026",
      "newVsReturning": "new",
-     "screenPageViews": 148,
-     "activeUsers": 139,
+     "screenPageViews": 154,
+     "activeUsers": 143,
      "keyEvents": 68
     },
     {
@@ -8807,23 +8838,16 @@
     {
      "pagePath": "/topps-flagship-basketball-2026-27",
      "newVsReturning": "new",
-     "screenPageViews": 65,
-     "activeUsers": 41,
+     "screenPageViews": 61,
+     "activeUsers": 37,
      "keyEvents": 0
     },
     {
      "pagePath": "/",
      "newVsReturning": "new",
-     "screenPageViews": 49,
-     "activeUsers": 43,
+     "screenPageViews": 55,
+     "activeUsers": 49,
      "keyEvents": 3
-    },
-    {
-     "pagePath": "/watchlist",
-     "newVsReturning": "new",
-     "screenPageViews": 32,
-     "activeUsers": 32,
-     "keyEvents": 0
     },
     {
      "pagePath": "/panini-donruss-football-2026",
@@ -8833,25 +8857,25 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/pokemon-black-friday-2026",
+     "newVsReturning": "new",
+     "screenPageViews": 29,
+     "activeUsers": 28,
+     "keyEvents": 2
+    },
+    {
      "pagePath": "/topps-chrome-updates-basketball",
      "newVsReturning": "new",
-     "screenPageViews": 30,
-     "activeUsers": 24,
+     "screenPageViews": 29,
+     "activeUsers": 23,
      "keyEvents": 0
     },
     {
      "pagePath": "/topps-cosmic-chrome-baseball-2026",
      "newVsReturning": "new",
-     "screenPageViews": 29,
-     "activeUsers": 21,
+     "screenPageViews": 28,
+     "activeUsers": 20,
      "keyEvents": 0
-    },
-    {
-     "pagePath": "/pokemon-black-friday-2026",
-     "newVsReturning": "new",
-     "screenPageViews": 27,
-     "activeUsers": 26,
-     "keyEvents": 2
     },
     {
      "pagePath": "/pokemon-card-gift-guide-2026",
@@ -8877,9 +8901,16 @@
     {
      "pagePath": "/pokemon-delta-reign-2026",
      "newVsReturning": "new",
-     "screenPageViews": 23,
-     "activeUsers": 23,
+     "screenPageViews": 22,
+     "activeUsers": 22,
      "keyEvents": 3
+    },
+    {
+     "pagePath": "/cooper-flagg-rookie-cards",
+     "newVsReturning": "new",
+     "screenPageViews": 21,
+     "activeUsers": 21,
+     "keyEvents": 1
     },
     {
      "pagePath": "/pokemon-booster-box-prices",
@@ -8889,13 +8920,6 @@
      "keyEvents": 10
     },
     {
-     "pagePath": "/cooper-flagg-rookie-cards",
-     "newVsReturning": "new",
-     "screenPageViews": 20,
-     "activeUsers": 20,
-     "keyEvents": 1
-    },
-    {
      "pagePath": "/pokemon-30th-anniversary-2026",
      "newVsReturning": "new",
      "screenPageViews": 20,
@@ -8903,24 +8927,24 @@
      "keyEvents": 2
     },
     {
-     "pagePath": "/topps-holiday-baseball-2026",
+     "pagePath": "/watchlist",
      "newVsReturning": "new",
-     "screenPageViews": 19,
-     "activeUsers": 9,
+     "screenPageViews": 20,
+     "activeUsers": 20,
      "keyEvents": 0
     },
     {
      "pagePath": "/indices",
      "newVsReturning": "new",
-     "screenPageViews": 18,
-     "activeUsers": 18,
+     "screenPageViews": 19,
+     "activeUsers": 19,
      "keyEvents": 1
     },
     {
-     "pagePath": "/topps-chrome-basketball-2026",
+     "pagePath": "/topps-holiday-baseball-2026",
      "newVsReturning": "new",
-     "screenPageViews": 17,
-     "activeUsers": 17,
+     "screenPageViews": 19,
+     "activeUsers": 9,
      "keyEvents": 0
     },
     {
@@ -8931,18 +8955,18 @@
      "keyEvents": 1
     },
     {
+     "pagePath": "/topps-chrome-basketball-2026",
+     "newVsReturning": "new",
+     "screenPageViews": 16,
+     "activeUsers": 16,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/cristiano-ronaldo-cards",
      "newVsReturning": "new",
      "screenPageViews": 15,
      "activeUsers": 14,
      "keyEvents": 2
-    },
-    {
-     "pagePath": "/destined-rivals-index",
-     "newVsReturning": "new",
-     "screenPageViews": 15,
-     "activeUsers": 15,
-     "keyEvents": 0
     },
     {
      "pagePath": "/kylian-mbappe-rookie-cards",
@@ -8959,18 +8983,18 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/lionel-messi-cards",
-     "newVsReturning": "new",
-     "screenPageViews": 15,
-     "activeUsers": 15,
-     "keyEvents": 2
-    },
-    {
      "pagePath": "/harry-kane-cards",
      "newVsReturning": "new",
      "screenPageViews": 14,
      "activeUsers": 14,
      "keyEvents": 0
+    },
+    {
+     "pagePath": "/lionel-messi-cards",
+     "newVsReturning": "new",
+     "screenPageViews": 14,
+     "activeUsers": 14,
+     "keyEvents": 2
     },
     {
      "pagePath": "/pokemon-tcg-2026",
@@ -9001,13 +9025,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/world-cup-2026-soccer-cards",
-     "newVsReturning": "new",
-     "screenPageViews": 13,
-     "activeUsers": 13,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/erling-haaland-rookie-cards",
      "newVsReturning": "new",
      "screenPageViews": 12,
@@ -9019,6 +9036,13 @@
      "newVsReturning": "returning",
      "screenPageViews": 12,
      "activeUsers": 2,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/world-cup-2026-soccer-cards",
+     "newVsReturning": "new",
+     "screenPageViews": 12,
+     "activeUsers": 12,
      "keyEvents": 0
     },
     {
@@ -9037,6 +9061,13 @@
     },
     {
      "pagePath": "/psa-grading-guide",
+     "newVsReturning": "new",
+     "screenPageViews": 11,
+     "activeUsers": 11,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/tag-grading-guide",
      "newVsReturning": "new",
      "screenPageViews": 11,
      "activeUsers": 11,
@@ -9071,13 +9102,6 @@
      "keyEvents": 1
     },
     {
-     "pagePath": "/tag-grading-guide",
-     "newVsReturning": "new",
-     "screenPageViews": 10,
-     "activeUsers": 10,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/topps-chrome-baseball-2026",
      "newVsReturning": "new",
      "screenPageViews": 10,
@@ -9086,13 +9110,6 @@
     },
     {
      "pagePath": "/delta-reign-index",
-     "newVsReturning": "new",
-     "screenPageViews": 9,
-     "activeUsers": 9,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/hobby-box-roi-calculator",
      "newVsReturning": "new",
      "screenPageViews": 9,
      "activeUsers": 9,
@@ -9120,14 +9137,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/topps-flagship-football",
+     "pagePath": "/topps-series-1-2026",
      "newVsReturning": "new",
      "screenPageViews": 9,
      "activeUsers": 9,
      "keyEvents": 0
     },
     {
-     "pagePath": "/topps-series-1-2026",
+     "pagePath": "/victor-wembanyama-rookie-cards",
      "newVsReturning": "new",
      "screenPageViews": 9,
      "activeUsers": 9,
@@ -9148,21 +9165,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/moonbreon-worth",
+     "pagePath": "/hobby-box-roi-calculator",
      "newVsReturning": "new",
      "screenPageViews": 8,
      "activeUsers": 8,
      "keyEvents": 0
     },
     {
-     "pagePath": "/topps-pristine-basketball",
-     "newVsReturning": "new",
-     "screenPageViews": 8,
-     "activeUsers": 8,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/victor-wembanyama-rookie-cards",
+     "pagePath": "/topps-flagship-football",
      "newVsReturning": "new",
      "screenPageViews": 8,
      "activeUsers": 8,
@@ -9183,10 +9193,24 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/moonbreon-worth",
+     "newVsReturning": "new",
+     "screenPageViews": 7,
+     "activeUsers": 7,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/pitch-black-index",
      "newVsReturning": "returning",
      "screenPageViews": 7,
      "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/topps-pristine-basketball",
+     "newVsReturning": "new",
+     "screenPageViews": 7,
+     "activeUsers": 7,
      "keyEvents": 0
     },
     {
@@ -9232,6 +9256,13 @@
      "keyEvents": 1
     },
     {
+     "pagePath": "/pokemon-30th-celebration-binder-collection",
+     "newVsReturning": "new",
+     "screenPageViews": 6,
+     "activeUsers": 6,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/pokemon-base-set-1st-edition-index",
      "newVsReturning": "new",
      "screenPageViews": 6,
@@ -9250,13 +9281,6 @@
      "newVsReturning": "returning",
      "screenPageViews": 6,
      "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/best-charizard-cards",
-     "newVsReturning": "new",
-     "screenPageViews": 5,
-     "activeUsers": 5,
      "keyEvents": 0
     },
     {
@@ -9288,7 +9312,7 @@
      "keyEvents": 4
     },
     {
-     "pagePath": "/pokemon-30th-celebration-binder-collection",
+     "pagePath": "/pokemon-fossil-index",
      "newVsReturning": "new",
      "screenPageViews": 5,
      "activeUsers": 5,
@@ -9302,7 +9326,7 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/topps-allen-ginter-2026",
+     "pagePath": "/topps-chrome-cactus-jack-basketball",
      "newVsReturning": "new",
      "screenPageViews": 5,
      "activeUsers": 5,
@@ -9323,7 +9347,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/best-basketball-cards-under-50",
+     "pagePath": "/ascended-heroes-index",
+     "newVsReturning": "returning",
+     "screenPageViews": 4,
+     "activeUsers": 2,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/best-charizard-cards",
      "newVsReturning": "new",
      "screenPageViews": 4,
      "activeUsers": 4,
@@ -9342,6 +9373,13 @@
      "screenPageViews": 4,
      "activeUsers": 4,
      "keyEvents": 0
+    },
+    {
+     "pagePath": "/bowman-football",
+     "newVsReturning": "new",
+     "screenPageViews": 4,
+     "activeUsers": 4,
+     "keyEvents": 1
     },
     {
      "pagePath": "/card-pikachu-84-skyridge",
@@ -9407,7 +9445,7 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/topps-chrome-cactus-jack-basketball",
+     "pagePath": "/topps-allen-ginter-2026",
      "newVsReturning": "new",
      "screenPageViews": 4,
      "activeUsers": 4,
@@ -9428,10 +9466,10 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/ascended-heroes-index",
-     "newVsReturning": "returning",
+     "pagePath": "/best-basketball-cards-under-50",
+     "newVsReturning": "new",
      "screenPageViews": 3,
-     "activeUsers": 1,
+     "activeUsers": 3,
      "keyEvents": 0
     },
     {
@@ -9470,13 +9508,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/bowman-football",
-     "newVsReturning": "new",
-     "screenPageViews": 3,
-     "activeUsers": 3,
-     "keyEvents": 1
-    },
-    {
      "pagePath": "/bowman-football-2026-index",
      "newVsReturning": "returning",
      "screenPageViews": 3,
@@ -9505,10 +9536,24 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-haunter-1st-edition-6-fossil",
+     "newVsReturning": "new",
+     "screenPageViews": 3,
+     "activeUsers": 3,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-latios-203-surging-sparks",
      "newVsReturning": "new",
      "screenPageViews": 3,
      "activeUsers": 2,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-shining-celebi-106-neo-destiny",
+     "newVsReturning": "new",
+     "screenPageViews": 3,
+     "activeUsers": 3,
      "keyEvents": 0
     },
     {
@@ -9568,13 +9613,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/gengar-ex-worth",
-     "newVsReturning": "new",
-     "screenPageViews": 3,
-     "activeUsers": 3,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/mlb-cards",
      "newVsReturning": "(not set)",
      "screenPageViews": 3,
@@ -9597,17 +9635,17 @@
     },
     {
      "pagePath": "/pokemon-fossil-index",
-     "newVsReturning": "new",
-     "screenPageViews": 3,
-     "activeUsers": 3,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/pokemon-fossil-index",
      "newVsReturning": "returning",
      "screenPageViews": 3,
      "activeUsers": 2,
      "keyEvents": 2
+    },
+    {
+     "pagePath": "/prismatic-evolutions-index",
+     "newVsReturning": "new",
+     "screenPageViews": 3,
+     "activeUsers": 3,
+     "keyEvents": 0
     },
     {
      "pagePath": "/topps-cosmic-chrome-football",
@@ -9694,6 +9732,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-angeibel-gomez-bcb26-auto",
+     "newVsReturning": "new",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-beedrill-1st-edition-17-base-set",
      "newVsReturning": "new",
      "screenPageViews": 2,
@@ -9701,7 +9746,7 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-bellossom-1st-edition-3-neo-genesis",
+     "pagePath": "/card-celebi-venusaur-gx-1-team-up",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
@@ -9736,13 +9781,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-deoxys-vmax-gg45-crown-zenith",
-     "newVsReturning": "new",
-     "screenPageViews": 2,
-     "activeUsers": 2,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-edward-florentino",
      "newVsReturning": "new",
      "screenPageViews": 2,
@@ -9764,7 +9802,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-haunter-1st-edition-6-fossil",
+     "pagePath": "/card-gengar-1st-edition-5-fossil",
+     "newVsReturning": "new",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-gengar-5-fossil",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
@@ -9939,14 +9984,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-pikachu-gg30-crown-zenith",
+     "pagePath": "/card-poliwrath-26-skyridge",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-poliwrath-26-skyridge",
+     "pagePath": "/card-poliwrath-9-neo-discovery",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
@@ -9967,14 +10012,14 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-shining-celebi-106-neo-destiny",
+     "pagePath": "/card-shining-charizard-107-neo-destiny",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-shining-charizard-107-neo-destiny",
+     "pagePath": "/card-smeargle-11-neo-discovery",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
@@ -10002,6 +10047,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-wobbuffet-16-neo-discovery",
+     "newVsReturning": "new",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/cooper-flagg-rookie-cards",
      "newVsReturning": "returning",
      "screenPageViews": 2,
@@ -10017,6 +10069,13 @@
     },
     {
      "pagePath": "/evolving-skies-index",
+     "newVsReturning": "new",
+     "screenPageViews": 2,
+     "activeUsers": 2,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/gengar-ex-worth",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
@@ -10107,13 +10166,6 @@
      "keyEvents": 1
     },
     {
-     "pagePath": "/prismatic-evolutions-index",
-     "newVsReturning": "new",
-     "screenPageViews": 2,
-     "activeUsers": 2,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/skyridge-index",
      "newVsReturning": "returning",
      "screenPageViews": 2,
@@ -10129,13 +10181,6 @@
     },
     {
      "pagePath": "/topps-chrome-update-2026-rookies",
-     "newVsReturning": "new",
-     "screenPageViews": 2,
-     "activeUsers": 2,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/topps-heritage-football-2026",
      "newVsReturning": "new",
      "screenPageViews": 2,
      "activeUsers": 2,
@@ -10160,13 +10205,6 @@
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/ascended-heroes-index",
-     "newVsReturning": "",
-     "screenPageViews": 1,
-     "activeUsers": 0,
      "keyEvents": 0
     },
     {
@@ -10282,13 +10320,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-angeibel-gomez-bcb26-auto",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-arcanine-1st-edition-23-base-set",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -10366,6 +10397,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-bellossom-1st-edition-3-neo-genesis",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-bellossom-3-neo-genesis",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -10423,13 +10461,6 @@
     },
     {
      "pagePath": "/card-celebi-3-neo-revelation",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-celebi-venusaur-gx-1-team-up",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -10555,6 +10586,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-dark-crobat-2-neo-destiny",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-dark-donphan-3-neo-destiny",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -10639,6 +10677,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-dark-slowking-20-neo-destiny",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-dark-typhlosion-10-neo-destiny",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -10668,6 +10713,13 @@
     },
     {
      "pagePath": "/card-delibird-5-neo-revelation",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-deoxys-vmax-gg45-crown-zenith",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -10731,13 +10783,6 @@
     },
     {
      "pagePath": "/card-dragonite-1st-edition-19-fossil",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-dragonite-1st-edition-4-fossil",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -11003,21 +11048,7 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-gengar-1st-edition-5-fossil",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-gengar-20-fossil",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-gengar-5-fossil",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -11074,6 +11105,13 @@
     },
     {
      "pagePath": "/card-gloom-49-aquapolis",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-golurk-v-182-evolving-skies",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -11416,6 +11454,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-leafeon-v-167-evolving-skies",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-leafeon-vmax-204-evolving-skies",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -11473,13 +11518,6 @@
     },
     {
      "pagePath": "/card-light-vaporeon-52-neo-destiny",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-lillies-determination-184-mega-evolution",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -11606,13 +11644,6 @@
     },
     {
      "pagePath": "/card-mega-darkrai-ex-120-pitch-black",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-mega-dragonite-ex-290-ascended-heroes",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -11878,6 +11909,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-pidgeot-1st-edition-8-jungle",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -11941,13 +11979,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-politoed-1st-edition-8-neo-discovery",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-politoed-8-neo-discovery",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -11977,13 +12008,6 @@
     },
     {
      "pagePath": "/card-poliwhirl-88-skyridge",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
-     "pagePath": "/card-poliwrath-9-neo-discovery",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -12256,13 +12280,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-smeargle-11-neo-discovery",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-snorlax-100-skyridge",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -12445,6 +12462,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/card-togepi-56-neo-destiny",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/card-togetic-16-neo-genesis",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -12501,13 +12525,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-umbreon-1st-edition-32-neo-discovery",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-umbreon-41-aquapolis",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -12523,6 +12540,13 @@
     },
     {
      "pagePath": "/card-umbreon-v-189-evolving-skies",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/card-umbreon-vmax-95-evolving-skies",
      "newVsReturning": "new",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -12648,13 +12672,6 @@
      "keyEvents": 0
     },
     {
-     "pagePath": "/card-wobbuffet-16-neo-discovery",
-     "newVsReturning": "new",
-     "screenPageViews": 1,
-     "activeUsers": 1,
-     "keyEvents": 0
-    },
-    {
      "pagePath": "/card-wooper-117-aquapolis",
      "newVsReturning": "new",
      "screenPageViews": 1,
@@ -12740,6 +12757,13 @@
     },
     {
      "pagePath": "/destined-rivals-index",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
+     "pagePath": "/destined-rivals-index",
      "newVsReturning": "returning",
      "screenPageViews": 1,
      "activeUsers": 1,
@@ -12754,7 +12778,7 @@
     },
     {
      "pagePath": "/indices",
-     "newVsReturning": "",
+     "newVsReturning": "(not set)",
      "screenPageViews": 1,
      "activeUsers": 0,
      "keyEvents": 0
@@ -12921,6 +12945,13 @@
      "keyEvents": 0
     },
     {
+     "pagePath": "/topps-heritage-football-2026",
+     "newVsReturning": "new",
+     "screenPageViews": 1,
+     "activeUsers": 1,
+     "keyEvents": 0
+    },
+    {
      "pagePath": "/topps-update-series-2026",
      "newVsReturning": "returning",
      "screenPageViews": 1,
@@ -12977,13 +13008,13 @@
     {
      "landingPage": "/card",
      "newVsReturning": "new",
-     "sessions": 249,
+     "sessions": 235,
      "keyEvents": 0
     },
     {
      "landingPage": "/mcdonalds-pokemon-cards-2026",
      "newVsReturning": "new",
-     "sessions": 139,
+     "sessions": 143,
      "keyEvents": 68
     },
     {
@@ -12995,38 +13026,32 @@
     {
      "landingPage": "/",
      "newVsReturning": "new",
-     "sessions": 39,
+     "sessions": 45,
      "keyEvents": 1
     },
     {
      "landingPage": "/topps-flagship-basketball-2026-27",
      "newVsReturning": "new",
-     "sessions": 39,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/watchlist",
-     "newVsReturning": "new",
-     "sessions": 30,
+     "sessions": 35,
      "keyEvents": 0
     },
     {
      "landingPage": "/pokemon-black-friday-2026",
      "newVsReturning": "new",
-     "sessions": 26,
+     "sessions": 28,
      "keyEvents": 3
     },
     {
      "landingPage": "/topps-chrome-updates-basketball",
      "newVsReturning": "new",
-     "sessions": 22,
+     "sessions": 21,
      "keyEvents": 0
     },
     {
-     "landingPage": "/pokemon-delta-reign-2026",
+     "landingPage": "/cooper-flagg-rookie-cards",
      "newVsReturning": "new",
-     "sessions": 21,
-     "keyEvents": 2
+     "sessions": 20,
+     "keyEvents": 0
     },
     {
      "landingPage": "/pokemon-booster-box-prices",
@@ -13035,27 +13060,27 @@
      "keyEvents": 10
     },
     {
-     "landingPage": "/cooper-flagg-rookie-cards",
+     "landingPage": "/pokemon-delta-reign-2026",
      "newVsReturning": "new",
-     "sessions": 19,
+     "sessions": 20,
+     "keyEvents": 2
+    },
+    {
+     "landingPage": "/indices",
+     "newVsReturning": "new",
+     "sessions": 18,
      "keyEvents": 0
     },
     {
      "landingPage": "/topps-cosmic-chrome-baseball-2026",
      "newVsReturning": "new",
-     "sessions": 19,
+     "sessions": 18,
      "keyEvents": 0
     },
     {
-     "landingPage": "/indices",
+     "landingPage": "/watchlist",
      "newVsReturning": "new",
-     "sessions": 17,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/topps-chrome-basketball-2026",
-     "newVsReturning": "new",
-     "sessions": 17,
+     "sessions": 18,
      "keyEvents": 0
     },
     {
@@ -13065,19 +13090,13 @@
      "keyEvents": 1
     },
     {
-     "landingPage": "/destined-rivals-index",
+     "landingPage": "/topps-chrome-basketball-2026",
      "newVsReturning": "new",
-     "sessions": 15,
+     "sessions": 16,
      "keyEvents": 0
     },
     {
      "landingPage": "/kylian-mbappe-rookie-cards",
-     "newVsReturning": "new",
-     "sessions": 15,
-     "keyEvents": 2
-    },
-    {
-     "landingPage": "/lionel-messi-cards",
      "newVsReturning": "new",
      "sessions": 15,
      "keyEvents": 2
@@ -13099,6 +13118,12 @@
      "newVsReturning": "new",
      "sessions": 14,
      "keyEvents": 0
+    },
+    {
+     "landingPage": "/lionel-messi-cards",
+     "newVsReturning": "new",
+     "sessions": 14,
+     "keyEvents": 2
     },
     {
      "landingPage": "/van-gogh-pikachu-worth",
@@ -13137,12 +13162,6 @@
      "keyEvents": 3
     },
     {
-     "landingPage": "/world-cup-2026-soccer-cards",
-     "newVsReturning": "new",
-     "sessions": 12,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "(not set)",
      "newVsReturning": "returning",
      "sessions": 11,
@@ -13167,6 +13186,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/tag-grading-guide",
+     "newVsReturning": "new",
+     "sessions": 11,
+     "keyEvents": 2
+    },
+    {
      "landingPage": "/topps-chrome-formula-1-2026",
      "newVsReturning": "new",
      "sessions": 11,
@@ -13180,6 +13205,12 @@
     },
     {
      "landingPage": "/what-is-a-1st-bowman-card",
+     "newVsReturning": "new",
+     "sessions": 11,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/world-cup-2026-soccer-cards",
      "newVsReturning": "new",
      "sessions": 11,
      "keyEvents": 0
@@ -13203,12 +13234,6 @@
      "keyEvents": 1
     },
     {
-     "landingPage": "/tag-grading-guide",
-     "newVsReturning": "new",
-     "sessions": 10,
-     "keyEvents": 2
-    },
-    {
      "landingPage": "/topps-chrome-baseball-2026",
      "newVsReturning": "new",
      "sessions": 10,
@@ -13216,12 +13241,6 @@
     },
     {
      "landingPage": "/delta-reign-index",
-     "newVsReturning": "new",
-     "sessions": 9,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/hobby-box-roi-calculator",
      "newVsReturning": "new",
      "sessions": 9,
      "keyEvents": 0
@@ -13251,13 +13270,13 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/topps-flagship-football",
+     "landingPage": "/topps-series-1-2026",
      "newVsReturning": "new",
      "sessions": 9,
      "keyEvents": 0
     },
     {
-     "landingPage": "/topps-series-1-2026",
+     "landingPage": "/victor-wembanyama-rookie-cards",
      "newVsReturning": "new",
      "sessions": 9,
      "keyEvents": 0
@@ -13275,7 +13294,7 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/moonbreon-worth",
+     "landingPage": "/hobby-box-roi-calculator",
      "newVsReturning": "new",
      "sessions": 8,
      "keyEvents": 0
@@ -13293,19 +13312,25 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/topps-pristine-basketball",
+     "landingPage": "/topps-flagship-football",
      "newVsReturning": "new",
      "sessions": 8,
      "keyEvents": 0
     },
     {
-     "landingPage": "/victor-wembanyama-rookie-cards",
+     "landingPage": "/moonbreon-worth",
      "newVsReturning": "new",
-     "sessions": 8,
+     "sessions": 7,
      "keyEvents": 0
     },
     {
      "landingPage": "/topps-holiday-baseball-2026",
+     "newVsReturning": "new",
+     "sessions": 7,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/topps-pristine-basketball",
      "newVsReturning": "new",
      "sessions": 7,
      "keyEvents": 0
@@ -13335,8 +13360,14 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/best-charizard-cards",
+     "landingPage": "/pokemon-30th-celebration-binder-collection",
      "newVsReturning": "new",
+     "sessions": 6,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "(not set)",
+     "newVsReturning": "(not set)",
      "sessions": 5,
      "keyEvents": 0
     },
@@ -13347,16 +13378,16 @@
      "keyEvents": 1
     },
     {
-     "landingPage": "/pokemon-30th-celebration-binder-collection",
-     "newVsReturning": "new",
-     "sessions": 5,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/pokemon-base-set-1st-edition-index",
      "newVsReturning": "new",
      "sessions": 5,
      "keyEvents": 1
+    },
+    {
+     "landingPage": "/pokemon-fossil-index",
+     "newVsReturning": "new",
+     "sessions": 5,
+     "keyEvents": 0
     },
     {
      "landingPage": "/skyridge-index",
@@ -13365,7 +13396,7 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/topps-allen-ginter-2026",
+     "landingPage": "/topps-chrome-cactus-jack-basketball",
      "newVsReturning": "new",
      "sessions": 5,
      "keyEvents": 0
@@ -13383,13 +13414,7 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "(not set)",
-     "newVsReturning": "(not set)",
-     "sessions": 4,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/best-basketball-cards-under-50",
+     "landingPage": "/best-charizard-cards",
      "newVsReturning": "new",
      "sessions": 4,
      "keyEvents": 0
@@ -13449,7 +13474,7 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/topps-chrome-cactus-jack-basketball",
+     "landingPage": "/topps-allen-ginter-2026",
      "newVsReturning": "new",
      "sessions": 4,
      "keyEvents": 0
@@ -13467,6 +13492,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/best-basketball-cards-under-50",
+     "newVsReturning": "new",
+     "sessions": 3,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/best-lugia-cards",
      "newVsReturning": "new",
      "sessions": 3,
@@ -13474,6 +13505,24 @@
     },
     {
      "landingPage": "/bowman-1st-chrome-index",
+     "newVsReturning": "new",
+     "sessions": 3,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/bowman-football",
+     "newVsReturning": "new",
+     "sessions": 3,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/card-haunter-1st-edition-6-fossil",
+     "newVsReturning": "new",
+     "sessions": 3,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/card-shining-celebi-106-neo-destiny",
      "newVsReturning": "new",
      "sessions": 3,
      "keyEvents": 0
@@ -13521,12 +13570,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/gengar-ex-worth",
-     "newVsReturning": "new",
-     "sessions": 3,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/mlb-cards",
      "newVsReturning": "(not set)",
      "sessions": 3,
@@ -13539,7 +13582,7 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/pokemon-fossil-index",
+     "landingPage": "/prismatic-evolutions-index",
      "newVsReturning": "new",
      "sessions": 3,
      "keyEvents": 0
@@ -13569,7 +13612,7 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "",
+     "landingPage": "(not set)",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
@@ -13611,12 +13654,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/bowman-football",
-     "newVsReturning": "new",
-     "sessions": 2,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-abra-1st-edition-43-base-set",
      "newVsReturning": "new",
      "sessions": 2,
@@ -13635,13 +13672,19 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-angeibel-gomez-bcb26-auto",
+     "newVsReturning": "new",
+     "sessions": 2,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-beedrill-1st-edition-17-base-set",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-bellossom-1st-edition-3-neo-genesis",
+     "landingPage": "/card-celebi-venusaur-gx-1-team-up",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
@@ -13677,12 +13720,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-deoxys-vmax-gg45-crown-zenith",
-     "newVsReturning": "new",
-     "sessions": 2,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-edward-florentino",
      "newVsReturning": "new",
      "sessions": 2,
@@ -13701,7 +13738,7 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-haunter-1st-edition-6-fossil",
+     "landingPage": "/card-gengar-5-fossil",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
@@ -13821,6 +13858,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-poliwrath-9-neo-discovery",
+     "newVsReturning": "new",
+     "sessions": 2,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-raikou-v-gg41-crown-zenith",
      "newVsReturning": "new",
      "sessions": 2,
@@ -13833,13 +13876,13 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-shining-celebi-106-neo-destiny",
+     "landingPage": "/card-shining-charizard-107-neo-destiny",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-shining-charizard-107-neo-destiny",
+     "landingPage": "/card-smeargle-11-neo-discovery",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
@@ -13863,6 +13906,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-wobbuffet-16-neo-discovery",
+     "newVsReturning": "new",
+     "sessions": 2,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/cooper-flagg-rookie-cards",
      "newVsReturning": "returning",
      "sessions": 2,
@@ -13876,6 +13925,12 @@
     },
     {
      "landingPage": "/evolving-skies-index",
+     "newVsReturning": "new",
+     "sessions": 2,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/gengar-ex-worth",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
@@ -13935,19 +13990,7 @@
      "keyEvents": 1
     },
     {
-     "landingPage": "/prismatic-evolutions-index",
-     "newVsReturning": "new",
-     "sessions": 2,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/topps-chrome-update-2026-rookies",
-     "newVsReturning": "new",
-     "sessions": 2,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/topps-heritage-football-2026",
      "newVsReturning": "new",
      "sessions": 2,
      "keyEvents": 0
@@ -13959,12 +14002,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "",
-     "newVsReturning": "",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/affiliate-disclosure",
      "newVsReturning": "new",
      "sessions": 1,
@@ -13972,13 +14009,13 @@
     },
     {
      "landingPage": "/ascended-heroes-index",
-     "newVsReturning": "",
+     "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
     },
     {
      "landingPage": "/ascended-heroes-index",
-     "newVsReturning": "new",
+     "newVsReturning": "returning",
      "sessions": 1,
      "keyEvents": 0
     },
@@ -14055,12 +14092,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-angeibel-gomez-bcb26-auto",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-arcanine-1st-edition-23-base-set",
      "newVsReturning": "new",
      "sessions": 1,
@@ -14127,6 +14158,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-bellossom-1st-edition-3-neo-genesis",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-bellossom-3-neo-genesis",
      "newVsReturning": "new",
      "sessions": 1,
@@ -14170,12 +14207,6 @@
     },
     {
      "landingPage": "/card-celebi-3-neo-revelation",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/card-celebi-venusaur-gx-1-team-up",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -14277,6 +14308,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-dark-crobat-2-neo-destiny",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-dark-donphan-3-neo-destiny",
      "newVsReturning": "new",
      "sessions": 1,
@@ -14349,6 +14386,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-dark-slowking-20-neo-destiny",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-dark-typhlosion-10-neo-destiny",
      "newVsReturning": "new",
      "sessions": 1,
@@ -14374,6 +14417,12 @@
     },
     {
      "landingPage": "/card-delibird-5-neo-revelation",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/card-deoxys-vmax-gg45-crown-zenith",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -14428,12 +14477,6 @@
     },
     {
      "landingPage": "/card-dragonite-1st-edition-19-fossil",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/card-dragonite-1st-edition-4-fossil",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -14673,12 +14716,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-gengar-5-fossil",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-gengar-94-30th-celebration",
      "newVsReturning": "new",
      "sessions": 1,
@@ -14728,6 +14765,12 @@
     },
     {
      "landingPage": "/card-gloom-49-aquapolis",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/card-golurk-v-182-evolving-skies",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -15015,6 +15058,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-leafeon-v-167-evolving-skies",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-leafeon-vmax-204-evolving-skies",
      "newVsReturning": "new",
      "sessions": 1,
@@ -15064,12 +15113,6 @@
     },
     {
      "landingPage": "/card-light-vaporeon-52-neo-destiny",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/card-lillies-determination-184-mega-evolution",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -15184,12 +15227,6 @@
     },
     {
      "landingPage": "/card-mega-darkrai-ex-120-pitch-black",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/card-mega-dragonite-ex-290-ascended-heroes",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -15429,6 +15466,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-pidgeot-1st-edition-8-jungle",
      "newVsReturning": "new",
      "sessions": 1,
@@ -15471,12 +15514,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-pikachu-gg30-crown-zenith",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-pikachu-zekrom-gx-33-30th-celebration",
      "newVsReturning": "new",
      "sessions": 1,
@@ -15490,12 +15527,6 @@
     },
     {
      "landingPage": "/card-pokemon-flute-1st-edition-86-base-set",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/card-politoed-1st-edition-8-neo-discovery",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -15532,12 +15563,6 @@
     },
     {
      "landingPage": "/card-poliwrath-26-skyridge",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
-     "landingPage": "/card-poliwrath-9-neo-discovery",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -15771,12 +15796,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-smeargle-11-neo-discovery",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-snorlax-100-skyridge",
      "newVsReturning": "new",
      "sessions": 1,
@@ -15933,6 +15952,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/card-togepi-56-neo-destiny",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/card-togetic-16-neo-genesis",
      "newVsReturning": "new",
      "sessions": 1,
@@ -15981,12 +16006,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-umbreon-1st-edition-32-neo-discovery",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-umbreon-41-aquapolis",
      "newVsReturning": "new",
      "sessions": 1,
@@ -16000,6 +16019,12 @@
     },
     {
      "landingPage": "/card-umbreon-v-189-evolving-skies",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
+     "landingPage": "/card-umbreon-vmax-95-evolving-skies",
      "newVsReturning": "new",
      "sessions": 1,
      "keyEvents": 0
@@ -16107,12 +16132,6 @@
      "keyEvents": 0
     },
     {
-     "landingPage": "/card-wobbuffet-16-neo-discovery",
-     "newVsReturning": "new",
-     "sessions": 1,
-     "keyEvents": 0
-    },
-    {
      "landingPage": "/card-wooper-117-aquapolis",
      "newVsReturning": "new",
      "sessions": 1,
@@ -16173,6 +16192,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/destined-rivals-index",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/gold-star-index",
      "newVsReturning": "returning",
      "sessions": 1,
@@ -16180,7 +16205,7 @@
     },
     {
      "landingPage": "/indices",
-     "newVsReturning": "",
+     "newVsReturning": "(not set)",
      "sessions": 1,
      "keyEvents": 0
     },
@@ -16281,6 +16306,12 @@
      "keyEvents": 0
     },
     {
+     "landingPage": "/topps-heritage-football-2026",
+     "newVsReturning": "new",
+     "sessions": 1,
+     "keyEvents": 0
+    },
+    {
      "landingPage": "/topps-holiday-baseball-2026",
      "newVsReturning": "returning",
      "sessions": 1,
@@ -16306,7 +16337,7 @@
     {
      "landingPage": "/mcdonalds-pokemon-cards-2026",
      "eventName": "click",
-     "eventCount": 15
+     "eventCount": 9
     },
     {
      "landingPage": "/best-hobby-boxes-2026",
@@ -16334,11 +16365,6 @@
      "eventCount": 1
     },
     {
-     "landingPage": "/lionel-messi-cards",
-     "eventName": "click",
-     "eventCount": 1
-    },
-    {
      "landingPage": "/neo-genesis-1st-edition-index",
      "eventName": "chase_click",
      "eventCount": 1
@@ -16359,7 +16385,7 @@
      "eventCount": 1
     }
    ],
-   "rowCount": 11
+   "rowCount": 10
   },
   "ebayClicksByLanding28": {
    "rows": [
@@ -16596,8 +16622,8 @@
     {
      "sessionSource": "chatgpt.com",
      "landingPage": "/mcdonalds-pokemon-cards-2026",
-     "sessions": 52,
-     "engagedSessions": 32,
+     "sessions": 54,
+     "engagedSessions": 33,
      "keyEvents": 36
     },
     {
@@ -16671,6 +16697,13 @@
      "keyEvents": 0
     },
     {
+     "sessionSource": "l.meta.ai",
+     "landingPage": "(not set)",
+     "sessions": 2,
+     "engagedSessions": 0,
+     "keyEvents": 0
+    },
+    {
      "sessionSource": "chatgpt.com",
      "landingPage": "/best-umbreon-cards",
      "sessions": 1,
@@ -16689,6 +16722,13 @@
      "landingPage": "/card-latios-203-surging-sparks",
      "sessions": 1,
      "engagedSessions": 1,
+     "keyEvents": 0
+    },
+    {
+     "sessionSource": "chatgpt.com",
+     "landingPage": "/card-origin-forme-dialga-vstar-gg68-crown-zenith",
+     "sessions": 1,
+     "engagedSessions": 0,
      "keyEvents": 0
     },
     {
@@ -16756,20 +16796,6 @@
     },
     {
      "sessionSource": "l.meta.ai",
-     "landingPage": "",
-     "sessions": 1,
-     "engagedSessions": 0,
-     "keyEvents": 0
-    },
-    {
-     "sessionSource": "l.meta.ai",
-     "landingPage": "(not set)",
-     "sessions": 1,
-     "engagedSessions": 0,
-     "keyEvents": 0
-    },
-    {
-     "sessionSource": "l.meta.ai",
      "landingPage": "/pokemon-fossil-index",
      "sessions": 1,
      "engagedSessions": 1,
@@ -16797,11 +16823,11 @@
   "totals28": {
    "rows": [
     {
-     "sessions": 1869,
-     "activeUsers": 1805,
+     "sessions": 1840,
+     "activeUsers": 1775,
      "keyEvents": 143,
-     "sessionKeyEventRate": 0.04173354735152488,
-     "engagementRate": 0.13162118780096307
+     "sessionKeyEventRate": 0.042391304347826085,
+     "engagementRate": 0.1331521739130435
     }
    ],
    "rowCount": 1
@@ -16809,11 +16835,11 @@
   "totals7": {
    "rows": [
     {
-     "sessions": 323,
-     "activeUsers": 318,
-     "keyEvents": 25,
-     "sessionKeyEventRate": 0.043343653250773995,
-     "engagementRate": 0.15479876160990713
+     "sessions": 335,
+     "activeUsers": 329,
+     "keyEvents": 18,
+     "sessionKeyEventRate": 0.03283582089552239,
+     "engagementRate": 0.13134328358208955
     }
    ],
    "rowCount": 1
