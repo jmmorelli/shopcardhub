@@ -1,14 +1,22 @@
 {
   "_comment": "LIVE SYSTEM STATE for /card-dungeon (Phase 1, Aug 10 2026). Written by the scheduled runs (Monday shopcardhub-weekly-trend-scan + Tuesday bowman-bangers-tuesday-update + Thursday comc-trader) as part of their normal repo edits; deployed by Vercel like calls.json. The dungeon reads this client-side and renders REAL pipeline state alongside the sim. SCHEMA: agents{key:{label,role,lastRun,nextRun,actions[{ts,msg}]}} — keys are dm|seeker|curator|inspector|gengar|trader (first five map to sprites; trader added Aug 19, feed-only; append newest action LAST, keep ~12 max per agent). TRADER REDACTION RULE: trader actions must NEVER contain card names, prices, quantities, costs, or budget figures — counts, lanes, hit rates and lessons only; this file is public and the trader's book is not. items[{slug,title,stage,note,ts}] — stage enum: discovered (on the radar, no work yet) | proposed (new-page idea awaiting Mo) | scaffolded (draft stub exists) | built (page built locally, unpushed) | live (deployed) | skipped (with reason). Keep live to the ~8 most recent; prune stale discovered/proposed when resolved. proposals[{id,area,summary,status}] — status: awaiting-mo | approved | applied | declined. scoreboard mirrors data/calls.json rollup. Update 'generated' every write.",
-  "generated": "2026-11-24",
+  "generated": "2026-11-30",
   "generator": "shopcardhub-weekly-trend-scan (Monday 2026-10-12, STEP 3.9)",
   "agents": {
     "seeker": {
       "label": "SEEKER",
       "role": "Release watcher + trend scan (Monday run, STEP 0-2)",
-      "lastRun": "2026-11-23",
-      "nextRun": "2026-11-30",
+      "lastRun": "2026-11-30",
+      "nextRun": "2026-12-07",
       "actions": [
+        {
+          "ts": "2026-11-30",
+          "msg": "Upcoming covered release with no page: 2026 Bowman Draft Baseball (reported mid-Jan 2027, data/releases.json href null) needs a pre-release page before street; flagged for the CoS, not built here."
+        },
+        {
+          "ts": "2026-11-30",
+          "msg": "Index pipeline (read-only): DLR26 (Delta Reign, street Nov 6) is still PRE at 24 days; the thin-data window ended ~Nov 27 and the set now has listed sold reads, so the --init is ready for the CoS. BCS26 and BF26 stay PRE; BOW25/24/23 pre-activation (Class Ladder lane)."
+        },
         {
           "ts": "2026-11-02",
           "msg": "Index pipeline (read-only): 3 tickers PRE (BCS26, BF26, DLR26) and 2 class tickers pre-activation (BOW25, BOW24). DLR26 can activate after the Nov 6 street date once first sold comps exist; BCS26 still has no basket or divisor; BF26 universe is empty. Nothing built here — listed for the CoS."
@@ -48,14 +56,6 @@
         {
           "ts": "2026-11-17",
           "msg": "Signal harvest Nov 17 (price-data 26b9579): top track count 3 (Misiorowski 2022 Chrome 1st auto), Holliday CPA-EH 2; none at 5, no watchlist adds. No dispersion flags in scope."
-        },
-        {
-          "ts": "2026-11-23",
-          "msg": "Index pipeline (read-only): DLR26 Delta Reign still PRE with an empty basket 17 days after the Nov 6 street date; the thin-data window ends about Nov 27, the --init stays the CoS's. BCS26 and BF26 PRE; BOW25, BOW24 and BOW23 pre-activation class tickers."
-        },
-        {
-          "ts": "2026-11-23",
-          "msg": "Fixer: 0 approved audit-/polish- proposals in the ledger, nothing to apply. Hobby-box re-mark is Deal's under BET-20261118-1 (shipped Nov 19, next re-mark Tue Nov 24)."
         }
       ],
       "log": [
@@ -67,9 +67,13 @@
     "curator": {
       "label": "CURATOR",
       "role": "Page builder + Bangers board (Monday builds, Tuesday board update)",
-      "lastRun": "2026-11-24",
-      "nextRun": "2026-12-01",
+      "lastRun": "2026-11-30",
+      "nextRun": "2026-12-07",
       "actions": [
+        {
+          "ts": "2026-11-30",
+          "msg": "No page builds in the Monday lane. The Collector's Desk pages, card pages and home were re-baked from the Nov 30 chase marks by their generators."
+        },
         {
           "ts": "2026-10-06",
           "msg": "Board re-marked on the 30-day sold mark (nightly sold catalog, read Oct 6): Fischer $155.00 (+4.2%), Holliday $105.00 (-2.6%), Gonzales $70.00 (-11.9%, bottom), Florentino $69.00 (-0.7%). Kim comes off the board (no sale since Aug 5, no 30-day mark; the CoS kim-gate ruling applied) with a departures row; Aloy takes #5 at $57.00 on 19 sales, the highest mark of any unseated card (Jump $50.00 is a 90-day median on 1 sale in 30 days, Arquette $41.00 on 5). Seat choice differs from the ruling's named Arquette: filed awaiting-cos."
@@ -113,10 +117,6 @@
         {
           "ts": "2026-11-23",
           "msg": "Monday lane: v-bb-fischer-buy-2 finalize prepared locally on the Nov 19 BB26 sold mark ($127.50, 19 sales, -13.1% vs the $146.80 entry). calls.json not pushed; left for the Tuesday board."
-        },
-        {
-          "ts": "2026-11-24",
-          "msg": "Board re-marked on the sold marks of Nov 23: Florentino $69.50 (+6.9%, top) takes #3 from Gonzales $66.66 (-0.1%); Holliday $90.00 (-0.6%, bottom) under his $95 floor a third read, Hold retired and call re-set to WATCH dated Nov 24 (desk ruling 11-18 / O-27); Fischer $126.25 (+1.0%), Arquette $50.50 (+1.0%). board-history Nov 24 week prepended; PREBUILD G73 Value Blaster copy fixed."
         }
       ],
       "log": [
@@ -129,9 +129,21 @@
     "inspector": {
       "label": "INSPECTOR",
       "role": "Price checker + verification (Monday STEP 3, post-deploy checks)",
-      "lastRun": "2026-11-23",
-      "nextRun": "2026-11-30",
+      "lastRun": "2026-11-30",
+      "nextRun": "2026-12-07",
       "actions": [
+        {
+          "ts": "2026-11-30",
+          "msg": "price-exceptions-2026-11-23 closed: all six title/meta-tied pages now carry Nov 26–29 figures or none."
+        },
+        {
+          "ts": "2026-11-30",
+          "msg": "Price sweep: /pitch-black-set-guide rolled from the Sep 28 PB26 marks to the Nov 30 marks (9 table cells, 2 banner cards, the index stat, the single's price, every stamp); card order and notes unchanged and still true. 27 other pages are past their 21-day stamp, 26 of them sports pages with no sold source this lane may read (R20); listed for the CoS."
+        },
+        {
+          "ts": "2026-11-30",
+          "msg": "Gates on the run tree: audit-prices 0 FAIL/58 WARN · audit-site 0/3 · audit-terminal 0/1 (base 59/3/1); gate.sh PASS."
+        },
         {
           "ts": "2026-11-09",
           "msg": "Gates after the re-mark: audit-prices 0 FAIL/56 WARN, audit-site 0/4, audit-terminal 0/1 — identical to clean HEAD 8bd7962."
@@ -167,18 +179,6 @@
         {
           "ts": "2026-11-23",
           "msg": "Chase six re-marked Nov 23 from ungraded sold values: 289 of 289 cards read, 0 held by the move guard, no move over 40%. Down week on all six: PB26 50.54 (-6.20%), CR26 30.47 (-8.53%), AH26 52.56 (-8.19%), PRIS25 58.45 (-0.81%), DR25 46.80 (-3.88%), PF25 57.44 (-10.96%)."
-        },
-        {
-          "ts": "2026-11-23",
-          "msg": "Invariants checked against HEAD: base, inception, divisor, divisorLog, universe and every prior history row unchanged; one new history row per chase ticker; no other ticker touched."
-        },
-        {
-          "ts": "2026-11-23",
-          "msg": "Price exceptions re-read for the fourth week (six title/meta-tied Pokemon pages): filed price-exceptions-2026-11-23 for the CoS, nothing applied."
-        },
-        {
-          "ts": "2026-11-24",
-          "msg": "Tuesday board read the nightly sold catalog (day 2026-11-23; the Nov 24 nightly had not landed by 19:10Z): 5 seats priced on 30-day medians of 7-20 dated SCP sales; Kim 90-day only (2 sales), still gated."
         }
       ],
       "log": [
@@ -193,9 +193,13 @@
     "dm": {
       "label": "DM",
       "role": "Ledger keeper + orchestration (/track-record, calls.json)",
-      "lastRun": "2026-11-24",
-      "nextRun": "2026-12-01",
+      "lastRun": "2026-11-30",
+      "nextRun": "2026-12-07",
       "actions": [
+        {
+          "ts": "2026-11-30",
+          "msg": "Calls ledger re-read (calls.json not edited): 23 final, 1 open. v-bb-holliday-watch (WATCH, entry $90.00 Nov 24) reads $90.00 on the Nov 26 BOW26 sold mark (ungraded 30-day median, 12 sales): flat, no grade until it finalizes after 2027-01-19. No new projections on pages changed since Nov 23."
+        },
         {
           "ts": "2026-10-20",
           "msg": "Ledger reads Oct 20 (calls.json NOT edited by this run; reads filed for the CoS): Gonzales PASS $70.00 vs $90.00 entry (-22.2%, finalizes Nov 3); Fischer re-entry $152.85 vs $146.80 (+4.1%). Board tape og/x/board-latest.png and data/x-board.json regenerated (asOf 2026-10-20)."
@@ -239,10 +243,6 @@
         {
           "ts": "2026-11-23",
           "msg": "Monday lane: og/indices.png regenerated on the Nov 23 marks (og ?v=20261123 on the pages that carry it). No X action."
-        },
-        {
-          "ts": "2026-11-24",
-          "msg": "Board tape og/x/board-latest.png + data/x-board.json regenerated (asOf 2026-11-23; Holliday WATCH, seats 1 Fischer, 2 Holliday, 3 Florentino, 4 Gonzales, 5 Arquette). Tuesday Tape not drafted: paused by Mo, Nov 17. calls.json Holliday WATCH row + Fischer finalize filed for the CoS (tuesday-2026-11-24-1), not staged."
         }
       ],
       "log": [
@@ -315,9 +315,17 @@
     "gengar": {
       "label": "GENGAR",
       "role": "Pokémon Index Specialist + conversion coverage — owned by the Monday trend-scan (STEP 3.6 index re-marks, STEP 3.65 X intel, chase-image checks) and, from 2026-09-17, the Monday conversion beat (LANE-RULES R11: every commercial page sells its product above the fold; buy-strip health against live eBay). No-new-Pokémon-calls mandate stays retired forever.",
-      "lastRun": "2026-11-23",
-      "nextRun": "2026-11-30",
+      "lastRun": "2026-11-30",
+      "nextRun": "2026-12-07",
       "actions": [
+        {
+          "ts": "2026-11-30",
+          "msg": "Movers: Mega Darkrai ex #116 $126.51 → $137.91 (+9.0%) · Mega Greninja ex #122 $101.03 → $112.51 (+11.4%) · Sylveon ex #156 $307.62 → $342.89 (+11.5%) · Mega Charizard Y ex #294 $219.49 → $250.00 (+13.9%); down: Umbreon ex #161 $1,075.00 → $1,005.00 (−6.5%) · Mega Gengar ex #284 $544.31 → $511.47 (−6.0%). Move guard held 1 (CR26 Xerneas #91, $4 → $6.21 proposed)."
+        },
+        {
+          "ts": "2026-11-30",
+          "msg": "Six chase tickers re-marked Nov 30 on ungraded sold value, 289/289 cards, no divisor change: PB26 53.26 (+5.38%) · CR26 32.36 (+6.20%) · AH26 52.51 (−0.10%) · PRIS25 57.88 (−0.98%) · DR25 46.57 (−0.49%) · PF25 58.52 (+1.88%). PB26 up for the first time since Oct 26."
+        },
         {
           "ts": "2026-10-26",
           "msg": "Six chase tickers re-marked on PriceCharting ungraded sold value, 289/289 cards, no divisor change: PB26 63.58 (+3.28%) · CR26 36.88 (−2.79%) · AH26 64.23 (−10.08%) · PRIS25 61.35 (−3.98%) · DR25 54.89 (−4.85%) · PF25 67.05 (−5.47%). Shipped d0573fb."
@@ -357,14 +365,6 @@
         {
           "ts": "2026-11-16",
           "msg": "Mega Gengar ex #284 $668.08 -> $583.82 (-12.6%), the week's largest dollar drop in AH26; PF25 Piplup #98 cleared the move guard at $11.91 (held at $8.52 last week)."
-        },
-        {
-          "ts": "2026-11-23",
-          "msg": "PF25 Mega Charizard X ex #125 $604.08 -> $504.16 (-16.5%), the week's largest dollar drop in the chase six; AH26 Pikachu ex #277 $252.60 -> $190.77 (-24.5%)."
-        },
-        {
-          "ts": "2026-11-23",
-          "msg": "Six Collector's Desk pages rebuilt on the Nov 23 marks (build-collectors-desk)."
         }
       ],
       "status": "active",
@@ -484,7 +484,7 @@
       "slug": "set-indices",
       "title": "Set Indices (ETF-style, per set)",
       "stage": "live",
-      "note": "Live set indices on dated sold marks. Modern chase six re-marked Mon Nov 23: PB26 50.54 · CR26 30.47 · AH26 52.56 · PRIS25 58.45 · DR25 46.80 · PF25 57.44. Classic/WOTC/whole-set and Bowman tickers mark Mon/Thu in the Actions (last Nov 19). DLR26 PRE - --init is the CoS's.",
+      "note": "Live set indices on dated sold marks. Modern chase six re-marked Mon Nov 30: PB26 53.26 · CR26 32.36 · AH26 52.51 · PRIS25 57.88 · DR25 46.57 · PF25 58.52. Classic/WOTC/whole-set and Bowman tickers mark Mon/Thu in the Actions (last Nov 19). DLR26 PRE - --init is the CoS's.",
       "ts": "2026-11-23"
     },
     {
@@ -3758,8 +3758,8 @@
       "severity": "MED",
       "title": "MED: the same six title/meta-tied Pokemon pages, fourth week unapplied. Nov 23 ungraded sold reads: Mega Gengar ex 284 $544.31 vs page $792.50 (-31.3%); Pitch Black guide #116 $126.51 vs $184.01 (-31.2%) and #120 $117.24 vs $155.03 (-24.4%); Mega Darkrai ex 116 $126.51 vs $162.50 (-22.1%); Moonbreon $1,812.50 (Nov 19 EVS21 mark) vs $1,908.71 (-5.0%); Charizard ex 199 $278.54 (Nov 19 SV151 mark) vs $332.25 (-16.2%); Van Gogh Pikachu $785.38 vs $925 (-15.1%, one-week move from $924.34, needs a second source). Each needs a narrative re-write of title, meta and body together.",
       "source": "claude/cos/weekly-scan-2026-11-23.md (Project)",
-      "status": "queued",
-      "decision": "CoS desk 2026-11-24: queued, as the intake ruled it Nov 23 12:22 (O-91). Night Crew takes the dollar figure out of the title and meta of /gengar-ex-worth, /pitch-black-set-guide and /mega-darkrai-ex-worth, or prints the newest dated sold mark from the data, never a typed figure, in the Wed Nov 25 build; /charizard-ex-worth, /van-gogh-pikachu-worth and /moonbreon-worth follow Fri Nov 27 with O-03 (A); Deal re-sets the /pitch-black-vs-chaos-rising title from indices.json in its Tue Nov 24 patch. Price Truth verifies live."
+      "status": "closed",
+      "decision": "CoS desk 2026-11-24: queued, as the intake ruled it Nov 23 12:22 (O-91). Night Crew takes the dollar figure out of the title and meta of /gengar-ex-worth, /pitch-black-set-guide and /mega-darkrai-ex-worth, or prints the newest dated sold mark from the data, never a typed figure, in the Wed Nov 25 build; /charizard-ex-worth, /van-gogh-pikachu-worth and /moonbreon-worth follow Fri Nov 27 with O-03 (A); Deal re-sets the /pitch-black-vs-chaos-rising title from indices.json in its Tue Nov 24 patch. Price Truth verifies live. · Closed by the Monday price lane 2026-11-30: the five worth pages' titles and metas now carry Nov 26–29 figures or no figure (re-read on main 202d72a); the Pitch Black guide was rolled to the Nov 30 PB26 marks in this run."
     },
     {
       "id": "tuesday-2026-11-24-1",
@@ -3772,13 +3772,23 @@
       "goal": "G1",
       "title": "calls.json for O-27, not staged by this lane (wrapper: never git add calls.json). (a) New row v-bb-holliday-watch: WATCH, callDate 2026-11-24, entry $90.00 = sold mark of Nov 23 (13 sales Oct 24-Nov 23), basis sold; the page verdict already reads Watch, dated Nov 24, so the Scorecard lags the page until this lands. Note: the retired Hold was never a calls.json row (Holliday's only row is the final Jun 12 BUY), so 'the old row stays and is graded as written' has no row to act on. (b) v-bb-fischer-buy-2 finalize: three different finals are on file -- price lane Nov 16 prepared $118.50 (BB26 mark Nov 12, -19.3%), price lane Nov 23 prepared $127.50 (BB26 mark Nov 19, -13.1%), and the page has published since Nov 10 'final 8-week read -17.9%' at the board's own $120.50 Nov 10 mark (first read after finalizeAfter Nov 6). Recommend $120.50 / 2026-11-10 so the ledger matches what the page has printed for two weeks; grade null (6/12-month grading). Exact JSON in Project claude/cos/tuesday-board-2026-11-24-calls-patch.json.",
       "decision": "CoS desk 2026-11-24 (Tue evening slot): applied as the intake ruled it (LEDGER O-27, Nov 24 12:22). data/calls.json: (a) row v-bb-holliday-watch appended exactly as filed (WATCH, callDate 2026-11-24, entry $90.00 sold mark of Nov 23, finalizeAfter 2027-01-19, thesis 6/12-month); (b) v-bb-fischer-buy-2 finalized at the read the page has printed since Nov 10 ($120.50, readDate 2026-11-10, state final, grade null); entry, callDate, action and basis untouched (immutability check passed); updated 2026-11-24. Gates 0/66 · 0/3 · 0/1 (= base)."
+    },
+    {
+      "id": "price-exceptions-2026-11-30",
+      "date": "2026-11-30",
+      "area": "prices",
+      "by": "monday-price-lane",
+      "severity": "MED",
+      "title": "MED: 27 card-bearing pages are past their 21-day price stamp and this lane cannot roll them: 26 are sports pages whose figures need dated sold comps this lane has no reader for under R20 (oldest: topps-series-2-2026 Sep 14, best-football-cards-under-50 / fernando-mendoza-rookie-cards / topps-flagship-football Sep 19, victor-wembanyama-rookie-cards / wnba-cards-2026 Sep 22, bowman-bangers Sep 24 (Tuesday board)); the Pokémon ones (ascended-heroes-vs-destined-rivals Oct 12, pokemon-tcg-2026 Oct 19, pitch-black-vs-chaos-rising Oct 23, pokemon-30th-anniversary-2026 Oct 29/Nov 5) are comparison or hero-tied copy. Full list in claude/cos/weekly-scan-2026-11-30.md §3.",
+      "source": "node tools/audit-prices.mjs on the run tree, 2026-11-30",
+      "status": "awaiting-cos"
     }
   ],
   "scoreboard": {
-    "updated": "2026-11-23",
-    "final": 22,
-    "trending": 1,
-    "open": 0,
+    "updated": "2026-11-30",
+    "final": 23,
+    "trending": 0,
+    "open": 1,
     "finalGrades": {
       "miss_high": 8,
       "hit": 1,
@@ -3786,7 +3796,7 @@
       "None": 4,
       "right": 2
     },
-    "note": "Monday price lane Nov 23: mirrors calls.json on main (22 final, 1 trending). v-bb-fischer-buy-2 is past finalizeAfter and its Nov 19 sold read is $127.50 (19 sales); the finalize is prepared locally and left for the Tuesday board, so this rollup will read 23 final / 0 trending once it lands."
+    "note": "Monday price lane Nov 30: mirrors calls.json on main (23 final, 1 open: v-bb-holliday-watch, reading $90.00 flat vs its $90.00 entry on the Nov 26 sold mark)."
   },
   "chiefOfStaff": {
     "generated": "2026-10-11T14:45:00-07:00",
@@ -7179,23 +7189,25 @@
     "_retired": "2026-09-22 (bb-2026-09-22-coach-note-stale): no longer a standing weekly duty; written ad hoc by the CoS desk only when a lane needs a specific correction. Stale weekOf is not a finding."
   },
   "publish": {
-    "date": "2026-11-23",
+    "date": "2026-11-30",
     "by": "monday price lane (charter 4.8)",
-    "status": "shipped by the Ship Desk 2026-11-23 (450dc8b) after the cloud push was refused",
+    "status": "not pushed by this run: the cloud push was refused (task not authorized for the repo); mailboxed for the Ship Desk under R48(c)",
     "lane": [
       "data/indices.json",
       "6 chase index pages",
       "data/cards/{pb26,cr26,ah26,pris25,dr25,pf25}.json + data/card-search.json",
-      "6 Collector's Desk pages (best-*-cards)",
-      "og/indices.png (+ ?v=20261123 stamps)",
+      "Collector's Desk pages (best-*-cards)",
+      "card-* pages + cards.html (build-card-pages)",
+      "og/indices.png (+ ?v stamps)",
       "index.html + home-v2.html (build-home)",
+      "pitch-black-set-guide.html (STEP 3 roll to Nov 30 PB26 marks)",
       "data/pipeline.json"
     ],
-    "gates": "audit-prices 0 FAIL/66 WARN · audit-site 0/3 · audit-terminal 0/1 — identical to clean HEAD 5f1e186",
+    "gates": "audit-prices 0 FAIL/58 WARN · audit-site 0/3 · audit-terminal 0/1 — base 59/3/1 on 202d72a; gate.sh PASS",
     "notPushed": [
-      "data/calls.json (Fischer finalize prepared locally; for the Tuesday board)"
+      "data/calls.json (no change this week)"
     ],
-    "commit": "450dc8b"
+    "commit": null
   },
   "decisions": [
     {
