@@ -5,31 +5,12 @@
    Keep this file small and generic — nothing page-specific belongs here.
    ========================================================================== */
 
-/* 0. Design system tokens (Cupertino, R46: dark, system font, no web fonts). Spec + contrast: DESIGN-SYSTEM.md.
-   `html:root` outranks every page :root; old var names are remapped, new code uses --ds-*. */
-html:root {
-  --ds-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fb: var(--ds-font); --fd: var(--ds-font); --fm: var(--ds-font);
-  --bg: #000; --bg2: #161617; --bg3: #1d1d1f; --bg4: #2a2a2c; --p1: #161617; --p2: #1d1d1f;
-  --ds-surface-1: #161617; --ds-surface-2: #1d1d1f; --ds-surface-3: #2a2a2c;
-  --text-head: #f5f5f7; --th: #f5f5f7; --text: #d2d2d7; --tx: #d2d2d7;
-  --text-dim: #a1a1a6; --dim: #a1a1a6; --ds-text-3: #6e6e73;
-  --green: #30d158; --gn: #30d158; --red: #ff453a; --rd: #ff453a;
-  --border: rgba(255,255,255,.08); --border2: rgba(255,255,255,.12); --accent-glow: transparent;
-  --ds-fs-hero: clamp(34px, 5.2vw, 56px); --ds-fs-h2: clamp(28px, 3.7vw, 40px); --ds-fs-tile: clamp(21px, 2.2vw, 24px);
-  --ds-fs-num: clamp(44px, 6vw, 64px); --ds-fs-body: 17px; --ds-fs-2: 14px; --ds-fs-cap: 12px;
-  --ds-section: clamp(56px, 8vw, 96px); --ds-gutter: clamp(16px, 2vw, 24px); --ds-radius: 18px;
-  --ds-ease: cubic-bezier(.28,.11,.32,1); --ds-dur-ui: .2s; --ds-dur-reveal: .5s;
-  --ds-nav-h: 44px;
-}
-@media (max-width: 959px) { html:root { --ds-nav-h: 48px; } }
+/* 0. Design system tokens (R46). `html:root` outranks page :root; new code uses --ds-*. Spec: DESIGN-SYSTEM.md. */
+html:root{--ds-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;--fb:var(--ds-font);--fd:var(--ds-font);--fm:var(--ds-font);--bg:#000;--bg2:#161617;--bg3:#1d1d1f;--bg4:#2a2a2c;--p1:#161617;--p2:#1d1d1f;--ds-surface-1:#161617;--ds-surface-2:#1d1d1f;--ds-surface-3:#2a2a2c;--text-head:#f5f5f7;--th:#f5f5f7;--text:#d2d2d7;--tx:#d2d2d7;--text-dim:#a1a1a6;--dim:#a1a1a6;--ds-text-3:#6e6e73;--green:#30d158;--gn:#30d158;--red:#ff453a;--rd:#ff453a;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.12);--accent-glow:transparent;--ds-fs-hero:clamp(34px,5.2vw,56px);--ds-fs-h2:clamp(28px,3.7vw,40px);--ds-fs-tile:clamp(21px,2.2vw,24px);--ds-fs-num:clamp(44px,6vw,64px);--ds-fs-body:17px;--ds-fs-2:14px;--ds-fs-cap:12px;--ds-section:clamp(56px,8vw,96px);--ds-gutter:clamp(16px,2vw,24px);--ds-radius:18px;--ds-ease:cubic-bezier(.28,.11,.32,1);--ds-dur-ui:.2s;--ds-dur-reveal:.5s;--ds-nav-h:44px;}
+@media (max-width:959px){html:root{--ds-nav-h:48px}}
 html body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums;}
-:where(button, input, select, textarea){font-family:inherit;}
-body code, body pre, body kbd, body samp{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
-.ds-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;
-  border-radius:980px;background:var(--accent);color:#000;font:600 17px/1 var(--ds-font);text-decoration:none;
-  transition:filter var(--ds-dur-ui) var(--ds-ease), transform .1s;}
-.ds-pill:hover{filter:brightness(1.1);} .ds-pill:active{transform:scale(.98);}
+:where(button,input,select,textarea){font-family:inherit}
+body :is(code,pre,kbd,samp){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .ds-more{color:var(--accent);text-decoration:none;} .ds-more::after{content:" \203A";}
 .ds-more:hover{text-decoration:underline;}
 html body :is(.sch-cimg-card,.sch-cimg-hero){box-shadow:none} /* run 14, P5 */
@@ -311,6 +292,16 @@ html body .btn-twitter:hover{background:#3a3a3c;color:var(--text-head)}
 html body #tr-scoreboard .banner-stat-value.green{color:var(--green)}html body #tr-scoreboard .banner-stat-value.red{color:var(--red)}
 html:has(section.hero:not(.desk-hero)) body .disclosure{background:var(--ds-surface-1);border:0;border-radius:12px;padding:16px 20px;font-size:12px;line-height:1.5}
 @media (max-width:734px){html body :is(.set-banner,.mechanic-block,.social-strip):is(*,.ds){padding:24px 20px}html body .set-banner-grid{gap:0 16px}html body .set-banner .banner-stat{padding:12px 0}}
+/* 0f+++. The guide notes (run 31): the .alert-bar callouts and the skip list. Spec: DESIGN-SYSTEM.md. */
+html body :is(.alert-bar,.avoid-list){background:var(--ds-surface-1);border:0;border-radius:var(--ds-radius)}
+html body .alert-bar{padding:20px max(24px,calc(100% - 75ch - 24px)) 20px 24px;font:14px/1.43 var(--ds-font)}
+html body :is(.alert-bar,.avoid-item) strong{font-weight:600;color:var(--text-head)}
+html body .avoid-list{padding:4px 40px}
+html body .avoid-item{gap:16px;margin:0;padding:20px 0;font:17px/1.47 var(--ds-font)}
+html body .avoid-item+.avoid-item{border-top:1px solid var(--border2)}
+html body .avoid-item>div{max-width:42em}
+html body .avoid-item .x{margin:0;font:600 14px/25px var(--ds-font);color:var(--text-dim)}
+@media (max-width:734px){html body .alert-bar{border-radius:12px;padding:16px 20px}html body .avoid-list{padding:4px 20px}html body .avoid-item{padding:16px 0}}
 /* 2. Reduced motion — one global block for the whole site. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -333,7 +324,6 @@ html:has(section.hero:not(.desk-hero)) body .disclosure{background:var(--ds-surf
   body .asof,
   body .box-label,
   body .box-sport-tag,
-  body .box-stat-label,
   body .calc-field label,
   body .calc-table th,
   body .chip,
@@ -374,7 +364,6 @@ html:has(section.hero:not(.desk-hero)) body .disclosure{background:var(--ds-surf
   body .nav-dropdown .dd-label,
   body .ob-grade,
   body .ob-table th,
-  body .panel-footer a,
   body .pg .k,
   body .pop-foot,
   body .pop-price .basis,
@@ -412,7 +401,6 @@ html:has(section.hero:not(.desk-hero)) body .disclosure{background:var(--ds-surf
   body .vault-eyebrow,
   body .vc-chart .no-data,
   body .vc-sub,
-  body .verdict-label,
   body .verdict-tag,
   body .vgrid .act button,
   body .vgrid .gr,
@@ -448,7 +436,6 @@ body .bb-tower .beam, body .hero h1 em { animation: none !important; }
   body small, body .bb-board-note,
   body .bb-board th, body .bb-table th, body .bb-chip, body .kpi-note, body .ob-title, body .ob-link, body .sr-only { font-size: 11px !important; }
   /* tap targets: the homepage feature link, board filter chips, guide "Read" buttons */
-  body .panel-footer a { display: inline-flex; align-items: center; min-height: 40px; }
   body .btn-secondary.seg, body .btn-sm, body .btn.btn-sm, body .guide-card .btn-secondary, body .bb-table a, body .tb-add { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
   /* Vault onboarding steps + "new" pill are rendered by script with 9px inline labels */
   body #ob1 span, body #ob2 span, body #ob3 span, body #newPill b, body #newPill a { font-size: 11px !important; }
@@ -762,7 +749,6 @@ body .hero-scan-line { display: none !important; }
   body .sch-signup .ss-f input, body .sch-signup .ss-f button { flex: 1 1 100%; width: 100%; }
 }
 
-/* 21 (Night Crew, Oct 7 2026 — B51 font-swap CLS fallback faces): retired Oct 31 2026 with the web fonts (§0). */
 
 /* 22 (Night Crew, Oct 12 2026). Four fixes, one block. History: git log. */
 body .schk .sch-track-card, body .entry-head-txt .sch-track-card {
@@ -832,21 +818,21 @@ body .strip { display: none !important; }
 /* 28 (Night Crew B69, Oct 19 2026): the 11 px floor at desktop widths too; sizes only. History: git log. */
 @media (min-width:541px) {
   body .alloc-legend, body .asof,
-  body .box-label, body .box-sport-tag, body .box-stat-label, body .calc-field label, body .calc-table th, body .chip, body .col-menu .cm-h, body .comps-item .ci-noimg, body .comps-item .ci-p span,
+  body .box-label, body .box-sport-tag, body .calc-field label, body .calc-table th, body .chip, body .col-menu .cm-h, body .comps-item .ci-noimg, body .comps-item .ci-p span,
   body .conclbl, body .crumb, body .dd-foot-label, body .delta,
   body .dest-tile .dt-k, body .detail-h, body .ebay-link, body .entry-marquee-text, body .entry-since,
   body .entry-sport-tag, body .entry-stat-label, body .entry-tag, body .ev-label, body .evbar-tag, body .eyebrow,
   body .f-row label, body .foot, body .footer-col h4, body .formula-label, body .hero-eyebrow, body .hist,
   body .insert-label, body .kpi-label, body .legend, body .livebar, body .log-table th,
   body .m-group-panel .m-sublabel, body .math-toggle, body .meter-label, body .mobile-nav .m-label,
-  body .mv .lbl, body .nav-dropdown .dd-label, body .ob-grade, body .ob-table th, body .panel-footer a, body .pg .k, body .pop-foot,
+  body .mv .lbl, body .nav-dropdown .dd-label, body .ob-grade, body .ob-table th, body .pg .k, body .pop-foot,
   body .pop-price .basis, body .pop-sub, body .price-label, body .prospect-mini-tag,
   body .prospect-quote cite, body .quick-log button, body .rank-hist, body .rar,
   body .rh-card .rh-count, body .rh-eyebrow, body .rh-sub,
   body .rng, body .roi-sub, body .roi-table thead th, body .sb-head, body .sb-side, body .sch-track-cta,
   body .section-eyebrow, body .set-stat-label, body .set-tag, body .sig-note, body .sig-updated, body .spec-table th, body .stat .k, body .stat .v i, body .stat-cell .sl, body .stat-label,
   body .statnote, body .strategy-sub, body .tab .p2, body .tl-date, body .tl-status, body .vault-eyebrow,
-  body .vc-chart .no-data, body .vc-sub, body .verdict-label, body .verdict-tag, body .vgrid .act button,
+  body .vc-chart .no-data, body .vc-sub, body .verdict-tag, body .vgrid .act button,
   body .vgrid .gr, body .vgrid .lock, body .vgrid .st, body .vgrid th, body .vgrid tr.grp td .gsub, body .vtab .cnt,
   body .watch-tag, body td .est, body td.card .cn, body td.nm .desc, body thead th, body .sch-track-card,
   body .schk .sch-track-card, body .schk .rc, body .schk th, body .schk .first, body #sch-track-pop .sch-pop-name,
