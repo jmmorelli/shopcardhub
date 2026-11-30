@@ -50,7 +50,7 @@ ${bowman.map(li).join("\n")}
 // ---------- home: the ten priority pages ----------
 const FALLBACK = [
   ["/indices", "Every Pokémon and Bowman set index", "price-weighted baskets, re-marked from sold comps"],
-  ["/best-hobby-boxes-2026", "2026 hobby box prices: what each box last sold for", "dated single-box sales next to the list price"],
+  ["/best-hobby-boxes-2026", "2026 hobby box prices: what each box has been selling for", "dated single-box sales next to the list price"],
   ["/mcdonalds-pokemon-cards-2026", "McDonald's Pokémon cards 2026: what they're worth", "the Happy Meal cards and what they sell for"],
   ["/pokemon-booster-box-prices", "Pokémon booster box and ETB prices: what they sold for", "sealed boxes and Elite Trainer Boxes on sold comps"],
   ["/pokemon-base-set-index", "Pokémon Base Set index", "every Base Set card priced raw from sold comps"],
