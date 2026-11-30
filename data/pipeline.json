@@ -7168,6 +7168,16 @@
           "gates": "gate.sh PASS · audit-prices FAIL 0 / WARN 58 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed FAIL 0 / WARN 1 (base 59/3/1) · price-truth sweep RED 0 / AMBER 24 / GREEN 66",
           "liveVerified": "2026-11-30 after 90 s: /pitch-black-index shows 53.26 and $137.91; /pitch-black-set-guide shows $137.91 and 53.26; no Sep 28 figures (184.01, 50.54) left. IndexNow 720 URLs → 200.",
           "note": "Mailbox: Monday price lane recipe (cd4c8e5 on 202d72a; its cloud push was refused, git proxy 403). Replayed on 202d72a: 89 files, matching the lane's count; three mailbox files matched their sha256. Chase six re-marked Nov 30 (PB26 53.26 · CR26 32.36 · AH26 52.51 · PRIS25 57.88 · DR25 46.57 · PF25 58.52; Xerneas #91 held by the move guard) + /pitch-black-set-guide rolled from Sep 28 to Nov 30 marks + pipeline.json lane update."
+        },
+        {
+          "date": "2026-11-30",
+          "commits": [
+            "this commit (Task-key: price-truth-2026-11-30)"
+          ],
+          "by": "Price Truth Desk (charter step 4) — scheduled, cloud, LANE-RULES R48",
+          "gates": "audit-prices FAIL 0 / WARN 58 · audit-site FAIL 0 / WARN 3 · audit-terminal FAIL 0 / WARN 1 (tools/gate.sh --base origin/main PASS, base 58/3/1) · price-truth sweep RED 0 / AMBER 23 / GREEN 66",
+          "liveVerified": "pending at commit time; see Project claude/agents/price-truth/LATEST.md (curl /card-brassius-135-prismatic-evolutions for $0.99 Nov 30)",
+          "note": "Re-bake of 97 static card shells after the Nov 30 chase-six mark (node tools/build-card-template.mjs --keep-robots): sweep [9] found 92 printing a raw figure one mark behind data/cards (worst PRIS25 Brassius #135 $1.54 Nov 23 vs $0.99 Nov 30). Generated pages only; no guard, mark or level changed. Rollback: git revert this commit."
         }
       ]
     },
