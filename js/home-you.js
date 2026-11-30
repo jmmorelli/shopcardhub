@@ -28,13 +28,17 @@
   var today = iso(Date.now());
   if (seenDay === today) seenDay = null;   // same-day return: the indices have not re-marked; show the watchlist only
 
+  var sameBasis = function (ps) { if (!ps || ps.length < 2) return null; var k = ps[ps.length - 1].src || ''; for (var i = 0; i < ps.length - 1; i++) { if ((ps[i].src || '') === k) return ps[i]; } return null; };
   /* --- the watchlist side: first logged price → latest logged price, per ★ card --- */
   var mine = [];
   cards.forEach(function (c) {
     if (!c || !c.name) return;
     var ps = (c.prices || []).filter(function (p) { return p && isFinite(p.p) && p.p > 0 && p.t; }).sort(function (a, b) { return a.t - b.t; });
-    if (ps.length < 2) { mine.push({ id: c.id || '', name: c.name, move: null, since: ps[0] ? ps[0].t : null }); return; }
-    mine.push({ id: c.id || '', name: c.name, move: (ps[ps.length - 1].p / ps[0].p - 1) * 100, since: ps[0].t, last: ps[ps.length - 1].p });
+    // Q-109 (Build Loop, Nov 30 2026; IW iw-2026-11-30-3): the move compares like with like: the base is the first logged point
+    // whose src equals the latest point's src (a missing src is its own basis); with none, the card is "new" (no %)
+    var b = sameBasis(ps);
+    if (!b) { mine.push({ id: c.id || '', name: c.name, move: null, since: ps[0] ? ps[0].t : null }); return; }
+    mine.push({ id: c.id || '', name: c.name, move: (ps[ps.length - 1].p / b.p - 1) * 100, since: b.t, last: ps[ps.length - 1].p });
   });
   var moved = mine.filter(function (m) { return m.move != null; }).sort(function (a, b) { return Math.abs(b.move) - Math.abs(a.move); });
 
