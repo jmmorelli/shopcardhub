@@ -8580,6 +8580,388 @@
     },
     "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
    }
+  },
+  {
+   "day": "2026-11-29",
+   "generatedAt": "2026-11-30T21:45:04.260Z",
+   "sessions28": 1862,
+   "keyEvents28": 143,
+   "blendedKeyEventRate28": 4.19,
+   "blendedKeyEventRate7": 2.33,
+   "sessions7": 387,
+   "keyEvents7": 14,
+   "organicKeyEventRate28": 18.97,
+   "organicKeyEventRate7": 18.75,
+   "organicSessions28": 174,
+   "directSessions28": 1546,
+   "directAvgSessionDurationSec28": 7,
+   "returningUsers28": 25,
+   "returningShare28": 1.38,
+   "returningShare7": 0.79,
+   "clicks7": 14,
+   "buystripClicks7": 2,
+   "buyboxClicks7": 0,
+   "trackCardFromPage7": 0,
+   "newsletterSignup7": 0,
+   "signupSubmit7": 0,
+   "signupView7": 56,
+   "searchHits7": 0,
+   "searchMisses7": 0,
+   "searchMissTerms28": [],
+   "searchMissTermsNote": "no search_miss event with a search_term yet (sent since Nov 28, Q-088)",
+   "signupByBlock7": null,
+   "signupByBlockNote": "report skipped (GA4 rejected customEvent:variant / customEvent:location or the call failed): needs event-scoped custom dimensions variant and location registered in GA4 admin",
+   "returningByLanding7": [
+    {
+     "path": "/",
+     "sessions": 32,
+     "returningSessions": 2,
+     "keyEvents": 0
+    },
+    {
+     "path": "/best-hobby-boxes-2026",
+     "sessions": 25,
+     "returningSessions": 1,
+     "keyEvents": 4
+    },
+    {
+     "path": "(not set)",
+     "sessions": 4,
+     "returningSessions": 1,
+     "keyEvents": 0
+    },
+    {
+     "path": "/ascended-heroes-index",
+     "sessions": 2,
+     "returningSessions": 1,
+     "keyEvents": 0
+    }
+   ],
+   "returningByLandingNote": null,
+   "boxSort7": 0,
+   "boxFilter7": 3,
+   "boxProfile7": 0,
+   "keyEventsYesterday": 1,
+   "sessionsYesterday": 81,
+   "yesterdayProvisional": true,
+   "settledDay": {
+    "date": "20261128",
+    "keyEvents": 0,
+    "sessions": 47
+   },
+   "topCountry7": "Singapore",
+   "nonUSTopCountry7": {
+    "country": "Singapore",
+    "activeUsers": 235,
+    "sessions": 235,
+    "keyEvents": 0,
+    "averageSessionDuration": 0.32717509361702124
+   },
+   "bots": {
+    "rule": "avg session < 2s over >= 10 sessions, OR 0 key events + avg < 10s over >= 30 sessions; 7d, by country",
+    "suspects": [
+     {
+      "country": "Singapore",
+      "sessions": 235,
+      "keyEvents": 0,
+      "avgSessionSec": 0.327
+     }
+    ],
+    "botSessions7": 235,
+    "botShare7": 60.57,
+    "cleanSessions7": 153,
+    "cleanKeyEvents7": 14,
+    "cleanKeyEventsPerSession7": 9.15,
+    "rawKeyEventsPerSession7": 3.61
+   },
+   "retentionSplit28": {
+    "surfaces": {
+     "views": 325,
+     "returningViews": 106,
+     "keyEvents": 21,
+     "landings": 225,
+     "returningLandings": 24,
+     "views7": 57,
+     "engagementSec7": 380,
+     "returningViewShare": 32.62,
+     "returningLandingShare": 10.67,
+     "engagementSecPerView7": 6.7,
+     "keyEventsPer100Views": 6.46
+    },
+    "guides": {
+     "views": 1815,
+     "returningViews": 34,
+     "keyEvents": 122,
+     "landings": 1637,
+     "returningLandings": 25,
+     "views7": 374,
+     "engagementSec7": 872,
+     "returningViewShare": 1.87,
+     "returningLandingShare": 1.53,
+     "engagementSecPerView7": 2.3,
+     "keyEventsPer100Views": 6.72
+    },
+    "rule": "surfaces = / · /indices · *-index · /watchlist · /bowman-bangers; guides = every other path; 28d unless noted"
+   },
+   "activeUsers7": 380,
+   "activeUsers28": 1797,
+   "returningUsers7": 3,
+   "cardPageClicks7": 0,
+   "cardPageViews7": 84,
+   "cardPageClicksByEvent7": {},
+   "cardLanding7": {
+    "sessions": 157,
+    "keyEvents": 0,
+    "botSessions": 138,
+    "cleanSessions": 19,
+    "cleanKeyEvents": 0,
+    "cleanCountries": [
+     {
+      "country": "China",
+      "sessions": 15,
+      "keyEvents": 0,
+      "avgSessionSec": 0.114
+     },
+     {
+      "country": "United States",
+      "sessions": 2,
+      "keyEvents": 0,
+      "avgSessionSec": 2.414
+     },
+     {
+      "country": "Japan",
+      "sessions": 1,
+      "keyEvents": 0,
+      "avgSessionSec": 0.405
+     },
+     {
+      "country": "Canada",
+      "sessions": 1,
+      "keyEvents": 0,
+      "avgSessionSec": 4.86
+     }
+    ],
+    "rule": "landingPage matches /card* (7d, landingCountry7 top 500); bot = country flagged by summary.bots (countries7)"
+   },
+   "cardViews7Clean": 20,
+   "cardViews7Bot": 144,
+   "cardViews7CleanExCN": 5,
+   "cardViews7CleanExCNRule": "cardViews7Clean minus pageCountry7 rows with country \"China\"",
+   "cardViews7Rule": "screenPageViews on pagePath matching /card* (7d, pageCountry7 top 500) minus countries flagged by summary.bots (countries7)",
+   "o66": {
+    "buystripByPage7": [
+     {
+      "page": "/indices",
+      "n": 1
+     },
+     {
+      "page": "/pokemon-jungle-1st-edition-index",
+      "n": 1
+     }
+    ],
+    "buystripByPage28": [
+     {
+      "page": "/pokemon-base-set-1st-edition-index",
+      "n": 2
+     },
+     {
+      "page": "/indices",
+      "n": 1
+     },
+     {
+      "page": "/lionel-messi-cards",
+      "n": 1
+     },
+     {
+      "page": "/nfl-rookie-cards-2026",
+      "n": 1
+     },
+     {
+      "page": "/pokemon-delta-reign-2026",
+      "n": 1
+     },
+     {
+      "page": "/pokemon-jungle-1st-edition-index",
+      "n": 1
+     }
+    ],
+    "ebayClicksByLanding7": [
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 6
+     },
+     {
+      "page": "/mcdonalds-pokemon-cards-2026",
+      "n": 5
+     },
+     {
+      "page": "/pokemon-black-friday-2026",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-booster-box-prices",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-jungle-1st-edition-index",
+      "n": 2
+     }
+    ],
+    "ebayClicksByLanding28": [
+     {
+      "page": "/mcdonalds-pokemon-cards-2026",
+      "n": 78
+     },
+     {
+      "page": "/pokemon-booster-box-prices",
+      "n": 10
+     },
+     {
+      "page": "/indices",
+      "n": 10
+     },
+     {
+      "page": "/pokemon-base-set-1st-edition-index",
+      "n": 9
+     },
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 8
+     },
+     {
+      "page": "/pokemon-30th-anniversary-2026",
+      "n": 4
+     },
+     {
+      "page": "/pokemon-black-friday-2026",
+      "n": 4
+     },
+     {
+      "page": "/pokemon-base-set-shadowless-index",
+      "n": 4
+     },
+     {
+      "page": "/pokemon-fossil-index",
+      "n": 4
+     },
+     {
+      "page": "/best-football-cards-under-50",
+      "n": 3
+     }
+    ],
+    "aiByLanding": {
+     "sessions28": 120,
+     "keyEvents28": 66,
+     "bySource28": [
+      {
+       "source": "chatgpt.com",
+       "sessions": 106
+      },
+      {
+       "source": "l.meta.ai",
+       "sessions": 13
+      },
+      {
+       "source": "perplexity.ai",
+       "sessions": 1
+      }
+     ],
+     "byLanding28": [
+      {
+       "page": "/mcdonalds-pokemon-cards-2026",
+       "sessions": 56,
+       "engagedSessions": 33,
+       "keyEvents": 36,
+       "sources": {
+        "chatgpt.com": 56
+       }
+      },
+      {
+       "page": "/indices",
+       "sessions": 10,
+       "engagedSessions": 7,
+       "keyEvents": 7,
+       "sources": {
+        "l.meta.ai": 10
+       }
+      },
+      {
+       "page": "/pokemon-booster-box-prices",
+       "sessions": 8,
+       "engagedSessions": 7,
+       "keyEvents": 8,
+       "sources": {
+        "chatgpt.com": 8
+       }
+      },
+      {
+       "page": "/bowman-chrome-2026-index",
+       "sessions": 7,
+       "engagedSessions": 1,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 7
+       }
+      },
+      {
+       "page": "/pokemon-delta-reign-2026",
+       "sessions": 5,
+       "engagedSessions": 2,
+       "keyEvents": 2,
+       "sources": {
+        "chatgpt.com": 5
+       }
+      },
+      {
+       "page": "(not set)",
+       "sessions": 5,
+       "engagedSessions": 1,
+       "keyEvents": 1,
+       "sources": {
+        "chatgpt.com": 3,
+        "l.meta.ai": 2
+       }
+      },
+      {
+       "page": "/pokemon-base-set-index",
+       "sessions": 4,
+       "engagedSessions": 2,
+       "keyEvents": 1,
+       "sources": {
+        "chatgpt.com": 4
+       }
+      },
+      {
+       "page": "/pokemon-black-friday-2026",
+       "sessions": 3,
+       "engagedSessions": 3,
+       "keyEvents": 3,
+       "sources": {
+        "chatgpt.com": 3
+       }
+      },
+      {
+       "page": "/pokemon-30th-celebration-binder-collection",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "/pokemon-base-set-1st-edition-index",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      }
+     ]
+    },
+    "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
+   }
   }
  ]
 }
