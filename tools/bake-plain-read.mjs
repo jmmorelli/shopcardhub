@@ -150,6 +150,15 @@ function bake(html) {
   html = html.replace(/<div class="mast hero-cf">/, `<div class="mast hero-cf" id="${tk.toLowerCase()}">`);
   // 4 · the toggle's data-driven text
   html = replaceBlock(html, WORKS_S, WORKS_E, `${WORKS_S}${parts.works}${WORKS_E}`);
+  // 5 · Q-110 (Build Loop, Nov 30 2026; CoS desk ruling Oct 12 on iw-2026-10-12-disagree-1: re-label, not re-mark): the legend's
+  //     PRICE line names what the chase marks are, an ungraded price built from recent sales, with the index's last mark date
+  const last = (r.history || []).filter((h) => h && h.date).slice(-1)[0];
+  if (last) {
+    const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const [, mo, dd] = String(last.date).slice(0, 10).split("-");
+    const priceLine = `<b>PRICE</b> — ungraded price built from recent sales, read ${MON[+mo - 1]} ${+dd}. ·`;
+    html = html.replace(/<b>PRICE<\/b> — (?:sold comps only, dated per row; never asks, never blended, never estimated|ungraded price built from recent sales, read [A-Z][a-z]{2} \d{1,2})\. ·/, () => priceLine);
+  }
   return { tk, html };
 }
 
