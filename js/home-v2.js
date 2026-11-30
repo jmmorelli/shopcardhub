@@ -251,12 +251,16 @@
     var hitT = null, hitSent = {};
     function hitEvent(q, n) { clearTimeout(hitT); if (!n) return; hitT = setTimeout(function () { var k = nk(q); if (!k || hitSent[k] || nk(input.value) !== k) return; hitSent[k] = 1; ga('search_hit', { location: 'home', results: n, search_term: q.slice(0, 80) }); }, 1200); }
     res.addEventListener('click', function (e) { var a = e.target && e.target.closest ? e.target.closest('a[data-miss]') : null; if (a) ga('search_miss_click', { query: input.value.trim().slice(0, 80), location: 'home' }); });
+    // Q-106 (Build Loop, Nov 30 2026; NC HOME-SRES-DATE): a set row prints the header box's suffix, "▼0.8% wk · Nov 23"
+    // (weekly move, then the mark date, both from the same index data), not a bare "-0.8%" with no period or date.
+    function setSub(v) { var w = v.rr ? null : v.w, md = String(v.d || ''), dt = /^\d{4}-\d\d-\d\d$/.test(md) ? MON[+md.slice(5, 7) - 1] + ' ' + (+md.slice(8, 10)) : '';
+      return (w != null && isFinite(w) ? (w > 0 ? '\u25b2' : w < 0 ? '\u25bc' : '') + Math.abs(w).toFixed(1) + '% wk' : '') + (dt ? (w != null && isFinite(w) ? ' \u00b7 ' : '') + dt : ''); }
     function render() {
       var q = input.value.trim(); sel = -1;
       if (!q) { res.classList.remove('show'); res.innerHTML = ''; return; }
       var ac = aliasCards(q), pg = pages(q), c = ac.concat(cards(q).filter(function (x) { return ac.indexOf(x) < 0; })).slice(0, 7 - pg.length), s = sets(q), gd = guides(q), h = '', sh = '';
       // a set row answers "is this set up or down?" (T2): when the words name a set, the Sets group leads ("prismatic" had it 8th)
-      if (s.length) sh = '<div class="hd">Sets</div>' + s.map(function (x) { var v = T[x.tk]; return '<a data-r href="' + esc(x.u) + '"><span>' + esc(x.t) + '<small>' + esc(x.tk) + '</small></span>' + (v ? '<b>' + v.l.toFixed(2) + '<small>' + esc(sgn(v.w, 1)) + '</small></b>' : '') + '</a>'; }).join('');
+      if (s.length) sh = '<div class="hd">Sets</div>' + s.map(function (x) { var v = T[x.tk]; return '<a data-r href="' + esc(x.u) + '"><span>' + esc(x.t) + '<small>' + esc(x.tk) + '</small></span>' + (v ? '<b>' + v.l.toFixed(2) + '<small>' + esc(setSub(v)) + '</small></b>' : '') + '</a>'; }).join('');
       if (s.length && nk(s[0].t).indexOf(nk(q).split(' ')[0]) >= 0) { h = sh; sh = ''; }
       if (pg.length || c.length) h += '<div class="hd">Cards</div>' + c.map(function (x) { return '<a data-r href="' + esc(SPAGE[x.id] || '/card?id=' + x.id) + '"><span>' + esc(x.t) + '<small>' + esc(x.s) + '</small></span>' + (x.p == null ? '' : '<b>' + esc(money(x.p)) + '<small>raw</small></b>') + '</a>'; }).join('') + pg.map(function (x) { var dd = /^\d{4}-\d\d-\d\d$/.test(String(x.d || '')) ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+x.d.slice(5, 7) - 1] + ' ' + (+x.d.slice(8, 10)) : ''; return '<a data-r href="' + esc(x.u) + '"><span>' + esc(x.t) + '<small>' + esc(x.s) + '</small></span>' + (x.p == null || !dd ? '' : '<b>' + esc(money(x.p)) + '<small>raw \u00b7 ' + dd + '</small></b>') + '</a>'; /* Q-063 (Build Loop, Nov 27): hand-built card pages print their dated raw engine mark */ }).join('');
       if (gd.length) h += '<div class="hd">Guides</div>' + gd.map(function (x) { return '<a data-r href="' + esc(x.u) + '"><span>' + esc(x.t) + '</span></a>'; }).join('');
@@ -265,7 +269,7 @@
       // the query), the nearest set's index, one honest line; the eBay search stays, last. search_miss fires once per query.
       if (!h) { if (!CARDS) h = '<div class="none">Looking\u2026</div>'; else { var lc = loose(q), ls = looseSet(q);
         h = (lc.length ? '<div class="hd">Closest cards we track</div>' + lc.map(function (x) { return '<a data-r href="' + esc(SPAGE[x.id] || '/card?id=' + x.id) + '"><span>' + esc(x.t) + '<small>' + esc(x.s) + '</small></span><b>' + esc(money(x.p)) + '<small>raw</small></b></a>'; }).join('') : '')
-          + (ls ? '<div class="hd">Nearest set</div><a data-r href="' + esc(ls.u) + '"><span>' + esc(ls.t) + '<small>' + esc(ls.tk) + '</small></span>' + (T[ls.tk] ? '<b>' + T[ls.tk].l.toFixed(2) + '<small>' + esc(sgn(T[ls.tk].w, 1)) + '</small></b>' : '') + '</a>' : '')
+          + (ls ? '<div class="hd">Nearest set</div><a data-r href="' + esc(ls.u) + '"><span>' + esc(ls.t) + '<small>' + esc(ls.tk) + '</small></span>' + (T[ls.tk] ? '<b>' + T[ls.tk].l.toFixed(2) + '<small>' + esc(setSub(T[ls.tk])) + '</small></b>' : '') + '</a>' : '')
           + '<div class="none">We don\u2019t track that card yet. <a href="/indices">What we track</a> \u00b7 <a data-miss href="' + miss(q) + '" target="_blank" rel="sponsored nofollow noopener">See it on eBay \u203a</a></div>';
         missEvent(q); } }
       else if (CARDS) hitEvent(q, (h.match(/<a data-r/g) || []).length);
