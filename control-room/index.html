@@ -178,8 +178,8 @@ h2{font-family:var(--display);font-weight:500;font-size:18px;margin:0;text-wrap:
 .mission .togo b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
 .mission .togo.done b{color:var(--good)}
 .rung.next{border-color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
-.rung .ntag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--accent);color:#1a1304;margin-left:6px;vertical-align:2px}
-.day .rung .ntag{color:#fff}
+.rung .rl .ntag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--accent);color:#1a1304;margin-left:6px;vertical-align:2px}
+.day .rung .rl .ntag{color:#fff}
 /* the climb: one track, a tick per rung, a marker for this month */
 .climb{position:relative;margin:16px 4px 2px;padding:22px 0 0}
 .climb .tk{position:relative;height:8px;border-radius:4px;background:var(--line)}
@@ -584,6 +584,20 @@ a.readout.hot em.dl{border-color:#1a1304;color:#1a1304}
 @media (max-width:700px){.wall{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.top{grid-template-columns:1fr}.tile .value{font-size:34px}h1{font-size:24px}.crest{width:40px;height:40px}
   .rungs{grid-template-columns:1fr}.teams{grid-template-columns:1fr}.mission .big{font-size:32px}}
+/* Phone: the three rung cards fold into one compact ladder table, one row per rung (label · bar · percent, note under the bar) */
+@media (max-width:520px){
+  .rungs{gap:0;border:1px solid var(--line);border-radius:10px;background:var(--bg2);overflow:hidden;margin-top:4px}
+  .rung{display:grid;grid-template-columns:7.4em minmax(0,1fr) 3.4em;grid-template-areas:"l b p" "l n n";column-gap:10px;row-gap:3px;align-items:center;border:0;border-radius:0;border-top:1px solid var(--line);padding:9px 12px;background:transparent;box-shadow:none}
+  .rung:first-child{border-top:0}
+  .rung .rl{display:contents}
+  .rung .rl b{grid-area:l;font-size:15px;white-space:nowrap}
+  .rung .rl>span{grid-area:p;text-align:right}
+  .rung .bar{grid-area:b;margin:0}
+  .rung .rn{grid-area:n;font-size:11.5px;line-height:1.25}
+  .rung.next{background:color-mix(in srgb,var(--accent) 7%,transparent);box-shadow:inset 3px 0 0 var(--accent);border-color:var(--line)}
+  .rung.hit{box-shadow:inset 3px 0 0 var(--good);border-color:var(--line)}
+  .rung .rl .ntag{margin-left:5px}
+}
 /* touch targets: 44 px on anything you tap */
 .btn{min-height:44px}.act input{min-height:44px}.btn.link{min-height:44px;padding:6px 10px}
 details.fold>summary{min-height:44px}
@@ -833,7 +847,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Nov 29, 2026: run log shows how long ago, dispatch reads out any team you tap, earnings bar.</span>
+    <span id="design">Design updated Nov 30, 2026: on a phone the mission rungs fold into one compact ladder table.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
