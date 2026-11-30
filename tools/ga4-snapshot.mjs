@@ -282,6 +282,10 @@ function derive(rep) {
     // box screener (Box Desk, Oct 20 2026; spec §7 kill read: ≥ 25% of BHB sessions interact by Nov 19, < 10% by Dec 17 strips it back)
     boxSort7: ev(rep.events7.rows, "box_sort"), boxFilter7: ev(rep.events7.rows, "box_filter"), boxProfile7: ev(rep.events7.rows, "box_profile"),
     keyEventsYesterday: (rep.daily28.rows.at(-1) || {}).keyEvents ?? null, sessionsYesterday: (rep.daily28.rows.at(-1) || {}).sessions ?? null,
+    // Q-111 (Build Loop, Nov 30 2026; iw-2026-09-20-2, desk shape Sep 24): the newest daily row is read ~17 h after its day closes
+    // and is provisional; the day before it is the newest settled day. Both are written; quote the settled one as "yesterday".
+    yesterdayProvisional: true,
+    settledDay: (() => { const r = rep.daily28.rows.at(-2); return r ? { date: r.date ?? null, keyEvents: r.keyEvents ?? null, sessions: r.sessions ?? null } : null; })(),
     topCountry7: (rep.countries7.rows[0] || {}).country || null, nonUSTopCountry7: (rep.countries7.rows.find((r) => r.country !== "United States") || {}),
     // Raw figures stay above, unchanged. The bot-adjusted pair sits beside them, never instead of them.
     bots: botFilter(rep),
@@ -413,7 +417,7 @@ function returningByLanding(rep) {
 }
 
 async function main() {
-  if (DRY) { console.log(JSON.stringify({ property: PROPERTY, reports: REPORTS, searchFields: ["searchHits7", "searchMisses7", "searchMissTerms28"], cardFields: ["cardViews7Clean", "cardViews7CleanExCN", "cardViews7Bot"], signupFields: ["signupByBlock7", "signupByBlockNote"], retentionFields: ["returningByLanding7", "returningByLandingNote"] }, null, 2)); return; }
+  if (DRY) { console.log(JSON.stringify({ property: PROPERTY, reports: REPORTS, searchFields: ["searchHits7", "searchMisses7", "searchMissTerms28"], cardFields: ["cardViews7Clean", "cardViews7CleanExCN", "cardViews7Bot"], signupFields: ["signupByBlock7", "signupByBlockNote"], retentionFields: ["returningByLanding7", "returningByLandingNote"], dayFields: ["keyEventsYesterday", "sessionsYesterday", "yesterdayProvisional", "settledDay"] }, null, 2)); return; }
   let token = process.env.GA4_ACCESS_TOKEN;
   if (!token) {
     const keyRaw = process.env.GA4_SA_KEY;
