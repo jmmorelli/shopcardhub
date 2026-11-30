@@ -354,3 +354,9 @@ try { const { execFileSync } = await import("node:child_process"); console.log(e
 // Card files + card search (Oct 4 2026, build E): the chase cards' /card pages and search rows carry the index's raw mark,
 // so they are rewritten from the new marks in the same run (tools/build-chase-cards.mjs; offline, never blocks the re-mark).
 try { const { writeChaseCards } = await import("./build-chase-cards.mjs"); const n = writeChaseCards(REPO); console.log(`chase card files: ${Object.entries(n).map(([k, v]) => `${k} ${v}`).join(" · ")}`); } catch (e) { console.warn("chase card files failed: " + (e.message || e)); }
+// Static card shells (Q-119, LEDGER O-132, Nov 30 2026): the /card-* shells bake each card's raw mark from data/cards,
+// which writeChaseCards just rewrote. Re-bake them here so every run of the re-mark (the Monday price lane, the Ship
+// Desk's replay of its recipe) leaves 0 shells one mark behind (Price Truth sweep [9]); the nightly and classic workflows
+// already run the same command (Q-076). --keep-robots: pages already on disk only, robots unchanged, no new URL.
+// Tooling only, no figure; warn-only, never blocks the re-mark.
+try { const { execFileSync } = await import("node:child_process"); const out = execFileSync("node", [path.join(REPO, "tools/build-card-template.mjs"), "--keep-robots"], { encoding: "utf8" }).trim().split("\n").pop(); console.log(`card shells: ${out}`); } catch (e) { console.warn("card shells re-bake failed (run node tools/build-card-template.mjs --keep-robots): " + (e.message || e)); }
