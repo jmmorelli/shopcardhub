@@ -28,7 +28,8 @@
 // data/ga4-latest.json), in the field's order: McDonald's 51, /indices 9, /bowman-chrome-2026-index 8,
 // /pokemon-booster-box-prices 7, /pokemon-delta-reign-2026 5 sessions (28 d).
 //
-// Usage: node tools/build-ai-strip.mjs [--check]   (--check: exit 1 if any page would change; writes nothing)
+// Usage: node tools/build-ai-strip.mjs [--check] [--page <file.html>]   (--check: exit 1 if any page would change; writes nothing;
+//        --page: only that page, e.g. from tools/build-sealed-prices.mjs right after it re-writes the answer, Q-117)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -100,7 +101,9 @@ function block(p, html) {
 
 const RE = /<!-- AISTRIP:START[\s\S]*?<!-- AISTRIP:END -->/;
 const changed = [], same = [], notes = [];
-for (const p of PAGES) {
+const ONLY = (() => { const i = process.argv.indexOf("--page"); return i > 0 ? process.argv[i + 1] : null; })();
+if (ONLY && !PAGES.some((p) => p.file === ONLY)) { console.error(`ai-strip: --page ${ONLY} is not a strip page`); process.exit(1); }
+for (const p of PAGES.filter((q) => !ONLY || q.file === ONLY)) {
   const file = path.join(REPO, p.file);
   const html = fs.readFileSync(file, "utf8");
   const body = block(p, html);

@@ -140,4 +140,10 @@ html = html.replace(/data-deal-tk="[^"]*"/, `data-deal-tk="${cfg.dealTk}"`);
 if (!/data-deal-grades=/.test(html)) html = html.replace(/(data-deal-tk="[^"]*")/, '$1 data-deal-grades="sealed"');
 if (DRY) console.log(block.slice(0, 1200));
 else fs.writeFileSync(PAGE, html);
+// Q-117 (IX-6): the AI strip on this page quotes the answer sentence above; re-bake it now so both name the same read date.
+if (!DRY) {
+  const { execFileSync } = await import('node:child_process');
+  try { execFileSync(process.execPath, [path.join(REPO, 'tools/build-ai-strip.mjs'), '--page', path.basename(PAGE)], { stdio: 'inherit' }); }
+  catch { console.error('build-sealed-prices: build-ai-strip failed - the AI strip keeps its previous bake'); }
+}
 console.log(`build-sealed-prices: ${all.length} rows in ${cfg.groups.length} tables, read ${cfg.read}${DRY ? ' (dry)' : ''} -> ${path.relative(REPO, PAGE)}`);
