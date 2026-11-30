@@ -118,6 +118,9 @@ const REPORTS = {
   pages7: { dateRanges: RANGES.d7, dimensions: d("pagePath"), metrics: m("screenPageViews", "activeUsers", "userEngagementDuration", "keyEvents"), orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }], limit: 150 },
   pagesReturning28: { dateRanges: RANGES.d28, dimensions: d("pagePath", "newVsReturning"), metrics: m("screenPageViews", "activeUsers", "keyEvents"), limit: 1000 },
   landingReturning28: { dateRanges: RANGES.d28, dimensions: d("landingPage", "newVsReturning"), metrics: m("sessions", "keyEvents"), limit: 1000 },
+  // Q-104 (review Nov 29, Retention Fit Analyst): the same split over 7 days, so a retention bet can be read per landing page
+  // inside a week. Optional; derive() folds it into summary.returningByLanding7.
+  landingReturning7: { dateRanges: RANGES.d7, dimensions: d("landingPage", "newVsReturning"), metrics: m("sessions", "keyEvents"), limit: 1000 },
   // O-66 (CoS, Nov 2026; Night Crew Nov 25) — three reads so Black Friday week can be graded per page. All optional.
   // ebayClicksByLanding7/28: outbound-click events (OUTBOUND_EVENTS) by the page the SESSION started on, so a click two
   // pages deep is credited to the landing page that brought the visitor. aiLanding28: sessions from AI assistants by
@@ -275,6 +278,7 @@ function derive(rep) {
     ...searchMissTerms(rep),
     // Q-095: signup_view / signup_submit / newsletter_signup by variant × location, 7 days; null + note when GA4 cannot split it.
     ...signupByBlock(rep),
+    ...returningByLanding(rep),
     // box screener (Box Desk, Oct 20 2026; spec §7 kill read: ≥ 25% of BHB sessions interact by Nov 19, < 10% by Dec 17 strips it back)
     boxSort7: ev(rep.events7.rows, "box_sort"), boxFilter7: ev(rep.events7.rows, "box_filter"), boxProfile7: ev(rep.events7.rows, "box_profile"),
     keyEventsYesterday: (rep.daily28.rows.at(-1) || {}).keyEvents ?? null, sessionsYesterday: (rep.daily28.rows.at(-1) || {}).sessions ?? null,
@@ -391,8 +395,25 @@ function signupByBlock(rep) {
   return { signupByBlock7: rows, signupByBlockNote: rows.length ? null : notSet ? `all ${notSet} sign-up events are (not set): ${NEED}` : "no sign-up event in the last 7 days" };
 }
 
+// Q-104: landing paths with at least one returning session in 7 days (sessions, returningSessions, keyEvents), high to low
+// by returning sessions, top 25. Null with a note when the optional report is missing, so a gap never reads as a zero.
+function returningByLanding(rep) {
+  const r = rep.landingReturning7;
+  if (!r || !Array.isArray(r.rows)) return { returningByLanding7: null, returningByLandingNote: "report skipped (landingReturning7 rejected or the call failed)" };
+  const by = new Map();
+  for (const x of r.rows) {
+    const k = x.landingPage || "(not set)";
+    const b = by.get(k) || { path: k, sessions: 0, returningSessions: 0, keyEvents: 0 };
+    b.sessions += x.sessions || 0; b.keyEvents += x.keyEvents || 0;
+    if (x.newVsReturning === "returning") b.returningSessions += x.sessions || 0;
+    by.set(k, b);
+  }
+  const rows = [...by.values()].filter((b) => b.returningSessions > 0).sort((a, b) => b.returningSessions - a.returningSessions || b.sessions - a.sessions).slice(0, 25);
+  return { returningByLanding7: rows, returningByLandingNote: rows.length ? null : "no returning session in the last 7 days" };
+}
+
 async function main() {
-  if (DRY) { console.log(JSON.stringify({ property: PROPERTY, reports: REPORTS, searchFields: ["searchHits7", "searchMisses7", "searchMissTerms28"], cardFields: ["cardViews7Clean", "cardViews7CleanExCN", "cardViews7Bot"], signupFields: ["signupByBlock7", "signupByBlockNote"] }, null, 2)); return; }
+  if (DRY) { console.log(JSON.stringify({ property: PROPERTY, reports: REPORTS, searchFields: ["searchHits7", "searchMisses7", "searchMissTerms28"], cardFields: ["cardViews7Clean", "cardViews7CleanExCN", "cardViews7Bot"], signupFields: ["signupByBlock7", "signupByBlockNote"], retentionFields: ["returningByLanding7", "returningByLandingNote"] }, null, 2)); return; }
   let token = process.env.GA4_ACCESS_TOKEN;
   if (!token) {
     const keyRaw = process.env.GA4_SA_KEY;
@@ -402,7 +423,7 @@ async function main() {
   const rep = {};
   // The two distribution reports (added 2026-09-29) are optional: if GA4 rejects one, the snapshot still ships.
   // The Oct 21 2026 instrument reports are optional too: a rejected new report must never cost the nightly file.
-  const OPTIONAL = new Set(["searchMissTerms28", "signupByBlock7", "leagueCampaignDaily28", "referralDaily28", "pageClicks7", "cardClicks7", "pageCountry7", "landingCountry7", "instruments7", "ebayClicksByLanding7", "ebayClicksByLanding28", "aiLanding28", "pageClicksDaily7"]);
+  const OPTIONAL = new Set(["searchMissTerms28", "signupByBlock7", "landingReturning7", "leagueCampaignDaily28", "referralDaily28", "pageClicks7", "cardClicks7", "pageCountry7", "landingCountry7", "instruments7", "ebayClicksByLanding7", "ebayClicksByLanding28", "aiLanding28", "pageClicksDaily7"]);
   for (const [name, body] of Object.entries(REPORTS)) {
     if (!OPTIONAL.has(name)) { rep[name] = await runReport(token, body); continue; }
     try { rep[name] = await runReport(token, body); } catch (e) { console.error(`optional report ${name} skipped: ${String(e.message || e).slice(0, 200)}`); }
