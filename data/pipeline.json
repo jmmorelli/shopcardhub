@@ -7158,6 +7158,16 @@
           "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 (840 pages) · audit-terminal --feed FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 49 (base 60/3/1)",
           "liveVerified": "2026-11-30 after 90 s: /control-room serves the Nov 30 design line (1); /css/site-fixes.css has the '0f+++. The guide notes' block (1). Playwright --deep 1440 + iPhone 13 on /cooper-flagg-rookie-cards, /topps-flagship-basketball-2026-27, /control-room: no sideways scroll, CLS 0 (control-room phone 0.005), no console errors (control-room 401 = sign-in gate)",
           "note": "Mailbox: Control Room Designer d840dba → 88140d0 (phone: mission rungs fold into one compact ladder table); Cupertino run 31 1a5dc531 → bb44bcf (guide notes calm: .alert-bar callouts + skip list as plain tiles on 44 guides; shared CSS only). Both patches sha256-verified (8714d42d…, 156d4c21…c6e0d7) after restoring trailing-space lines. Rollback: git revert bb44bcf / 88140d0."
+        },
+        {
+          "date": "2026-11-30",
+          "commits": [
+            "506dfab"
+          ],
+          "by": "Ship Desk (scheduled, cloud, LANE-RULES R48 c)",
+          "gates": "gate.sh PASS · audit-prices FAIL 0 / WARN 58 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed FAIL 0 / WARN 1 (base 59/3/1) · price-truth sweep RED 0 / AMBER 24 / GREEN 66",
+          "liveVerified": "2026-11-30 after 90 s: /pitch-black-index shows 53.26 and $137.91; /pitch-black-set-guide shows $137.91 and 53.26; no Sep 28 figures (184.01, 50.54) left. IndexNow 720 URLs → 200.",
+          "note": "Mailbox: Monday price lane recipe (cd4c8e5 on 202d72a; its cloud push was refused, git proxy 403). Replayed on 202d72a: 89 files, matching the lane's count; three mailbox files matched their sha256. Chase six re-marked Nov 30 (PB26 53.26 · CR26 32.36 · AH26 52.51 · PRIS25 57.88 · DR25 46.57 · PF25 58.52; Xerneas #91 held by the move guard) + /pitch-black-set-guide rolled from Sep 28 to Nov 30 marks + pipeline.json lane update."
         }
       ]
     },
@@ -7191,7 +7201,7 @@
   "publish": {
     "date": "2026-11-30",
     "by": "monday price lane (charter 4.8)",
-    "status": "not pushed by this run: the cloud push was refused (task not authorized for the repo); mailboxed for the Ship Desk under R48(c)",
+    "status": "shipped by the Ship Desk 2026-11-30 (506dfab) after the cloud push was refused",
     "lane": [
       "data/indices.json",
       "6 chase index pages",
@@ -7207,7 +7217,7 @@
     "notPushed": [
       "data/calls.json (no change this week)"
     ],
-    "commit": null
+    "commit": "506dfab"
   },
   "decisions": [
     {
