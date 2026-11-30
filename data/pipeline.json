@@ -7137,6 +7137,17 @@
           "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 (840 pages) · audit-terminal --feed FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 49 (base 59/3/1)",
           "liveVerified": "2026-11-29 after 90 s: /control-room serves the Nov 29 design line (1); /pokemon-booster-box-prices has id=\"ds-sp\" (1). Playwright --deep 1440 + phone: no sideways scroll, CLS 0, no console errors (control-room 401 = sign-in gate)",
           "note": "Mailbox: Control Room Designer 398d35c → c7313dd (run log shows how long ago, dispatch reads out any team you tap, earnings bar); Cupertino run 30 2f8c64fd → 66dee00 (booster box price list one column, calm rows; CSS only). Both patches sha256-verified (d1647e84…, 0b74bb7c…) after restoring trailing-space lines. Rollback: git revert 66dee00 / c7313dd."
+        },
+        {
+          "date": "2026-11-30",
+          "commits": [
+            "88140d0",
+            "bb44bcf"
+          ],
+          "by": "Ship Desk (scheduled, cloud, LANE-RULES R48 c)",
+          "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 (840 pages) · audit-terminal --feed FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 49 (base 60/3/1)",
+          "liveVerified": "2026-11-30 after 90 s: /control-room serves the Nov 30 design line (1); /css/site-fixes.css has the '0f+++. The guide notes' block (1). Playwright --deep 1440 + iPhone 13 on /cooper-flagg-rookie-cards, /topps-flagship-basketball-2026-27, /control-room: no sideways scroll, CLS 0 (control-room phone 0.005), no console errors (control-room 401 = sign-in gate)",
+          "note": "Mailbox: Control Room Designer d840dba → 88140d0 (phone: mission rungs fold into one compact ladder table); Cupertino run 31 1a5dc531 → bb44bcf (guide notes calm: .alert-bar callouts + skip list as plain tiles on 44 guides; shared CSS only). Both patches sha256-verified (8714d42d…, 156d4c21…c6e0d7) after restoring trailing-space lines. Rollback: git revert bb44bcf / 88140d0."
         }
       ]
     },
