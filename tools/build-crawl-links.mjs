@@ -63,7 +63,8 @@ const FALLBACK = [
 let priority = FALLBACK, source = "fallback list (claude/indexing/PRIORITY.md not in the repo)";
 const pf = path.join(ROOT, "claude/indexing/PRIORITY.md");
 if (fs.existsSync(pf)) {
-  const paths = [...new Set([...fs.readFileSync(pf, "utf8").matchAll(/(?:shopcardhub\.com)?(\/[a-z0-9][a-z0-9-]*)(?![a-z0-9-])/g)].map((m) => m[1]))].slice(0, 10);
+  // the numbered list only: "1. `/path` · …" (other backticked text in the doc names Project files, not pages)
+  const paths = [...new Set([...fs.readFileSync(pf, "utf8").matchAll(/^\s*\d+\.\s+`(?:https?:\/\/(?:www\.)?shopcardhub\.com)?(\/[a-z0-9][a-z0-9-]*)`/gm)].map((m) => m[1]))].slice(0, 10);
   if (paths.length) {
     const known = new Map(FALLBACK.map((r) => [r[0], r]));
     priority = paths.map((p) => known.get(p) || [p, titleOf(p), ""]);
