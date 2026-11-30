@@ -12,7 +12,8 @@
  *   node tools/site-auditor/sweep.mjs --all             every repo page (minus card-dungeon), phone-only light metrics
  *   [--out report.json] [--base https://www.shopcardhub.com] [--wait 1200]
  *   --base http://localhost:<port> sweeps a local clone (e.g. `npx serve .`): the request context bypasses the proxy for
- *   localhost/127.0.0.1 and /feed/<file> is rewritten to /data/feed/<file> as vercel.json does (Build Loop Q-067, O-126).
+ *   localhost/127.0.0.1 and /feed/<file> is rewritten to /data/feed/<file> as vercel.json does (Build Loop Q-067, O-126);
+ *   an extensionless path that 404s there is retried as <path>.html (cleanUrls, Q-114, O-149).
  *
  * Per page (deep): height/screens + first data row Y (phone), scrollWidth vs viewport,
  * photo spans vs .is-photo, running infinite animations, reduced-motion rule, text<11px
@@ -39,6 +40,14 @@ const localUrl = (u) => {
   if (!LOCAL) return u;
   try { const x = new URL(u); if (/^(localhost|127\.0\.0\.1)$/i.test(x.hostname) && x.pathname.startsWith("/feed/")) { x.pathname = "/data" + x.pathname; return x.toString(); } } catch {}
   return u;
+};
+// Q-114 (Build Loop, Nov 30 2026; LEDGER O-149, Night Crew Nov 30): a plain static server (python3 -m http.server, npx serve
+// without config) 404s on Vercel's extensionless paths (cleanUrls); on a localhost base a 404 for /<path> with no extension
+// is retried once as /<path>.html. Live bases are untouched.
+const localHtml = (u) => {
+  if (!LOCAL) return null;
+  try { const x = new URL(localUrl(u)); if (/^(localhost|127\.0\.0\.1)$/i.test(x.hostname) && x.pathname.length > 1 && !x.pathname.endsWith("/") && !/\.[a-z0-9]{1,5}$/i.test(x.pathname)) { x.pathname += ".html"; return x.toString(); } } catch {}
+  return null;
 };
 const WAIT = parseInt(argOf("--wait", "1200"), 10);
 const OUT = argOf("--out", "");
@@ -172,7 +181,9 @@ async function metrics(page, deep) {
                same-origin browser call, not a bare script — without them every /api/* call 403'd and
                read as a console error on ~70 pages (Night Crew, Sep 29 2026) */
             const fwd = { ...route.request().headers() }; delete fwd.host; delete fwd["content-length"];
-            const resp = await req.get(localUrl(url), { timeout: 25000, failOnStatusCode: false, headers: fwd });
+            let resp = await req.get(localUrl(url), { timeout: 25000, failOnStatusCode: false, headers: fwd });
+            const htmlTry = resp.status() === 404 ? localHtml(url) : null;   // Q-114: cleanUrls on a plain static server
+            if (htmlTry) { const r2 = await req.get(htmlTry, { timeout: 25000, failOnStatusCode: false, headers: fwd }); if (r2.status() < 400) resp = r2; }
             const headers = { ...resp.headers() };
             delete headers["content-encoding"]; delete headers["content-length"];
             const body = await resp.body();
