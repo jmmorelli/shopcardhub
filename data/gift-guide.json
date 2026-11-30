@@ -1,8 +1,8 @@
 {
- "_comment": "Picks for /pokemon-card-gift-guide-2026 (BET-20261030-2, Deal Hunter, Goal League S1). Every price is our dated SOLD mark: completed eBay sales as listed by PriceCharting (sportscardspro.com for Bowman), read with tools/price-engine/sold-marks.mjs rules (30-day median of >= 3 sales). Nov 12 PT re-mark: sealed rows from the same read as data/sealed-prices.json (2026-11-13 UTC, eBay rows only, title rules there). Graded rows re-read 2026-11-13 UTC from the PSA 10 and TAG 10 sales tabs (eBay rows whose own title names the grade and the card number; PSA 10 30-day median; TAG 10 30-day median of >= 3, else 90-day median of >= 2, else null). Raw Bowman: data/feed/sold-marks.json day 2026-11-12. Pokémon Center ETB picks (11 packs) added to the $250 and $100 bands from data/sealed-prices.json. eBay is a search link only, never a mark. Edit here, then run: node tools/build-gift-guide.mjs. Never hand-edit the GIFT block. Nov 24 PT (BET-20261124-1, CEO Desk): ranked = the 'best-selling' list at the top of the page. Rows are sealed products we already mark (data/black-friday.json + the stocking-stuffer blisters/sleeved packs), eBay sales read 2026-11-24 PT with the black-friday.json title rules, n >= 3. Inside each price band (under $25, $25 to $100, $100 and up, by sold median) rows rank by sales per day = n / (days from first to last counted sale, inclusive), because the source shows only the most recent 30 sales, so a plain count tops out near 30 for anything that sells fast. Counted, never judged. Re-ranked on every re-mark (next Thu Nov 26, Sun Nov 29). Sealed picks in the budget bands re-read the same night. Re-read Thu 2026-11-26 PT (sales through Nov 26). Nov 26 title rules added: a templated 'Pokemon TCG Trading Card Game <set> <product> Factory Sealed' listing sold at converted prices (one seller, prices off the rest in both directions) is dropped; 'small tear'/'tear in plastic', '(2ea)' and 'PRE SALE' (with a space) titles are dropped.",
+ "_comment": "Picks for /pokemon-card-gift-guide-2026 (BET-20261030-2, Deal Hunter, Goal League S1). Every price is our dated SOLD mark: completed eBay sales as listed by PriceCharting (sportscardspro.com for Bowman), read with tools/price-engine/sold-marks.mjs rules (30-day median of >= 3 sales). Nov 12 PT re-mark: sealed rows from the same read as data/sealed-prices.json (2026-11-13 UTC, eBay rows only, title rules there). Graded rows re-read 2026-11-13 UTC from the PSA 10 and TAG 10 sales tabs (eBay rows whose own title names the grade and the card number; PSA 10 30-day median; TAG 10 30-day median of >= 3, else 90-day median of >= 2, else null). Raw Bowman: data/feed/sold-marks.json day 2026-11-12. Pokémon Center ETB picks (11 packs) added to the $250 and $100 bands from data/sealed-prices.json. eBay is a search link only, never a mark. Edit here, then run: node tools/build-gift-guide.mjs. Never hand-edit the GIFT block. Nov 24 PT (BET-20261124-1, CEO Desk): ranked = the 'best-selling' list at the top of the page. Rows are sealed products we already mark (data/black-friday.json + the stocking-stuffer blisters/sleeved packs), eBay sales read 2026-11-24 PT with the black-friday.json title rules, n >= 3. Inside each price band (under $25, $25 to $100, $100 and up, by sold median) rows rank by sales per day = n / (days from first to last counted sale, inclusive), because the source shows only the most recent 30 sales, so a plain count tops out near 30 for anything that sells fast. Counted, never judged. Re-ranked on every re-mark (next Thu Nov 26, Sun Nov 29). Sealed picks in the budget bands re-read the same night. Re-read Thu 2026-11-26 PT (sales through Nov 26). Nov 26 title rules added: a templated 'Pokemon TCG Trading Card Game <set> <product> Factory Sealed' listing sold at converted prices (one seller, prices off the rest in both directions) is dropped; 'small tear'/'tear in plastic', '(2ea)' and 'PRE SALE' (with a space) titles are dropped. Re-read Sun 2026-11-29 PT (sales through Nov 29, the Sunday after Black Friday): same rules; also dropped: 'dinged' wrap, 'CIB', '2-pack'/'2 pack of'/'two pack' and 'missing' titles. The source dated most of the latest sales Nov 29, so many windows are one or two days. Destined Rivals ETB moved from the $25-$100 band to $100 and up (median $107.50 on Nov 29).",
  "slug": "pokemon-card-gift-guide-2026",
  "read": {
-  "sealed": "2026-11-26",
+  "sealed": "2026-11-29",
   "raw": "2026-11-12",
   "graded": "2026-11-13"
  },
@@ -17,34 +17,34 @@
      "kind": "sealed",
      "name": "Destined Rivals Booster Box",
      "what": "36 booster packs, sealed",
-     "price": 360.0,
-     "n": 27,
+     "price": 377.51,
+     "n": 18,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-destined-rivals/booster-box",
      "q": "pokemon destined rivals booster box -etb -bundle -tin -case -japanese -korean -thai -lot -single -half -mystery -empty -opened",
      "cat": "183456",
      "set": "Destined Rivals",
      "href": "/destined-rivals-index",
      "hrefLabel": "Destined Rivals index",
-     "from": "2026-11-21"
+     "from": "2026-11-27"
     },
     {
      "id": "pe-pc-etb",
      "kind": "sealed",
      "name": "Prismatic Evolutions Pokémon Center Elite Trainer Box",
      "what": "11 booster packs, sold only at Pokémon Center",
-     "price": 340.0,
-     "n": 24,
+     "price": 357.83,
+     "n": 28,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-prismatic-evolutions/elite-trainer-box-pokemon-center",
      "q": "pokemon prismatic evolutions pokemon center elite trainer box -bundle -tin -case -japanese -thai -korean -chinese -lot -half -mystery -empty -opened -booster -psa -cgc",
      "cat": "183456",
      "set": "Prismatic Evolutions",
      "href": "/prismatic-evolutions-index",
      "hrefLabel": "Prismatic Evolutions index",
-     "from": "2026-11-13"
+     "from": "2026-11-23"
     },
     {
      "id": "pikachu-179-psa10",
@@ -72,17 +72,17 @@
      "kind": "sealed",
      "name": "Surging Sparks Booster Box",
      "what": "36 booster packs, sealed",
-     "price": 275.0,
-     "n": 28,
+     "price": 273.0,
+     "n": 27,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-surging-sparks/booster-box",
      "q": "pokemon surging sparks booster box -etb -bundle -tin -case -japanese -korean -thai -lot -single -half -mystery -empty -opened",
      "cat": "183456",
      "set": "Surging Sparks",
      "href": "/surging-sparks-index",
      "hrefLabel": "Surging Sparks index",
-     "from": "2026-11-15"
+     "from": "2026-11-22"
     }
    ]
   },
@@ -113,27 +113,27 @@
      "kind": "sealed",
      "name": "Phantasmal Flames Elite Trainer Box",
      "what": "9 booster packs, sleeves, dice, promo",
-     "price": 132.0,
-     "n": 25,
+     "price": 134.99,
+     "n": 29,
      "basis": "30d",
-     "asOf": "2026-11-23",
+     "asOf": "2026-11-29",
      "path": "pokemon-phantasmal-flames/elite-trainer-box",
      "q": "pokemon phantasmal flames elite trainer box -bundle -tin -case -japanese -thai -korean -lot -half -mystery -empty -opened -booster -center -pokecenter",
      "cat": "183456",
      "set": "Phantasmal Flames",
      "href": "/phantasmal-flames-index",
      "hrefLabel": "Phantasmal Flames index",
-     "from": "2026-11-15"
+     "from": "2026-11-27"
     },
     {
      "id": "dlr-pc-etb",
      "kind": "sealed",
      "name": "Delta Reign Pokémon Center Elite Trainer Box",
      "what": "11 booster packs, sold only at Pokémon Center",
-     "price": 131.15,
+     "price": 131.06,
      "n": 24,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-28",
      "path": "pokemon-delta-reign/elite-trainer-box-pokemon-center",
      "q": "pokemon delta reign pokemon center elite trainer box -bundle -tin -case -japanese -thai -korean -chinese -lot -half -mystery -empty -opened -booster -psa -cgc",
      "cat": "183456",
@@ -147,17 +147,17 @@
      "kind": "sealed",
      "name": "Prismatic Evolutions Elite Trainer Box",
      "what": "9 booster packs, sleeves, dice, promo",
-     "price": 113.05,
-     "n": 27,
+     "price": 127.07,
+     "n": 26,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-prismatic-evolutions/elite-trainer-box",
      "q": "pokemon prismatic evolutions elite trainer box -bundle -tin -case -japanese -thai -korean -lot -half -mystery -empty -opened -booster -shining -center -pokecenter -kit -suprise",
      "cat": "183456",
      "set": "Prismatic Evolutions",
      "href": "/prismatic-evolutions-index",
      "hrefLabel": "Prismatic Evolutions index",
-     "from": "2026-11-23"
+     "from": "2026-11-29"
     }
    ]
   },
@@ -192,34 +192,34 @@
      "kind": "sealed",
      "name": "Ascended Heroes Booster Bundle",
      "what": "6 booster packs, sealed",
-     "price": 64.0,
-     "n": 17,
+     "price": 65.0,
+     "n": 24,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-ascended-heroes/booster-bundle",
      "q": "pokemon ascended heroes booster bundle -etb -tin -case -japanese -thai -korean -lot -mystery -empty -opened -box",
      "cat": "183456",
      "set": "Ascended Heroes",
      "href": "/ascended-heroes-index",
      "hrefLabel": "Ascended Heroes index",
-     "from": "2026-11-22"
+     "from": "2026-11-28"
     },
     {
      "id": "pb-etb",
      "kind": "sealed",
      "name": "Pitch Black Elite Trainer Box",
      "what": "9 booster packs, sleeves, dice, promo",
-     "price": 60.53,
-     "n": 29,
+     "price": 65.0,
+     "n": 27,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-pitch-black/elite-trainer-box",
      "q": "pokemon pitch black elite trainer box -bundle -tin -case -japanese -thai -korean -lot -half -mystery -empty -opened -booster -center -pokecenter",
      "cat": "183456",
      "set": "Pitch Black",
      "href": "/pitch-black-index",
      "hrefLabel": "Pitch Black index",
-     "from": "2026-11-23"
+     "from": "2026-11-27"
     }
    ]
   },
@@ -254,34 +254,34 @@
      "kind": "sealed",
      "name": "Chaos Rising Booster Bundle",
      "what": "6 booster packs, sealed",
-     "price": 39.29,
-     "n": 22,
+     "price": 34.99,
+     "n": 27,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-chaos-rising/booster-bundle",
      "q": "pokemon chaos rising booster bundle -etb -tin -case -japanese -thai -korean -lot -mystery -empty -opened -box",
      "cat": "183456",
      "set": "Chaos Rising",
      "href": "/chaos-rising-index",
      "hrefLabel": "Chaos Rising index",
-     "from": "2026-11-15"
+     "from": "2026-11-27"
     },
     {
      "id": "pb-bundle",
      "kind": "sealed",
      "name": "Pitch Black Booster Bundle",
      "what": "6 booster packs, sealed",
-     "price": 31.0,
-     "n": 23,
+     "price": 38.16,
+     "n": 25,
      "basis": "30d",
-     "asOf": "2026-11-26",
+     "asOf": "2026-11-29",
      "path": "pokemon-pitch-black/booster-bundle",
      "q": "pokemon pitch black booster bundle -etb -tin -case -japanese -thai -korean -lot -mystery -empty -opened -box",
      "cat": "183456",
      "set": "Pitch Black",
      "href": "/pitch-black-index",
      "hrefLabel": "Pitch Black index",
-     "from": "2026-11-16"
+     "from": "2026-11-28"
     }
    ]
   },
@@ -343,8 +343,8 @@
   }
  ],
  "ranked": {
-  "read": "2026-11-26",
-  "updated": "2026-11-26",
+  "read": "2026-11-29",
+  "updated": "2026-11-29",
   "published": "2026-11-01",
   "bands": [
    {
@@ -361,10 +361,10 @@
       "q": "pokemon delta reign 3 pack blister seel -bundle -etb -box -japanese -korean -chinese -thai -lot -weighed -heavy -graded -psa -empty -opened -case",
       "cat": "183456",
       "href": "/delta-reign-vs-pitch-black",
-      "price": 24.99,
-      "n": 15,
-      "from": "2026-11-05",
-      "asOf": "2026-11-18",
+      "price": 24.0,
+      "n": 17,
+      "from": "2026-11-07",
+      "asOf": "2026-11-27",
       "launch": null
      },
      {
@@ -375,10 +375,10 @@
       "q": "pokemon chaos rising 3 pack blister charmeleon -bundle -etb -box -japanese -korean -chinese -thai -lot -weighed -heavy -graded -psa -empty -opened -case",
       "cat": "183456",
       "href": "/chaos-rising-index",
-      "price": 17.77,
-      "n": 12,
-      "from": "2026-10-29",
-      "asOf": "2026-11-23",
+      "price": 16.33,
+      "n": 14,
+      "from": "2026-10-31",
+      "asOf": "2026-11-29",
       "launch": null
      },
      {
@@ -390,9 +390,9 @@
       "cat": "183456",
       "href": "/pitch-black-index",
       "price": 19.99,
-      "n": 9,
-      "from": "2026-10-29",
-      "asOf": "2026-11-16",
+      "n": 8,
+      "from": "2026-11-01",
+      "asOf": "2026-11-20",
       "launch": null
      }
     ]
@@ -411,10 +411,10 @@
       "q": "pokemon 30th celebration booster bundle -etb -tin -case -japanese -thai -korean -chinese -lot -mystery -empty -opened -box -blister",
       "cat": "183456",
       "href": "/pokemon-30th-anniversary-2026",
-      "price": 55.0,
-      "n": 25,
-      "from": "2026-11-25",
-      "asOf": "2026-11-26",
+      "price": 60.0,
+      "n": 17,
+      "from": "2026-11-29",
+      "asOf": "2026-11-29",
       "launch": {
        "price": 26.94,
        "label": "Booster bundle launch price"
@@ -428,10 +428,10 @@
       "q": "pokemon pitch black elite trainer box -bundle -tin -case -japanese -thai -korean -lot -half -mystery -empty -opened -booster -center -pokecenter",
       "cat": "183456",
       "href": "/pitch-black-index",
-      "price": 60.53,
-      "n": 29,
-      "from": "2026-11-23",
-      "asOf": "2026-11-26",
+      "price": 65.0,
+      "n": 27,
+      "from": "2026-11-27",
+      "asOf": "2026-11-29",
       "launch": {
        "price": 49.99,
        "label": "Retail Elite Trainer Box launch price"
@@ -445,27 +445,10 @@
       "q": "pokemon delta reign elite trainer box -bundle -tin -case -japanese -thai -korean -chinese -lot -half -mystery -empty -opened -booster -center -pokecenter",
       "cat": "183456",
       "href": "/delta-reign-index",
-      "price": 76.53,
+      "price": 75.0,
       "n": 26,
-      "from": "2026-11-25",
-      "asOf": "2026-11-26",
-      "launch": {
-       "price": 49.99,
-       "label": "Retail Elite Trainer Box launch price"
-      }
-     },
-     {
-      "id": "destined-rivals-etb",
-      "name": "Destined Rivals Elite Trainer Box",
-      "what": "9 booster packs, sleeves, dice, promo (retail edition)",
-      "path": "pokemon-destined-rivals/elite-trainer-box",
-      "q": "pokemon destined rivals elite trainer box -bundle -tin -case -japanese -thai -korean -lot -half -mystery -empty -opened -booster -center -pokecenter",
-      "cat": "183456",
-      "href": "/destined-rivals-index",
-      "price": 97.5,
-      "n": 27,
-      "from": "2026-11-18",
-      "asOf": "2026-11-26",
+      "from": "2026-11-26",
+      "asOf": "2026-11-29",
       "launch": {
        "price": 49.99,
        "label": "Retail Elite Trainer Box launch price"
@@ -480,6 +463,23 @@
     "max": null,
     "rows": [
      {
+      "id": "destined-rivals-etb",
+      "name": "Destined Rivals Elite Trainer Box",
+      "what": "9 booster packs, sleeves, dice, promo (retail edition)",
+      "path": "pokemon-destined-rivals/elite-trainer-box",
+      "q": "pokemon destined rivals elite trainer box -bundle -tin -case -japanese -thai -korean -lot -half -mystery -empty -opened -booster -center -pokecenter",
+      "cat": "183456",
+      "href": "/destined-rivals-index",
+      "price": 107.5,
+      "n": 27,
+      "from": "2026-11-28",
+      "asOf": "2026-11-29",
+      "launch": {
+       "price": 49.99,
+       "label": "Retail Elite Trainer Box launch price"
+      }
+     },
+     {
       "id": "30th-celebration-etb",
       "name": "30th Celebration Elite Trainer Box",
       "what": "9 booster packs, sleeves, dice, promo (retail edition)",
@@ -487,10 +487,10 @@
       "q": "pokemon 30th celebration elite trainer box -bundle -tin -case -japanese -thai -korean -chinese -lot -half -mystery -empty -opened -booster -center -pokecenter",
       "cat": "183456",
       "href": "/pokemon-30th-anniversary-2026",
-      "price": 106.75,
-      "n": 26,
-      "from": "2026-11-24",
-      "asOf": "2026-11-26",
+      "price": 115.0,
+      "n": 17,
+      "from": "2026-11-29",
+      "asOf": "2026-11-29",
       "launch": {
        "price": 49.99,
        "label": "Retail Elite Trainer Box launch price"
@@ -504,10 +504,10 @@
       "q": "pokemon 30th celebration ultra premium collection night -day -japanese -lot -empty -opened",
       "cat": "183456",
       "href": "/pokemon-30th-anniversary-2026",
-      "price": 335.0,
-      "n": 29,
-      "from": "2026-11-22",
-      "asOf": "2026-11-26",
+      "price": 370.0,
+      "n": 25,
+      "from": "2026-11-29",
+      "asOf": "2026-11-29",
       "launch": {
        "price": 179.99,
        "label": "Ultra-Premium Collection launch price"
@@ -521,10 +521,10 @@
       "q": "pokemon 30th celebration ultra premium collection day -night -japanese -lot -empty -opened",
       "cat": "183456",
       "href": "/pokemon-30th-anniversary-2026",
-      "price": 315.0,
-      "n": 25,
-      "from": "2026-11-23",
-      "asOf": "2026-11-26",
+      "price": 339.99,
+      "n": 26,
+      "from": "2026-11-29",
+      "asOf": "2026-11-29",
       "launch": {
        "price": 179.99,
        "label": "Ultra-Premium Collection launch price"

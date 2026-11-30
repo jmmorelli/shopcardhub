@@ -346,6 +346,15 @@ details.bx-how[open]>summary::after{content:' \\2212';}
   .bx-chip{flex:1 1 auto;padding:8px 8px;letter-spacing:.5px;}
   .bx-ctl select{font-size:12px;}
   .bx-wt td:first-child{white-space:normal;}
+  /* O-125 (CoS Nov 27): at 390 px every row's eBay button sits fully inside the table frame. Beats the page head's
+     "html body .bx-t" phone rules on specificity; columns narrowed so box + sold + per-hit + buy fit about 340 px. */
+  html body .bx-wrap .bx-t .c-box{min-width:112px;max-width:124px;}
+  html body .bx-wrap .bx-t .bx-name{font-size:13.5px;}
+  html body .bx-wrap .bx-t td{padding:10px 5px;}
+  html body .bx-wrap .bx-t th button,html body .bx-wrap .bx-t th .bx-th{padding:11px 5px 9px;}
+  html body .bx-wrap .bx-t td.c-sold{min-width:72px;max-width:86px;}
+  html body .bx-wrap .bx-t td.c-buy{padding-right:6px;}
+  html body .bx-wrap .bx-t .tbl-buy{min-width:62px;max-width:68px;min-height:44px;padding:4px 6px;font-size:12px;line-height:1.2;}
 }
 </style>`;
 
@@ -443,7 +452,7 @@ ${noteRows.map((x) => {
 // linked). With no ad the block is one line and no h2 (an h2 here would sit above the first eBay row: site-auditor §15).
 const BFW = boxes.blackFriday;
 const isoOk = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || "");
-if (!BFW || !isoOk(BFW.bfDate) || !isoOk(BFW.cyberMonday) || !isoOk(BFW.checked) || !isoOk(BFW.remark)) throw new Error("data/boxes.json blackFriday needs bfDate, cyberMonday, checked, remark (YYYY-MM-DD)");
+if (!BFW || !isoOk(BFW.bfDate) || !isoOk(BFW.cyberMonday) || !isoOk(BFW.checked) || !BFW.cadence) throw new Error("data/boxes.json blackFriday needs bfDate, cyberMonday, checked (YYYY-MM-DD) and cadence"); // O-133: the page says how often stores are read, not a next date
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const wLong = (iso) => `${WD[d0(iso).getUTCDay()]}, ${dLong(iso)}`;
 const bfRows = rows.filter((x) => x.r.bf);
@@ -468,7 +477,7 @@ ${bfRows.length ? `    <h2>Black Friday week</h2>
     <p>Store prices for Black Friday, ${wLong(BFW.bfDate)}, each next to what the same box sold for on eBay. Last checked ${dLong(BFW.checked)}.</p>
     <ul>
 ${bfRows.map(bfLi).join("\n")}
-    </ul>` : `    <p><b>Black Friday is ${wLong(BFW.bfDate)}, and Cyber Monday is ${wLong(BFW.cyberMonday).replace(/, \d{4}$/, "")}.</b> No store has posted a Black Friday price for any box in this table yet. We last checked on ${dLong(BFW.checked)} and will look again ${dShort(BFW.remark)}. When a price shows up, it goes here next to what the same box sold for on eBay.</p>`}
+    </ul>` : `    <p><b>We read store prices on ${esc(BFW.cadence)}.</b> Last read ${dLong(BFW.checked)}; no store had posted a Black Friday or Cyber Monday price for a box in this table by then. When one does, it goes here next to what the same box sold for on eBay.</p>`}
     <p>Shopping for Pokémon instead? The same check sits on <a href="/pokemon-booster-box-prices#black-friday-week">Pokémon booster box and ETB sold prices</a>.</p>
   </div>
 <!-- BOXBF:END -->`;
