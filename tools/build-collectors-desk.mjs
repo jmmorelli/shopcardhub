@@ -223,8 +223,11 @@ function build(d) {
   const base = DS_PAGES.has(slug) ? rd("tools/collectors-desk/base.css").replace(/\/\* ═══ DUNGEON EFFECTS[\s\S]*?(?=\s*\/\* ===== CARD PHOTOS)/, "") : rd("tools/collectors-desk/base.css");
   const cards = d.shelves.flatMap((s) => s.entries.flatMap((e) => e.prints.map((p) => card(p.id))));
   const stamps = cards.flatMap((c) => [c.rawAsOf, c.gAsOf]).filter(Boolean).sort();
-  const updated = stamps[stamps.length - 1];
+  const newest = stamps[stamps.length - 1];
   const oldest = stamps[0];
+  // Q-112 (Build Loop, Nov 30 2026; LEDGER O-148, Gengar run 7): the visible stamp and data-prices-updated show the OLDEST
+  // cell date, so a desk whose graded cells lag its raw re-mark never reads fresher than its stalest printed price.
+  const updated = oldest;
   const nPrints = cards.length;
   const url = `https://www.shopcardhub.com/${slug}`;
   const col = d.colors;
@@ -251,7 +254,7 @@ function build(d) {
   const notes = d.collectingNotes.map((n) => `<div class="cn"><h3>${esc(n.h)}</h3><p>${n.p}</p></div>`).join("");
   const toc = d.shelves.map((s) => `<a href="#${s.key}">${esc(s.label)}</a>`).join("");
 
-  const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: d.title.replace(/ \| .*$/, ""), url, datePublished: "2026-10-05", dateModified: updated, author: { "@type": "Organization", name: "ShopCardHub" }, publisher: { "@type": "Organization", name: "ShopCardHub", url: "https://www.shopcardhub.com" }, description: d.description });
+  const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: d.title.replace(/ \| .*$/, ""), url, datePublished: "2026-10-05", dateModified: newest, author: { "@type": "Organization", name: "ShopCardHub" }, publisher: { "@type": "Organization", name: "ShopCardHub", url: "https://www.shopcardhub.com" }, description: d.description });
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -349,7 +352,7 @@ ${shelves}
   <section class="means">
     <div class="section-eyebrow cyan">Where every number came from</div>
     <h2>Method</h2>
-    <p class="section-intro" style="margin-bottom:0;"><b>Raw</b> is each card's sold mark in its own ShopCardHub set index: the median of its clean ungraded sold comps (PriceCharting completed sales) over the trailing 30 days, 90 days on the 1st Edition and Shadowless indices, re-marked Monday and Thursday — the same number as the index table and the card page. <b>PSA 9, PSA 10 and TAG 10</b> are read from dated completed sales whose own listing title names that grade: the median of 3 or more sales, over 30 days or else 90. Fewer than 3 is no mark; the latest sale is shown as one dated sale, never as a price. Where a raw cell reads PriceCharting's ungraded value, that is the figure instead of a median. A raw vintage copy can be in any condition, so a raw mark on a 1999 card is a typical raw sale, not a near-mint price. Marks on this page were read between ${dateLong(oldest)} and ${dateLong(updated)}. eBay links are searches for the exact print on each row, with our affiliate tag — live listings, never a price. Nothing on this desk is a call to buy or sell. <a href="/how-prices-work">How prices work →</a></p>
+    <p class="section-intro" style="margin-bottom:0;"><b>Raw</b> is each card's sold mark in its own ShopCardHub set index: the median of its clean ungraded sold comps (PriceCharting completed sales) over the trailing 30 days, 90 days on the 1st Edition and Shadowless indices, re-marked Monday and Thursday — the same number as the index table and the card page. <b>PSA 9, PSA 10 and TAG 10</b> are read from dated completed sales whose own listing title names that grade: the median of 3 or more sales, over 30 days or else 90. Fewer than 3 is no mark; the latest sale is shown as one dated sale, never as a price. Where a raw cell reads PriceCharting's ungraded value, that is the figure instead of a median. A raw vintage copy can be in any condition, so a raw mark on a 1999 card is a typical raw sale, not a near-mint price. Marks on this page were read between ${dateLong(oldest)} and ${dateLong(newest)}. eBay links are searches for the exact print on each row, with our affiliate tag — live listings, never a price. Nothing on this desk is a call to buy or sell. <a href="/how-prices-work">How prices work →</a></p>
   </section>
 
   <div class="disclosure">ShopCardHub earns an eBay Partner Network commission on qualifying purchases made through the links on this page, at no extra cost to you. Prices shown are dated sold comps from our index data; they are not offers and not advice. Card images are verified eBay listing photos and link to that listing. <a href="/affiliate-disclosure">Affiliate disclosure</a></div>

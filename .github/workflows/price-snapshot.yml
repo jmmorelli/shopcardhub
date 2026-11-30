@@ -275,6 +275,10 @@ jobs:
             # (no network, no typed figure) and are warn-only: a failure keeps the page's previous bake. The gate step runs after.
             if node tools/build-worth-now.mjs > /dev/null; then git add charizard-ex-worth.html gengar-ex-worth.html mega-darkrai-ex-worth.html moonbreon-worth.html van-gogh-pikachu-worth.html pitch-black-set-guide.html
             else echo "::warning::build-worth-now failed - worth pages keep their previous bake"; git checkout -- charizard-ex-worth.html gengar-ex-worth.html mega-darkrai-ex-worth.html moonbreon-worth.html van-gogh-pikachu-worth.html pitch-black-set-guide.html 2>/dev/null || true; fi
+            # Q-112 (Build Loop, Nov 30 2026; LEDGER O-148): the six Collector's Desks re-read their cells after the graded ladder
+            # above, so no desk prints last week's PSA/TAG cells under this week's stamp. Reads repo marks only; warn-only.
+            if node tools/build-collectors-desk.mjs > /dev/null; then git add best-charizard-cards.html best-lugia-cards.html best-gengar-cards.html best-mewtwo-cards.html best-umbreon-cards.html best-pikachu-cards.html
+            else echo "::warning::build-collectors-desk failed - the desks keep their previous bake"; git checkout -- best-charizard-cards.html best-lugia-cards.html best-gengar-cards.html best-mewtwo-cards.html best-umbreon-cards.html best-pikachu-cards.html 2>/dev/null || true; fi
             if node tools/build-box-rule-line.mjs > /dev/null; then git add bowman-chrome-baseball-2026.html bowman-football.html
             else echo "::warning::build-box-rule-line failed - the box-rule line keeps its previous bake"; git checkout -- bowman-chrome-baseball-2026.html bowman-football.html 2>/dev/null || true; fi
             if node tools/build-prelaunch-eyebrow.mjs > /dev/null; then git add bowman-football-2026-index.html bowman-chrome-sapphire-2026-index.html delta-reign-index.html
