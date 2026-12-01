@@ -235,6 +235,9 @@ jobs:
             # Q-099 (Build Loop, Nov 29; IX-3): plain-HTML crawl links - every set index by name on /indices, the priority pages in Where to start.
             if node tools/build-crawl-links.mjs > /dev/null; then git add index.html indices.html
             else echo "::warning::build-crawl-links failed - links keep their previous bake"; git checkout -- indices.html 2>/dev/null || true; fi
+            # Q-077 (Build Loop, Dec 1; BET-20261127-1): /indices answer sentence = the screener's 1W leader + its set page's mover clause.
+            if node tools/build-indices-answer.mjs > /dev/null; then git add indices.html
+            else echo "::warning::build-indices-answer failed - sentence keeps its previous bake"; git checkout -- indices.html 2>/dev/null || true; fi
             # Q-084 (Build Loop, Nov 28): nicknames from the Pokémon KB list; an id that lost its price drops out tonight.
             if node tools/build-search-aliases.mjs --lenient > /dev/null; then git add data/search-aliases.json
             else echo "::warning::build-search-aliases failed - nickname list keeps its previous file"; git checkout -- data/search-aliases.json 2>/dev/null || true; fi
