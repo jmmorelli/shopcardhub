@@ -13,6 +13,7 @@ import { sitemapText } from "./lib/sitemap-files.mjs"; // IX-1: sitemap.xml + si
 import { ebaySearchUrl, SACAT_TCG } from "./lib/epn.mjs";
 import { rawNot, RAW_EXTRA } from "./lib/card-files.mjs";
 import { cardLocalNav, stubRawLink, cardCrumbHtml } from "./lib/local-nav.mjs";   // run 9: the sticky local nav on static card pages; run 11: the crumb
+import { compactNav } from "./lib/nav-compact.mjs";   // Q-098: static card pages carry the compact menu (same block build-nav.js writes)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DRY = process.argv.includes("--dry");
 const SHELL = fs.readFileSync(path.join(ROOT, "how-prices-work.html"), "utf8");
@@ -21,6 +22,7 @@ const gtag = (SHELL.match(/(<!-- Google Analytics[\s\S]*?<\/script>)/) || [])[1]
 const nav = (SHELL.match(/(<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->)/) || [])[1];
 const footer = (SHELL.match(/(<footer>[\s\S]*?<\/footer>)/) || [])[1];
 if (!pageCss || !gtag || !nav || !footer) throw new Error("shell pieces not found in how-prices-work.html");
+const navCard = compactNav(nav);
 
 const CSS = `
 .cdp{max-width:1100px;margin:0 auto;padding:22px 20px 40px;--ac:var(--accent,#00ccf5);min-height:100vh}
@@ -148,10 +150,10 @@ const page = (o) => `<!DOCTYPE html>
 </head>
 <body>
 
-${nav}${o.lnav ? "\n" + o.lnav : ""}
+${o.id ? navCard : nav}${o.lnav ? "\n" + o.lnav : ""}
 
 <main class="cdp" id="cdp" aria-live="polite"${o.id ? ` data-card-id="${o.id}"` : ""}>
-${o.load || DEFAULT_LOAD}  <noscript><p class="cdp-miss">This page needs JavaScript to read the card's price ladder. Every card is also listed on its set's index page — <a href="/indices">open the indices</a>.</p></noscript>
+${o.load || DEFAULT_LOAD}  <noscript><p class="cdp-miss"><a href="/indices">Set indices</a></p></noscript>
 </main>
 ${o.sib ? `<div class="cdp-sibw">${o.sib}</div>\n` : ""}
 ${footer}
@@ -202,6 +204,30 @@ const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const md = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? `${MON[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ""; };
 const money = (n) => n == null ? "" : "$" + Number(n).toLocaleString("en-US", n >= 100 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Q-098 (Build Loop, Dec 1 2026; Indexing Team IX-2, CoS LEDGER O-140): the stub says what only this card has. The graded
+// ladder is baked from data/cards/g-<tk>.json by the rule js/card-page.js prints it (a median of >= 3 dated sales, not held,
+// read no more than 21 days ago), with n, window and read date; a grade without one is left out (a card with no extra fact
+// gets a shorter page). The rank line is the card's place by weight among its index's marked cards (c.rank, generated).
+const TODAY = new Date().toISOString().slice(0, 10);
+const gFiles = new Map();
+const gOf = (tk) => { if (!gFiles.has(tk)) { let g = null; try { g = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cards", `g-${tk}.json`), "utf8")); } catch {} gFiles.set(tk, g); } return gFiles.get(tk); };
+function ladderHtml(tk, c) {
+  const g = gOf(tk), x = g && g.cards && g.cards[c.key];
+  if (!x) return "";
+  const read = String(x.asOf || g.day || "").slice(0, 10);
+  if (!read || (Date.parse(TODAY) - Date.parse(read)) / 864e5 > 21) return "";
+  const cells = [["psa9", "PSA 9"], ["psa10", "PSA 10"], ["tag10", "TAG 10"]].map(([k, lbl]) => {
+    const e = x[k];
+    if (!e || e.held || e.m == null || !(e.n >= 3)) return "";
+    return `${lbl} <b>${money(e.m)}</b> (median of ${e.n} dated sales, ${e.basis === "30d" ? 30 : 90} days)`;
+  }).filter(Boolean);
+  return cells.length ? `<p class="cdp-lad">Graded: ${cells.join(" · ")} · read ${md(read)}.</p>` : "";
+}
+function rankHtml(d, c, nm) {
+  if (d.kind === "tracked" || d.kind === "board" || c.rank == null || !d.page) return "";
+  const of = d.cards.filter((x) => x.rank != null).length;
+  return `<p class="cdp-rank">${esc(nm)} ranks ${c.rank} of ${of} by weight in the <a href="${esc(d.page)}">${esc(d.name || d.ticker)}</a>${d.asOf ? ` (mark of ${md(d.asOf)})` : ""}.</p>`;
+}
 export function staticSlug(c) {
   const p = String(c.path || "").split("/"); let nm = p[1] || "";
   try { nm = decodeURIComponent(nm); } catch {}
@@ -266,7 +292,7 @@ for (const tk of STATIC_TICKERS) {
     // reads #cdp-load up to its first </div>, so the eBay link and the local-nav pill copy are untouched.
     const load = `  ${cardCrumbHtml(d, esc(nm))}
   <div class="cdp-photo cdp-stub" aria-hidden="true"><span class="sch-cimg"></span></div>
-  <div class="cdp-miss" id="cdp-load"><h1>${esc(nm)}</h1><p class="cdp-set"><a href="${esc(d.page)}">${esc(setShort)}</a> · #${esc(c.num)}${c.rarity ? " · " + esc(c.rarity) : ""}</p><p>Raw ${rawShown != null ? `<b>${money(rawShown)}</b> · ` : ""}${esc(basis)}. Loading PSA 9, PSA 10 and TAG 10 sales…</p><p><a href="${esc(ebaySearchUrl({ q: `${c.q || nm} ${rawNot(d.ticker)}${edNot(d)}${RAW_EXTRA[d.ticker] || ""}`, customid: "card-" + c.id, sacat: SACAT_TCG, av: c.raw >= 200 }))}" target="_blank" rel="sponsored nofollow noopener">Raw copies on eBay →</a></p></div>
+  <div class="cdp-miss" id="cdp-load"><h1>${esc(nm)}</h1><p class="cdp-set"><a href="${esc(d.page)}">${esc(setShort)}</a> · #${esc(c.num)}${c.rarity ? " · " + esc(c.rarity) : ""}</p><p>Raw ${rawShown != null ? `<b>${money(rawShown)}</b> · ` : ""}${esc(basis)}.</p>${ladderHtml(tk, c)}${rankHtml(d, c, nm)}<p><a href="${esc(ebaySearchUrl({ q: `${c.q || nm} ${rawNot(d.ticker)}${edNot(d)}${RAW_EXTRA[d.ticker] || ""}`, customid: "card-" + c.id, sacat: SACAT_TCG, av: c.raw >= 200 }))}" target="_blank" rel="sponsored nofollow noopener">Raw copies on eBay →</a></p></div>
 `;
     const desc = `${nm} ${setShort} price${rawShown != null ? `: raw ${money(rawShown)} (${d.kind === "chase" ? "PriceCharting ungraded" : "median of raw sales"}, ${md(c.rawAsOf)})` : ""}, beside dated PSA 9, PSA 10 and TAG 10 sales and an eBay link for each grade.`;
     JOBS.push({ tk, d, c, slug, file, o: {

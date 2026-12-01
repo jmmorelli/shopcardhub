@@ -24,6 +24,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { compactNav, isTemplateCardPage } from './lib/nav-compact.mjs';   // Q-098: compact menu on the template's static card pages
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -581,6 +582,7 @@ ${buildMobile()}
 ${buildScript(index)}
 ${NAV_END}`;
 
+const BLOCK_CARD = compactNav(BLOCK);
 const files = readdirSync(ROOT).filter((f) => f.endsWith('.html') && !SKIP.has(f));
 let changed = 0, skipped = 0, legacyStripped = 0;
 const problems = [];
@@ -606,7 +608,9 @@ for (const f of files) {
   // Strip legacy toggle from OUTSIDE the block only (head + tail), never the new block.
   const sh = stripLegacy(head); const st = stripLegacy(tail);
   legacyStripped += sh.removed + st.removed;
-  const out = sh.s + BLOCK + st.s;
+  // Q-098 (Build Loop, Dec 1 2026; IX-2, LEDGER O-140): the template's static card pages carry the compact menu
+  // (hub links only, tools/lib/nav-compact.mjs); build-card-template.mjs bakes the same block.
+  const out = sh.s + (isTemplateCardPage(orig) ? BLOCK_CARD : BLOCK) + st.s;
 
   if (out !== orig) {
     if (!CHECK_ONLY) writeFileSync(path, out);

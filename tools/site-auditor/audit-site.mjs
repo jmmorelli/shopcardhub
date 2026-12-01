@@ -8,6 +8,7 @@
 // Usage: node tools/site-auditor/audit-site.mjs [--json]
 
 import fs from "node:fs";
+import { compactNav, isTemplateCardPage } from "../lib/nav-compact.mjs";   // Q-098
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { sitemapText } from "../lib/sitemap-files.mjs"; // IX-1: the sitemap is sitemap.xml + sitemap-cards.xml
@@ -154,18 +155,31 @@ for (const f of pages) {
 }
 
 /* ---------- 6. Nav single-source (all pages share one NAV block) ---------- */
-const navBlocks = new Map();
+// Q-098 (Build Loop, Dec 1 2026; CoS LEDGER O-140): the template's static card pages carry the compact menu
+// (tools/lib/nav-compact.mjs). Each group must agree within itself, and the card group must be exactly compactNav() of the
+// site's block, so the two can never drift apart.
+const navBlocks = new Map(), cardNavBlocks = new Map(), rawNav = new Map();
 for (const f of pages) {
   const html = read(f);
   const m = html.match(/<!-- NAV:START -->([\s\S]*?)<!-- NAV:END -->/);
   if (!m) { add("WARN", "nav-missing", f, "no NAV:START/END block"); continue; }
   const key = m[1].replace(/\s+/g, " ").trim();
-  navBlocks.set(key, (navBlocks.get(key) || []).concat(f));
+  const grp = isTemplateCardPage(html) ? cardNavBlocks : navBlocks;
+  grp.set(key, (grp.get(key) || []).concat(f));
+  if (!rawNav.has(key)) rawNav.set(key, m[0]);
 }
-if (navBlocks.size > 1) {
-  const sorted = [...navBlocks.entries()].sort((a, b) => b[1].length - a[1].length);
+const navMajority = (grp, what) => {
+  if (!grp.size) return null;
+  const sorted = [...grp.entries()].sort((a, b) => b[1].length - a[1].length);
   for (const [, files] of sorted.slice(1))
-    add("FAIL", "nav-drift", files.join(","), `nav block differs from the majority variant (${sorted[0][1].length} pages) — rerun tools/build-nav.js`);
+    add("FAIL", "nav-drift", files.join(","), `${what} nav block differs from the majority variant (${sorted[0][1].length} pages) — rerun tools/build-nav.js`);
+  return sorted[0][0];
+};
+const siteNav = navMajority(navBlocks, "site"), cardNav = navMajority(cardNavBlocks, "card-page");
+if (siteNav && cardNav) {
+  let want = null;
+  try { want = compactNav(rawNav.get(siteNav)).match(/<!-- NAV:START -->([\s\S]*?)<!-- NAV:END -->/)[1].replace(/\s+/g, " ").trim(); } catch (e) { add("FAIL", "nav-drift", "tools/lib/nav-compact.mjs", `compactNav failed on the site block: ${e.message}`); }
+  if (want != null && want !== cardNav) add("FAIL", "nav-drift", cardNavBlocks.get(cardNav).slice(0, 5).join(",") + " …", "card-page nav block is not compactNav() of the site block — rerun tools/build-nav.js");
 }
 try {
   const nav = JSON.parse(read("data/nav.json"));
