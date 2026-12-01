@@ -46,6 +46,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { lateUrl, lateTagged } from "../../api/_lib/epn-link.js";
+import { yardstickCheck, currentMark } from "../../api/_lib/deal-yardstick.js";
 import { fileURLToPath } from "node:url";
 import { verifyListings } from "./snapshot-free.mjs";
 
@@ -430,7 +431,7 @@ async function main() {
 }
 
 // --refilter <feed>: re-check an existing feed's slab rows against today's ladder files (held cells, the last-sale cap, the deep
-// cap). Offline — no eBay calls; raw and Bowman rows pass through untouched. The next scheduled screen replaces the file anyway.
+// cap), and every Pokémon row against today's mark (api/_lib/deal-yardstick.js, Dec 1 2026). Offline — no eBay calls; Bowman rows pass through untouched. The next scheduled screen replaces the file anyway.
 function refilter(file) {
   const feed = JSON.parse(fs.readFileSync(path.resolve(file), "utf8"));
   const keys = new Map();
@@ -440,8 +441,11 @@ function refilter(file) {
   };
   const dropped = [];
   feed.rows = (feed.rows || []).filter((r) => {
-    if (r.kind !== "pokemon" || r.grade === "raw") return true;
-    const why = slabCheck(r.tk, keyOf(r.tk, r.cardId), r.grade, r.total, r.mark, UNDER[r.grade] || 0.95);
+    if (r.kind !== "pokemon") return true;
+    // raw rows (Price Truth, Dec 1 2026): the same yardstick check api/deals.js runs at serve time (api/_lib/deal-yardstick.js)
+    const tkl = String(r.tk).toLowerCase(), cf = `data/cards/${tkl}.json`;
+    const ywhy = yardstickCheck(r, currentMark(r, exists(cf) ? read(cf) : null, gDoc(r.tk)));
+    const why = r.grade === "raw" ? ywhy : (slabCheck(r.tk, keyOf(r.tk, r.cardId), r.grade, r.total, r.mark, UNDER[r.grade] || 0.95) || ywhy);
     if (why) dropped.push({ cardId: r.cardId, grade: r.grade, total: r.total, mark: r.mark, disc: r.disc, why });
     return !why;
   });
@@ -451,7 +455,7 @@ function refilter(file) {
   feed.refiltered = { at: new Date().toISOString(), dropped: dropped.length, by: dropped.reduce((o, d) => ((o[d.why] = (o[d.why] || 0) + 1), o), {}) };
   feed.rules = { ...(feed.rules || {}), slabUnderLastSaleDays: LAST_SALE_MAX_AGE_DAYS, slabDeepNeedsGuard: DEEP_NEEDS_GUARD, slabDeepMaxMarkAgeDays: DEEP_MAX_MARK_AGE_DAYS, slabDeepLastSaleGap: DEEP_LAST_SALE_GAP, slabStaleUnder: STALE_SLAB_UNDER, slabStaleSetDrop: STALE_SET_DROP, slabStaleAllDays: STALE_SLAB_ALL_DAYS };
   for (const d of dropped) console.log(`  drop ${d.cardId} ${d.grade} $${d.total} vs $${d.mark} (${Math.round(d.disc * 100)}%): ${d.why}`);
-  console.log(`refilter: ${dropped.length} slab row(s) dropped, ${feed.rows.length} rows left`);
+  console.log(`refilter: ${dropped.length} row(s) dropped, ${feed.rows.length} rows left`);
   if (!DRY) fs.writeFileSync(path.resolve(file), JSON.stringify(feed, null, 1));
 }
 

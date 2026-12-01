@@ -154,6 +154,10 @@ export function staleAgeHoldTicker(cards, today, fileDay) {
 //   Nov 6 (verifier Nov 11 + Nov 12; PriceCharting's own Oct figure was $1,099.99, so no data rule here can see the drop).
 export const VERIFIER_HOLDS = [
   { tk: "cz23", key: "GG10", grade: "psa10", read: "2026-10-26", why: "v-verifier", note: "Price Truth Nov 12 2026: PC $679.74, sold $695-720 Nov 6" },
+  // NG00 (Neo Genesis unlimited) Typhlosion #17 PSA 9 $4,042.07 on 3 sales (read Nov 30 2026): PriceCharting unlimited PSA 9
+  // $1,967.55 (1st Edition PSA 9 $5,611.59), last sale $2,125 Nov 25 — the median most likely carries 1st Edition slabs
+  // (verifier Dec 1 2026). It also yardsticked a /deals row "$4,500 · 10% under $5,000".
+  { tk: "ng00", key: "17", grade: "psa9", read: "2026-11-30", why: "v-verifier", note: "Price Truth Dec 1 2026: PC unl PSA 9 $1,967.55, 1st Ed $5,611.59, last $2,125" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];

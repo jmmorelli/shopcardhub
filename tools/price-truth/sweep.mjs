@@ -302,6 +302,9 @@ if (has("data/feed/deals-latest.json")) {
       }
     }
     if (cur === 0) add(8, R, id, `/deals ${r.tk} ${r.card} #${r.num} ${r.grade}: yardstick $${r.mark} is now HELD by the ladder guard`);
+    // Dec 1 2026: a "% under our mark" row whose listing is at or above TODAY's mark is a false deal label (TH26 Gengar #94 PSA 10
+    // "$315 · 32% under $460" vs a $310 Nov 30 mark, frozen feed). api/_lib/deal-yardstick.js drops these at serve time.
+    else if (cur != null && r.total != null && r.total >= cur) add(8, R, id, `/deals ${r.tk} ${r.card} #${r.num} ${r.grade}: listing $${r.total} labelled under $${r.mark}, but today's mark is $${cur}`);
     else if (cur != null && r.mark && Math.abs(cur / r.mark - 1) > 0.25) add(8, A, id, `/deals ${r.tk} ${r.card} #${r.num} ${r.grade}: row mark $${r.mark} vs current $${cur}`);
     // deep rows need a fresh, uncontradicted yardstick (deals.mjs DEEP_MAX_MARK_AGE_DAYS / DEEP_LAST_SALE_GAP, Nov 7 2026);
     // age is read against the feed's own day, so the sweep stays deterministic

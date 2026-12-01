@@ -7221,6 +7221,16 @@
           "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (base 59/3/1; tools/gate.sh GATE PASS)",
           "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-01.md",
           "note": "bowman-bangers.html: rank stamp grows from its corner (transform-origin), no sideways scroll on phone/desktop while it animates · js/card-page.js: 'Raw → PSA 10: +86%' → 'A PSA 10 sells for 86% more than raw', basis 'marked' → 'priced' (labels only, no figure) · topps-flagship-basketball-2026-27.html hero: 'as a live ask' → 'an asking price, not a sale'. Sweep rendered a local copy (O-127)."
+        },
+        {
+          "date": "2026-12-01",
+          "commits": [
+            "this commit (Task-key: price-truth-2026-12-01)"
+          ],
+          "by": "Price Truth Desk (cloud, charter step 4)",
+          "gates": "gate.sh --base origin/main PASS · prices 0/59 · site 0/3 · terminal 0/1 (base 59/3/1) · price-truth sweep RED 0 / AMBER 24 (before fix: RED 7 on /deals)",
+          "liveVerified": "pending at commit; recorded in claude/agents/price-truth/LATEST.md",
+          "note": "/deals frozen since Nov 25 (screener off Nov 27): 7 rows labelled 'under our mark' sat at or above today's mark (TH26 Gengar #94 PSA 10 $315 vs $310; TH26 Charizard #4 PSA 10 $592/$588.88 vs $502.50; FO1E Zapdos #15 raw $112.50 vs $110.23; NG00 Typhlosion #17 PSA 9 $4,500). Serve-time yardstick guard api/_lib/deal-yardstick.js in api/deals.js + deals.mjs --refilter covers raw rows; feed refiltered 44->22 rows. NG00 #17 PSA 9 $4,042.07 held (ladder-guard VERIFIER_HOLDS; PC unl PSA 9 $1,967.55); card shell re-baked. Verifier: 4/4 confirmed. Rollback: git revert this commit."
         }
       ]
     },

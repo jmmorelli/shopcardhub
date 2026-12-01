@@ -18,6 +18,23 @@
 import { guard } from "./_lib/guard.js";
 import { readFeedJson } from "./_lib/feed.js";
 import { lateUrl, lateTagged } from "./_lib/epn-link.js";
+import { filterRows } from "./_lib/deal-yardstick.js";
+
+// Yardstick guard (Price Truth, Dec 1 2026; api/_lib/deal-yardstick.js): the screener is off since Nov 27 and the feed is frozen,
+// so every Pokémon row is re-checked against today's card file / ladder file before it is served. Files come from our own origin
+// (public /data/cards/), memoised 5 minutes; a ticker whose files cannot be read drops its rows (never a stale number).
+const SITE = (process.env.SITE_URL || "https://www.shopcardhub.com").replace(/\/$/, "");
+const cardMemo = new Map();
+async function getJson(file) {
+  const hit = cardMemo.get(file);
+  if (hit && Date.now() - hit.t < 5 * 60_000) return hit.data;
+  const r = await fetch(`${SITE}/data/cards/${file}`);
+  if (!r.ok) throw new Error(`${file} -> HTTP ${r.status}`);
+  const data = await r.json();
+  cardMemo.set(file, { t: Date.now(), data });
+  return data;
+}
+const loadTicker = async (tk) => ({ cards: await getJson(`${tk}.json`), ladder: await getJson(`g-${tk}.json`).catch(() => null) });
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -36,11 +53,13 @@ export default async function handler(req, res) {
     }
     const now = Date.now();
     let rows = (feed.rows || []).filter((r) => !r.ends || new Date(r.ends).getTime() > now);
+    const yard = await filterRows(rows, loadTicker);
+    rows = yard.rows;
     if (tk) rows = rows.filter((r) => r.tk === tk);
     if (card) rows = rows.filter((r) => r.cardId === card);
     if (grade) rows = rows.filter((r) => r.grade === grade);
     rows = rows.map((r) => ({ ...r, url: lateUrl(r.url, "deals") }));   // tracking half added in the browser on a real click (api/_lib/epn-link.js)
-    res.setHeader("Cache-Control", "s-maxage=900, stale-while-revalidate=1800");
+    res.setHeader("Cache-Control", yard.failed ? "s-maxage=120" : "s-maxage=900, stale-while-revalidate=1800");
     return res.status(200).json({
       generated: feed.generated || null,
       day: feed.day || null,
@@ -49,6 +68,7 @@ export default async function handler(req, res) {
       counts: feed.counts || null,
       customId: "deals",
       affiliateTagged: lateTagged(rows), linkTag: "click-time",
+      yardstick: { checked: "today's card and ladder files", dropped: yard.dropped },
       count: rows.length,
       rows,
     });
