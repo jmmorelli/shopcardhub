@@ -97,6 +97,18 @@ h2{font-family:var(--display);font-weight:500;font-size:18px;margin:0;text-wrap:
 .tile .delta{display:inline-flex;gap:5px;align-items:center;font-family:var(--mono);font-size:12.5px;margin-top:6px;border-radius:6px;padding:1px 7px}
 .tile .delta.up{color:var(--good);background:var(--good-soft)} .tile .delta.down{color:var(--bad);background:var(--bad-soft)} .tile .delta.flat{color:var(--muted);border:1px solid var(--line)}
 .tile .sub{font-size:13px;color:var(--muted);margin-top:10px}
+/* Readout tiles: a numbered mono tag, the value with its change beside it, the top edge coloured by which way it moved, and a source line. */
+.tile{display:flex;flex-direction:column}
+.tile .tk{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.tile .tk i{font-style:normal;color:var(--muted);letter-spacing:.08em}
+.tile .vrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.tile .vrow .delta{margin-top:0}
+.tile .value.none{font-family:var(--display);font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:10px}
+.tile .srcline{margin-top:auto;padding-top:10px}
+.tile[data-dir="up"]::after{background:linear-gradient(90deg,var(--good),transparent)}
+.tile[data-dir="down"]::after{background:linear-gradient(90deg,var(--bad),transparent)}
+.tile[data-dir="flat"]::after{background:linear-gradient(90deg,var(--muted),transparent)}
+.tile[data-dir="none"]::after{background:linear-gradient(90deg,var(--line),transparent)}
 .head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -582,7 +594,7 @@ a.readout.hot em.dl{border-color:#1a1304;color:#1a1304}
 }
 @media (max-width:860px){.mission .grid2{grid-template-columns:1fr}}
 @media (max-width:700px){.wall{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.top{grid-template-columns:1fr}.tile .value{font-size:34px}h1{font-size:24px}.crest{width:40px;height:40px}
+@media (max-width:520px){.top{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:12px}.tile .value{font-size:26px}.tile .label{font-size:12.5px}.tile .tk i{display:none}.tile .delta{font-size:11.5px}h1{font-size:24px}.crest{width:40px;height:40px}
   .rungs{grid-template-columns:1fr}.teams{grid-template-columns:1fr}.mission .big{font-size:32px}}
 /* Phone: the three rung cards fold into one compact ladder table, one row per rung (label · bar · percent, note under the bar) */
 @media (max-width:520px){
@@ -788,8 +800,8 @@ details.fold>summary{min-height:44px}
   </section>
 
   <section class="top" aria-label="Summary">
-    <div class="panel tile rise" id="n0"><div class="label">Visitors who come back</div><div class="value">–</div></div>
-    <div class="panel tile rise" id="n1"><div class="label">eBay clicks per 100 visits</div><div class="value">–</div></div>
+    <div class="panel tile rise" id="n0" data-dir="none"><div class="tk">Signal 01</div><div class="label">Visitors who come back</div><div class="value none">Waiting for the room state</div></div>
+    <div class="panel tile rise" id="n1" data-dir="none"><div class="tk">Signal 02</div><div class="label">eBay clicks per 100 visits</div><div class="value none">Waiting for the room state</div></div>
   </section>
 
   <section class="panel rise" id="teams-sec" aria-labelledby="h-teams" hidden>
@@ -847,7 +859,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Nov 30, 2026: on a phone the mission rungs fold into one compact ladder table.</span>
+    <span id="design">Design updated Dec 1, 2026: the two signal tiles get a numbered tag, a colour edge for which way they moved and a source line.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
@@ -1731,13 +1743,25 @@ details.fold>summary{min-height:44px}
     $("ideas-count").textContent=[waiting?waiting+" of yours waiting for the Chief":"",open?open+" not ruled yet":""].filter(Boolean).join(" · ");
   }
 
-  function tile(id,n){
-    var box=$(id);if(!n||typeof n!=="object")return;clear(box);
-    box.appendChild(el("div","label",n.label));
-    var v=el("div","value",n.value!=null?n.value:"–");if(n.unit)v.appendChild(el("small",null,n.unit));box.appendChild(v);
+  function tile(id,n,asOf){
+    var box=$(id);if(!box)return;var fb=box.querySelector(".label"),lab=fb?fb.textContent:"";clear(box);
+    var num=id==="n1"?"02":"01",tk=el("div","tk","Signal "+num);box.appendChild(tk);
+    if(!n||typeof n!=="object"){
+      box.setAttribute("data-dir","none");box.appendChild(el("div","label",lab));
+      box.appendChild(el("div","value none","No reading yet"));
+      box.appendChild(el("div","srcline","Not in the room state"));lastVals[id]=undefined;return}
+    box.appendChild(el("div","label",n.label!=null?n.label:lab));
+    var has=n.value!=null&&n.value!=="",row=el("div","vrow");
+    var v=el("div","value"+(has?"":" none"),has?n.value:"No reading yet");if(has&&n.unit)v.appendChild(el("small",null,n.unit));row.appendChild(v);
     var key=String(n.value);if(lastVals[id]!==undefined&&lastVals[id]!==key)v.classList.add("flash");lastVals[id]=key;
-    if(n.delta){var dir=n.dir==="up"?"up":n.dir==="down"?"down":"flat";box.appendChild(el("div","delta "+dir,(dir==="up"?"▲ ":dir==="down"?"▼ ":"")+n.delta))}
+    var dir=n.dir==="up"?"up":n.dir==="down"?"down":n.delta?"flat":"none";box.setAttribute("data-dir",dir);
+    if(n.delta){row.appendChild(el("div","delta "+(dir==="none"?"flat":dir),(dir==="up"?"▲ ":dir==="down"?"▼ ":"")+n.delta));
+      tk.appendChild(el("i",null,dir==="up"?"rising":dir==="down"?"falling":"steady"))}
+    box.appendChild(row);
     if(n.sub)box.appendChild(el("div","sub",n.sub));
+    var src=[];if(n.source)src.push(String(n.source));
+    var when=n.asOf?String(n.asOf):asOf?ago(asOf):"";if(when)src.push((n.asOf?"as of ":"room state ")+when);
+    box.appendChild(el("div","srcline",src.length?src.join(" · "):"From the room state"));
   }
 
   function renderMission(g){
@@ -2037,7 +2061,7 @@ details.fold>summary{min-height:44px}
     if(seenCur)renderBack(s,seenCur);else $("back").hidden=true;
     if(state)seenFresh=false;
     renderMission(obj(s.goal));
-    var nums=arr(s.numbers);tile("n0",nums[0]);tile("n1",nums[1]);
+    var nums=arr(s.numbers);tile("n0",nums[0],s.asOf);tile("n1",nums[1],s.asOf);
 
     renderTeams(s.teams);
 
