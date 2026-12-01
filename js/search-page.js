@@ -45,8 +45,8 @@
     // hand-built card pages (Bowman engine pages: /card-ethan-holliday …), shortest URL first, as the header does
     var pages = (cp.pages || []).map(function (r) { return { t: r[0], s: r[1], u: r[2], n: nk(r[0] + ' ' + r[1] + ' ' + r[2].replace(/[\/-]/g, ' ')) }; })
       .filter(function (x) { return hit(x.n); }).sort(function (a, b) { return a.u.length - b.u.length; }).slice(0, 5);
-    var ALL = (cs.cards || []).map(function (c) { return { id: c[0], t: c[1], s: c[2], p: c[3], n: nk(c[1] + ' ' + c[2]) }; }).filter(function (c) { return c.p != null; }); // an unpriced card is not listed (Q-070)
-    var aCards = aIds.map(function (id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }).filter(Boolean);
+    var ALL = (cs.cards || []).map(function (c) { return { id: c[0], t: c[1], s: c[2], p: c[3], h: c[4] === 1, n: nk(c[1] + ' ' + c[2]) }; }).filter(function (c) { return c.p != null || c.h; }); // an unpriced card is not listed (Q-070); a held one is, as "being re-read" (Q-120, CoS D-1)
+    var aCards = aIds.map(function (id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }).filter(function (c) { return c && c.p != null; });
     var cards = aCards.concat(ALL.filter(function (c) { return aCards.indexOf(c) < 0 && hit(c.n); })
       .sort(function (a, b) { var pa = SPAGE[a.id] ? 0 : 1, pb = SPAGE[b.id] ? 0 : 1; return first(a.t) - first(b.t) || pa - pb || (b.p || 0) - (a.p || 0); }));
     var shown = cards.slice(0, 25);
@@ -62,14 +62,14 @@
       h += '<h2 class="sr-h">Cards</h2><div class="sr-list">';
       var crow = function (c) {
         var d = CASOF[c.id] || ASOF[c.id.split('-')[0]];
-        var right = c.p == null ? '' : '<b class="sr-p">' + esc(money(c.p)) + '<small>raw' + (d ? ' · ' + esc(day(d)) : '') + '</small></b>';
+        var right = c.p == null ? (c.h ? '<b class="sr-p"><small>being re-read</small></b>' : '') : '<b class="sr-p">' + esc(money(c.p)) + '<small>raw' + (d ? ' · ' + esc(day(d)) : '') + '</small></b>';
         return row(SPAGE[c.id] || '/card?id=' + c.id, c.t, c.s, right);
       };
       h += shown.filter(function (c) { return aCards.indexOf(c) > -1; }).map(crow).join(''); // a nickname's card leads (Q-083)
       h += pages.map(function (x) { return row(x.u, x.t, x.s, ''); }).join('');
       h += shown.filter(function (c) { return aCards.indexOf(c) < 0; }).map(function (c) {
         var d = CASOF[c.id] || ASOF[c.id.split('-')[0]];
-        var right = c.p == null ? '' : '<b class="sr-p">' + esc(money(c.p)) + '<small>raw' + (d ? ' · ' + esc(day(d)) : '') + '</small></b>';
+        var right = c.p == null ? (c.h ? '<b class="sr-p"><small>being re-read</small></b>' : '') : '<b class="sr-p">' + esc(money(c.p)) + '<small>raw' + (d ? ' · ' + esc(day(d)) : '') + '</small></b>';
         return row(SPAGE[c.id] || '/card?id=' + c.id, c.t, c.s, right);
       }).join('');
       h += '</div>';
@@ -86,7 +86,7 @@
       // Q-083: the miss ends on our page first, by the home box's rule (js/home-v2.js loose / looseSet, Q-071 and Q-081)
       var GEN = { ex: 1, gx: 1, vmax: 1, vstar: 1, mega: 1, dark: 1, light: 1, shining: 1, radiant: 1, team: 1, rocket: 1, prime: 1, holo: 1, full: 1, art: 1, star: 1, delta: 1, 'break': 1, tag: 1, promo: 1, 'with': 1, the: 1, and: 1, edition: 1, '1st': 1, base: 1, set: 1, card: 1, cards: 1, pokemon: 1 };
       var lt = tk.filter(function (t) { return t.length >= 3; });
-      var lc = !lt.length ? [] : ALL.map(function (c) { var tw = ' ' + nk(c.t) + ' ', aw = ' ' + c.n + ' ', sc = 0, nm = 0;
+      var lc = !lt.length ? [] : ALL.filter(function (c) { return c.p != null; }).map(function (c) { var tw = ' ' + nk(c.t) + ' ', aw = ' ' + c.n + ' ', sc = 0, nm = 0;
           for (var i = 0; i < lt.length; i++) { if (aw.indexOf(' ' + lt[i] + ' ') > -1) sc++; if (!GEN[lt[i]] && tw.indexOf(' ' + lt[i] + ' ') > -1) nm = 1; } return { c: c, sc: sc, nm: nm }; })
         .filter(function (x) { return x.nm || x.sc >= 2; }).sort(function (a, b) { return b.nm - a.nm || b.sc - a.sc || (SPAGE[a.c.id] ? 0 : 1) - (SPAGE[b.c.id] ? 0 : 1) || b.c.p - a.c.p; }).slice(0, 3).map(function (x) { return x.c; });
       var ls = null; for (var j = 0; j < SITE.length && !ls; j++) { if (!/-index$/.test(SITE[j].u)) continue; for (var i2 = 0; i2 < lt.length; i2++) if ((' ' + SITE[j].n).indexOf(' ' + lt[i2]) > -1) { ls = SITE[j]; break; } }
