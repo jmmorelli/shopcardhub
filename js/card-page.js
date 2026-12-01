@@ -155,7 +155,7 @@
     else if (c.ptHold) G[0].basis = 'Being re-read: the latest raw sales on file may include a different printing.';
     else if (raw == null) G[0].basis = c.nv ? 'No verified sale yet: ' + (c.wn || 0) + ' clean raw sales in ' + (c.win || 90) + ' days (3 needed)' : 'Too few raw sales to mark.';
     else if (chase) G[0].basis = 'PriceCharting’s ungraded value, read ' + md(c.rawAsOf);
-    else G[0].basis = 'Median of ' + (c.wn != null ? c.wn : c.n30) + ' raw sales' + (c.lo != null && c.hi != null ? ' (middle half ' + money(c.lo) + '–' + money(c.hi) + ')' : '') + ', ' + (c.win || d.window || 30) + ' days · marked ' + md(c.rawAsOf);
+    else G[0].basis = 'Median of ' + (c.wn != null ? c.wn : c.n30) + ' raw sales' + (c.lo != null && c.hi != null ? ' (middle half ' + money(c.lo) + '–' + money(c.hi) + ')' : '') + ', ' + (c.win || d.window || 30) + ' days · priced ' + md(c.rawAsOf);
     [['psa9', 'PSA 9', 'psa9'], ['psa10', 'PSA 10', 'psa10'], ['tag10', 'TAG 10', 'tag']].forEach(function (p) {
       var x = g ? g[p[0]] : null, e = { k: p[0], lbl: p[1], eb: p[2], m: null, one: null, n: x && x.n, days: x && x.basis === '30d' ? 30 : 90 };
       if (x && !x.held && gOld && (x.m != null || x.last)) { e.reread = true; e.basis = 'Being re-read: this graded read (' + md(gRead) + ') is more than 21 days old'; }
@@ -232,7 +232,7 @@
       '<div class="cdp-info"><h1>' + esc(c.name) + ' #' + esc(c.num) + '</h1><p class="cdp-set">' + setLink + ' · #' + esc(c.num) + (c.rarity ? ' · ' + esc(c.rarity) : '') + '</p></div>' +
       '<div class="cdp-q" id="cdp-q"><div class="cdp-gr" role="tablist" aria-label="Grade">' + chips + '</div>' +
       '<div class="cdp-big" id="cdp-big"></div><div class="cdp-basis" id="cdp-basis"></div>' + (nextChk ? '<div class="cdp-next" id="cdp-next">Next price check ' + esc(nextChk) + '</div>' : '') +
-      (spread != null ? '<div class="cdp-spread">Raw → PSA 10: <b>' + (spread >= 0 ? '+' : '−') + Math.abs(spread).toFixed(0) + '%</b>' + (p62 ? ' · <a href="#cdp-tab-grades" data-tab="grades">' + esc(p62.short) + '&nbsp;›</a>' : '') + '</div>' : '') +
+      (spread != null ? '<div class="cdp-spread">A PSA 10 sells for <b>' + Math.abs(spread).toFixed(0) + '% ' + (spread >= 0 ? 'more' : 'less') + '</b> than raw' + (p62 ? ' · <a href="#cdp-tab-grades" data-tab="grades">' + esc(p62.short) + '&nbsp;›</a>' : '') + '</div>' : '') +
       '<div class="cdp-cta"><a class="cdp-ebay" id="cdp-ebay" data-cid="' + cid + '" target="_blank" rel="sponsored nofollow noopener"></a>' +
       '<a class="cdp-auc" id="cdp-auc" data-cid="' + cid + '" data-mode="auc" target="_blank" rel="sponsored nofollow noopener">Auctions ending soon</a>' +
       '<button type="button" class="sch-track-card" data-name="' + esc(c.name) + ' #' + esc(c.num) + ' — ' + esc(d.set) + '" data-set="' + esc(d.set) + '" data-cat="pokemon" data-grade="Raw" data-price="' + (raw == null ? '' : raw) + '">★ Watch</button></div>' + nl.html + '</div></div>' +

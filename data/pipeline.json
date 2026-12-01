@@ -7211,6 +7211,16 @@
           "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed FAIL 0 / WARN 1 (base 59/3/1) · price-truth sweep RED 0 / AMBER 29 / GREEN 121",
           "liveVerified": "2026-12-01 ~14:5xZ after 90 s: /control-room Dec 1 design line = 1; /bowman-chrome-2026-index and /bowman-chrome-sapphire-2026-index bm width rule = 1 each. Playwright 1440 + iPhone 13 (GA + eBay aborted): #breaks x 214 / 16, width 1012 / 358, no sideways scroll, CLS 0, 0 console errors (control room only the expected 401 sign-in gate).",
           "note": "Mailbox: (A) Control Room Designer pending-control-room.patch.txt (f9f8f8a, sha256 b4a06326… matched) → 7f84ba5: signal tiles get numbered tag, direction edge, source line, side-by-side on phone. (B) Cupertino run 32 pending.patch.txt (0ffe3ed6, sha256 19affd14… matched) → 23d166b: player break math block calm on the two Bowman Chrome index pages; --css-only regen re-run, no diff. Bytes lifted from the session transcript, not re-typed. Rollback: git revert 23d166b · git revert 7f84ba5."
+        },
+        {
+          "date": "2026-12-01",
+          "commits": [
+            "this commit (Task-key: site-sweep, 2026-12-01)"
+          ],
+          "by": "Site Sweep (scheduled, cloud, R48 a; Authority: Mo 2026-09-27)",
+          "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (base 59/3/1; tools/gate.sh GATE PASS)",
+          "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-01.md",
+          "note": "bowman-bangers.html: rank stamp grows from its corner (transform-origin), no sideways scroll on phone/desktop while it animates · js/card-page.js: 'Raw → PSA 10: +86%' → 'A PSA 10 sells for 86% more than raw', basis 'marked' → 'priced' (labels only, no figure) · topps-flagship-basketball-2026-27.html hero: 'as a live ask' → 'an asking price, not a sale'. Sweep rendered a local copy (O-127)."
         }
       ]
     },

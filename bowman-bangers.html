@@ -564,7 +564,7 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
       35% { margin-top:-4px; } 38%,100% { margin-top:0; } }
 
     /* ---- rank numbers stamp in ---- */
-    .entry-rank.bb-stamp { animation:bb-stamp .7s cubic-bezier(.2,1.4,.4,1) 1; }
+    .entry-rank.bb-stamp { animation:bb-stamp .7s cubic-bezier(.2,1.4,.4,1) 1; transform-origin:100% 0; } /* grow left from the corner: no sideways scroll on a phone (Site Sweep Dec 1) */
     @keyframes bb-stamp { 0% { color:rgba(214,31,60,0.55); transform:scale(1.7) rotate(-8deg); } 60% { color:rgba(255,255,255,0.18); } 100% { color:rgba(255,255,255,0.04); transform:none; } }
 
     @media (max-width:640px) { #bb-swing { right:4%; } #bb-swing .bat, #bb-swing .ghost { width:160px; height:16px; top:-8px; } #bb-diamond { width:280px; height:280px; right:-110px; } #bb-diamond::before { inset:44px; } #bb-diamond::after { inset:120px; } .bb-tower .beam { width:360px; height:360px; margin-left:-180px; } .bb-tower.t2 .beam { width:420px; height:420px; margin-left:-210px; } }
