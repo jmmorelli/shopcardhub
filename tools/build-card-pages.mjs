@@ -527,11 +527,20 @@ ${footer}
 }
 
 // ---------- hub page ----------
+const hubDay = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2] - 1]} ${+m[3]}, ${m[1]}` : d; };   // Q-123
 function renderHub(list) {
   const day = (latest && latest.day) || new Date().toISOString().slice(0, 10);
+  // Q-123 (Build Loop, Dec 1 2026; Bowman KB run 48 Loop row G28 label half + G21, R8): group the Bowman rows by the product
+  // facts(c).set already names, so September's Chrome cards no longer sit under May's "2026 Bowman" heading. Month tags follow
+  // the KB's product names (02 §1); Bazzana's BDC-1 is 2024 Bowman Draft (G16).
+  const PRODUCT = { "2026 Bowman": "2026 Bowman (May)", "2026 Bowman Chrome": "2026 Bowman Chrome (Sep)", "2026 Bowman Sapphire": "2026 Bowman Sapphire (June)" };
+  const BASE_LABEL = { "2024 Bowman Draft Chrome": "2024 Bowman Draft · Chrome base" };
+  const ORDER = ["2026 Bowman", "2026 Bowman Sapphire", "2026 Bowman Chrome"], ord = (st) => (ORDER.indexOf(st) + 1) || 99;   // May, June, Sep (release order), then older products
+  const setsOf = (pred) => [...new Set(list.filter(pred).map((c) => facts(c).set))].sort((a, b) => (ord(a) - ord(b)) || (a < b ? 1 : -1));
+  const isAuto = (c) => facts(c).type === "chrome-auto", isBase = (c) => /^(sapphire|chrome-base)/.test(facts(c).type);
   const groups = [
-    ["2026 Bowman · 1st Chrome Autos", (c) => facts(c).type === "chrome-auto"],
-    ["2026 Bowman · Sapphire & Chrome base", (c) => /^(sapphire|chrome-base)/.test(facts(c).type)],
+    ...setsOf(isAuto).map((st) => [`${PRODUCT[st] || st} · 1st Chrome Autos`, (c) => isAuto(c) && facts(c).set === st]),
+    ...setsOf(isBase).map((st) => [BASE_LABEL[st] || `${PRODUCT[st] || st} · base`, (c) => isBase(c) && facts(c).set === st]),
     ["Pokémon · index singles", (c) => facts(c).isTcg],
   ];
   const rows = groups.map(([name, pred]) => {
@@ -541,7 +550,7 @@ function renderHub(list) {
 <div class="hub-list">
 ${items.map((c) => { const f = facts(c); const last = f.latest && f.latest.last != null ? fmt$(f.latest.last) : "—"; return `  <a class="hub-row" href="${attr(cardHref(c))}" data-key="ebay:${attr(c.id)}">
     <span class="ph">${f.img ? `<img src="${attr(f.img.url)}" alt="" loading="lazy">` : ""}</span>
-    <span class="nm"><span class="t">${esc(c.label.split(/\s[—–]\s/)[0])}</span><span class="m">${esc(f.lane)}${f.code ? " · " + esc(f.code) : ""}</span></span>
+    <span class="nm"><span class="t">${esc(c.label.split(/\s[—–]\s/)[0])}</span><span class="m">${esc(f.lane)}${f.isTcg ? "" : " · " + esc(f.set)}${f.code ? " · " + esc(f.code) : ""}</span></span>
     <span class="p"><b data-last>${last}</b><span data-roc>&nbsp;</span></span>
   </a>`; }).join("\n")}
 </div>`;
@@ -605,9 +614,9 @@ ${nav}
 
 <main class="cp-wrap" data-prices-updated="${day}">
   <div class="cp-crumbs"><a href="/">Home</a> <span>/</span> <span>Card Charts</span></div>
-  <div class="cp-eyebrow">Card charts · re-priced nightly</div>
+  <div class="cp-eyebrow">Card charts${latest && latest.day ? ` · marks as of ${esc(hubDay(latest.day))}` : ""}</div>
   <h1 class="cp-title">Every tracked card,<br>one page each</h1>
-  <p class="sub" style="font-size:14px; color:var(--text-dim); line-height:1.6; max-width:600px; margin:10px 0 6px;">The engine marks each of these cards every night from verified eBay asks. Open a card for its price line, the last bids seen at auction (a floor, not sale prices), and the live listings that pass the exact-card filter. ★ Track any of them into your <a href="/watchlist">Vault</a>. Set-level context lives on the <a href="/indices">Set Indices</a>.</p>
+  <p class="sub" style="font-size:14px; color:var(--text-dim); line-height:1.6; max-width:600px; margin:10px 0 6px;">The engine marks each of these cards from verified eBay asks. Open a card for its price line, the last bids seen at auction (a floor, not sale prices), and the live listings that pass the exact-card filter. ★ Track any of them into your <a href="/watchlist">Vault</a>. Set-level context lives on the <a href="/indices">Set Indices</a>.</p>
 ${rows}
   <p class="cp-note" style="margin-top:26px;">Marks as of <span data-day>${esc(day)}</span>. Asks, not solds, until hammers accumulate. ShopCardHub earns a commission on eBay purchases made through links on these pages.</p>
 </main>
