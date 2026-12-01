@@ -7200,6 +7200,17 @@
           "gates": "gate.sh PASS · audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed FAIL 0 / WARN 1 (base 59/3/1) · price-truth sweep RED 0 / AMBER 28 / GREEN 51",
           "liveVerified": "2026-12-01 06:3xZ after 90 s: origin/main claude/cos/STATE.md has \"Dec 1 ~01:17–02:10 UTC\"; /data/classes/BOW11-universe.json 200 with \"ticker\":\"BOW11\" (sha256 c4f22ee0… matches); /data/classes/BOW10-universe.json 200; /bowman-classes 200.",
           "note": "Mailbox: CoS desk Dec 1 (Mon Nov 30 slot), cloud push refused (git proxy 403). (A) pending-desk.patch.txt (235796c5 on 6f93a113, sha256 1cc3378b… matched) → 5c4c92b on 62e7816, docs only. (B) BOW10 + BOW11 class universes copied byte-exact from the Project's claude/kb/bowman/classes/ (sha256 7fcaca00… / c4f22ee0… matched) → 3fbc796. Rollback: git revert 3fbc796; (A) can stay."
+        },
+        {
+          "date": "2026-12-01",
+          "commits": [
+            "7f84ba5",
+            "23d166b"
+          ],
+          "by": "Ship Desk (scheduled, cloud, LANE-RULES R48 c)",
+          "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed FAIL 0 / WARN 1 (base 59/3/1) · price-truth sweep RED 0 / AMBER 29 / GREEN 121",
+          "liveVerified": "2026-12-01 ~14:5xZ after 90 s: /control-room Dec 1 design line = 1; /bowman-chrome-2026-index and /bowman-chrome-sapphire-2026-index bm width rule = 1 each. Playwright 1440 + iPhone 13 (GA + eBay aborted): #breaks x 214 / 16, width 1012 / 358, no sideways scroll, CLS 0, 0 console errors (control room only the expected 401 sign-in gate).",
+          "note": "Mailbox: (A) Control Room Designer pending-control-room.patch.txt (f9f8f8a, sha256 b4a06326… matched) → 7f84ba5: signal tiles get numbered tag, direction edge, source line, side-by-side on phone. (B) Cupertino run 32 pending.patch.txt (0ffe3ed6, sha256 19affd14… matched) → 23d166b: player break math block calm on the two Bowman Chrome index pages; --css-only regen re-run, no diff. Bytes lifted from the session transcript, not re-typed. Rollback: git revert 23d166b · git revert 7f84ba5."
         }
       ]
     },
