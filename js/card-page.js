@@ -372,10 +372,13 @@
       // and a range button that would draw the same line as "All" is not shown (a Jan 2025 set had 1Y = 3Y = All).
       var last = pts[pts.length - 1], Rp = R.filter(function (r) { return r[s.k]; }), first = Rp.length > 1 ? Rp[0] : null;
       var c1 = first && first !== last ? (last[s.k] / first[s.k] - 1) * 100 : null;
+      // Q-121 (Build Loop, Dec 1 2026; CoS D-2): while the raw mark is held (ptHold) the header reads "Being re-read", so the ungraded
+      // legend does not headline a monthly figure or move (bs1e-4 read "No mark" above "Monthly estimate $4,625"); the line stays.
+      var held = !!(c && c.ptHold) && s === SER.raw;
       var per = range === '1y' ? 'in a year' : range === '3y' ? 'in 3 years' : first ? 'since ' + MON[+first[0].slice(5, 7) - 1] + ' ' + first[0].slice(0, 4) : '';
       var KS = ['1y', '3y', 'all'].filter(function (k) { return k === 'all' || rows.length > (k === '1y' ? 13 : 37); });
       box.innerHTML = '<div class="h"><b>' + esc(s.lbl) + '</b>' + (KS.length < 2 ? '' : '<span class="rg" role="group" aria-label="Range">' + KS.map(function (k) { return '<button type="button" data-r="' + k + '" aria-pressed="' + (k === range) + '">' + (k === 'all' ? 'All' : k.toUpperCase()) + '</button>'; }).join('') + '</span>') + '</div>' +
-        '<div class="leg"><span><i style="background:' + col + '"></i>Monthly estimate <b>' + money(last[s.k]) + '</b> (' + MON[+last[0].slice(5, 7) - 1] + ' ' + last[0].slice(0, 4) + ')' + (c1 == null ? '' : ' <em class="' + (c1 >= 0 ? 'up' : 'dn') + '">' + (c1 >= 0 ? '+' : '') + c1.toFixed(0) + '% ' + per + '</em>') + '</span><span><i class="ma"></i>3-month average</span></div>' + svg +
+        '<div class="leg"><span><i style="background:' + col + '"></i>' + (held ? 'Monthly estimates are on hold while this card\u2019s sales are re-read' : 'Monthly estimate <b>' + money(last[s.k]) + '</b> (' + MON[+last[0].slice(5, 7) - 1] + ' ' + last[0].slice(0, 4) + ')' + (c1 == null ? '' : ' <em class="' + (c1 >= 0 ? 'up' : 'dn') + '">' + (c1 >= 0 ? '+' : '') + c1.toFixed(0) + '% ' + per + '</em>')) + '</span><span><i class="ma"></i>3-month average</span></div>' + svg +
         '<div class="src">Monthly value estimates from <a href="https://www.pricecharting.com/game/' + esc(c.path || '') + '" rel="nofollow noopener" target="_blank">PriceCharting</a>, built from their tracked sales. The price at the top of this page is our own read, not this chart.' + (grade === 'psa9' ? ' Grade 9 mixes graders (PSA, BGS, CGC…).' : '') + '</div>';
     }
     get('/data/cards/h-' + d.ticker.toLowerCase() + '.json').then(function (h) {
