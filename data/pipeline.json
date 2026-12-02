@@ -1,6 +1,6 @@
 {
   "_comment": "LIVE SYSTEM STATE for /card-dungeon (Phase 1, Aug 10 2026). Written by the scheduled runs (Monday shopcardhub-weekly-trend-scan + Tuesday bowman-bangers-tuesday-update + Thursday comc-trader) as part of their normal repo edits; deployed by Vercel like calls.json. The dungeon reads this client-side and renders REAL pipeline state alongside the sim. SCHEMA: agents{key:{label,role,lastRun,nextRun,actions[{ts,msg}]}} — keys are dm|seeker|curator|inspector|gengar|trader (first five map to sprites; trader added Aug 19, feed-only; append newest action LAST, keep ~12 max per agent). TRADER REDACTION RULE: trader actions must NEVER contain card names, prices, quantities, costs, or budget figures — counts, lanes, hit rates and lessons only; this file is public and the trader's book is not. items[{slug,title,stage,note,ts}] — stage enum: discovered (on the radar, no work yet) | proposed (new-page idea awaiting Mo) | scaffolded (draft stub exists) | built (page built locally, unpushed) | live (deployed) | skipped (with reason). Keep live to the ~8 most recent; prune stale discovered/proposed when resolved. proposals[{id,area,summary,status}] — status: awaiting-mo | approved | applied | declined. scoreboard mirrors data/calls.json rollup. Update 'generated' every write.",
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "generator": "shopcardhub-weekly-trend-scan (Monday 2026-10-12, STEP 3.9)",
   "agents": {
     "seeker": {
@@ -67,13 +67,9 @@
     "curator": {
       "label": "CURATOR",
       "role": "Page builder + Bangers board (Monday builds, Tuesday board update)",
-      "lastRun": "2026-11-30",
+      "lastRun": "2026-12-01",
       "nextRun": "2026-12-07",
       "actions": [
-        {
-          "ts": "2026-11-30",
-          "msg": "No page builds in the Monday lane. The Collector's Desk pages, card pages and home were re-baked from the Nov 30 chase marks by their generators."
-        },
         {
           "ts": "2026-10-06",
           "msg": "Board re-marked on the 30-day sold mark (nightly sold catalog, read Oct 6): Fischer $155.00 (+4.2%), Holliday $105.00 (-2.6%), Gonzales $70.00 (-11.9%, bottom), Florentino $69.00 (-0.7%). Kim comes off the board (no sale since Aug 5, no 30-day mark; the CoS kim-gate ruling applied) with a departures row; Aloy takes #5 at $57.00 on 19 sales, the highest mark of any unseated card (Jump $50.00 is a 90-day median on 1 sale in 30 days, Arquette $41.00 on 5). Seat choice differs from the ruling's named Arquette: filed awaiting-cos."
@@ -117,6 +113,10 @@
         {
           "ts": "2026-11-23",
           "msg": "Monday lane: v-bb-fischer-buy-2 finalize prepared locally on the Nov 19 BB26 sold mark ($127.50, 19 sales, -13.1% vs the $146.80 entry). calls.json not pushed; left for the Tuesday board."
+        },
+        {
+          "ts": "2026-12-01",
+          "msg": "Tuesday board Dec 1: no seat moved. Florentino -3.6% to $67.00 (bottom) keeps #3 by $0.10 over Gonzales $66.90 (+0.4%); Arquette +1.0% to $51.00 (top); Fischer -1.0% to $125.00 (Hold stands, $10.00 over $115); Holliday $90.00 on 14 sales, a fourth read under $95, Watch stands. Fischer/Holliday/Gonzales verdict reasons rewritten on the sold mark (the Sep 22 reasons quoted the SCP guide value; PREBUILD Tue Dec 1, iw-2026-10-08-2). BB26 64.13 Nov 30. board-history.json Dec 1 week prepended; no departures."
         }
       ],
       "log": [
@@ -129,13 +129,9 @@
     "inspector": {
       "label": "INSPECTOR",
       "role": "Price checker + verification (Monday STEP 3, post-deploy checks)",
-      "lastRun": "2026-11-30",
+      "lastRun": "2026-12-01",
       "nextRun": "2026-12-07",
       "actions": [
-        {
-          "ts": "2026-11-30",
-          "msg": "price-exceptions-2026-11-23 closed: all six title/meta-tied pages now carry Nov 26–29 figures or none."
-        },
         {
           "ts": "2026-11-30",
           "msg": "Price sweep: /pitch-black-set-guide rolled from the Sep 28 PB26 marks to the Nov 30 marks (9 table cells, 2 banner cards, the index stat, the single's price, every stamp); card order and notes unchanged and still true. 27 other pages are past their 21-day stamp, 26 of them sports pages with no sold source this lane may read (R20); listed for the CoS."
@@ -179,6 +175,10 @@
         {
           "ts": "2026-11-23",
           "msg": "Chase six re-marked Nov 23 from ungraded sold values: 289 of 289 cards read, 0 held by the move guard, no move over 40%. Down week on all six: PB26 50.54 (-6.20%), CR26 30.47 (-8.53%), AH26 52.56 (-8.19%), PRIS25 58.45 (-0.81%), DR25 46.80 (-3.88%), PF25 57.44 (-10.96%)."
+        },
+        {
+          "ts": "2026-12-01",
+          "msg": "Tuesday board read the nightly sold catalog (day 2026-11-30; the Dec 1 nightly had not landed by 19:10Z): 5 seats priced on 30-day medians of 9-21 dated SCP sales; Kim 90-day only (2 sales, last Oct 28), still gated. Engine asks now/30d: Fischer 12/21, Holliday 23/23, Florentino 28/29, Arquette 6/8."
         }
       ],
       "log": [
@@ -193,13 +193,9 @@
     "dm": {
       "label": "DM",
       "role": "Ledger keeper + orchestration (/track-record, calls.json)",
-      "lastRun": "2026-11-30",
+      "lastRun": "2026-12-01",
       "nextRun": "2026-12-07",
       "actions": [
-        {
-          "ts": "2026-11-30",
-          "msg": "Calls ledger re-read (calls.json not edited): 23 final, 1 open. v-bb-holliday-watch (WATCH, entry $90.00 Nov 24) reads $90.00 on the Nov 26 BOW26 sold mark (ungraded 30-day median, 12 sales): flat, no grade until it finalizes after 2027-01-19. No new projections on pages changed since Nov 23."
-        },
         {
           "ts": "2026-10-20",
           "msg": "Ledger reads Oct 20 (calls.json NOT edited by this run; reads filed for the CoS): Gonzales PASS $70.00 vs $90.00 entry (-22.2%, finalizes Nov 3); Fischer re-entry $152.85 vs $146.80 (+4.1%). Board tape og/x/board-latest.png and data/x-board.json regenerated (asOf 2026-10-20)."
@@ -243,6 +239,10 @@
         {
           "ts": "2026-11-23",
           "msg": "Monday lane: og/indices.png regenerated on the Nov 23 marks (og ?v=20261123 on the pages that carry it). No X action."
+        },
+        {
+          "ts": "2026-12-01",
+          "msg": "Board tape og/x/board-latest.png + data/x-board.json regenerated (asOf 2026-11-30). Cloud push refused (git proxy 403, task lacks the repo): board mailboxed for the Ship Desk. calls.json not staged: v-bb-holliday-watch read $90.00 Nov 30 (0.0%, ungraded) filed as tuesday-2026-12-01-2. Tuesday Tape paused (Mo, Nov 17)."
         }
       ],
       "log": [
@@ -3783,6 +3783,28 @@
       "source": "node tools/audit-prices.mjs on the run tree, 2026-11-30",
       "status": "ruled",
       "decision": "CoS intake 2026-11-30 12:22 PT (LEDGER O-150), relayed by the CoS desk 2026-11-30 evening slot: league-owned pages go to their owners (the Commissioner names each owner at the Season 2 switch Tue Dec 1; owners re-read from our own sold marks in their Thu Dec 3 patches or label the figures with their read date; no figure typed, no price-guide tool, R32); /bowman-bangers is the Tuesday board's (O-106, O-114); /pokemon-tcg-2026 and /delta-reign-index wait on the DLR26 start (O-25 k); the unowned sports pages need an owner with a sold reader (attended chat). Live check: the Dec 7 exceptions list is shorter."
+    },
+    {
+      "id": "tuesday-2026-12-01-1",
+      "status": "awaiting-cos",
+      "date": "2026-12-01",
+      "area": "tuesday-lane",
+      "by": "tuesday-board",
+      "severity": "MED",
+      "tier": "P1",
+      "goal": "G1",
+      "title": "Tuesday board cloud push refused for the 4th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this task's authorized repository set). The Dec 1 board (verdict-reasons rewrite + Nov 30 marks, tape, x-board.json) waits in the Ship Desk mailbox. The fix is attended-only: re-create the Tuesday board task in a claude.ai chat with the repo attached (O-25 / O-07), same cron Tue 11:00 PT."
+    },
+    {
+      "id": "tuesday-2026-12-01-2",
+      "status": "awaiting-cos",
+      "date": "2026-12-01",
+      "area": "ledger",
+      "by": "tuesday-board",
+      "severity": "LOW",
+      "tier": "P2",
+      "goal": "G1",
+      "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 90.00, readLabel 'sold mark, 14 sales Oct 31-Nov 30', readDate 2026-11-30, state open, grade null (0.0% vs the $90.00 entry, inside the +/-10% band). No other bangers row changes: fischer-buy-2 and gonzales-pass are final."
     }
   ],
   "scoreboard": {
