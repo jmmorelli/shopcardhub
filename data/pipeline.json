@@ -7253,6 +7253,18 @@
           "gates": "gate.sh --base origin/main PASS · prices 0/59 · site 0/3 · terminal 0/1 (base 59/3/1) · price-truth sweep RED 0 / AMBER 24 (before fix: RED 7 on /deals)",
           "liveVerified": "pending at commit; recorded in claude/agents/price-truth/LATEST.md",
           "note": "/deals frozen since Nov 25 (screener off Nov 27): 7 rows labelled 'under our mark' sat at or above today's mark (TH26 Gengar #94 PSA 10 $315 vs $310; TH26 Charizard #4 PSA 10 $592/$588.88 vs $502.50; FO1E Zapdos #15 raw $112.50 vs $110.23; NG00 Typhlosion #17 PSA 9 $4,500). Serve-time yardstick guard api/_lib/deal-yardstick.js in api/deals.js + deals.mjs --refilter covers raw rows; feed refiltered 44->22 rows. NG00 #17 PSA 9 $4,042.07 held (ladder-guard VERIFIER_HOLDS; PC unl PSA 9 $1,967.55); card shell re-baked. Verifier: 4/4 confirmed. Rollback: git revert this commit."
+        },
+        {
+          "date": "2026-12-02",
+          "commits": [
+            "1b02a9b tuesday-board Dec 1 (Bangers board Nov 30 marks, verdict reasons rewritten on the sold mark, tape + x-board.json)",
+            "4ed96e9 CoS desk: P94 Pikachu desk copy (O-148) + Holliday Watch Nov 30 read (O-155)",
+            "2a6566f CoS desk docs: STATE run log/NOW/O-154 trim, NEEDS-MO Dec 2 block"
+          ],
+          "by": "Ship Desk (cloud, R48 c) — mailbox items 1 + 2",
+          "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 (840) · audit-terminal --feed FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 56 (base 59/3/1)",
+          "liveVerified": "06:29Z: /bowman-bangers 'Updated Dec 1, 2026 · sold marks of Nov 30' 1, 'Dec 1 board' 2, 'Rewritten Dec 1, 2026' 4; /data/x-board.json asOf 2026-11-30; /og/x/board-latest.png 99,518 B; /best-pikachu-cards 0 of the 5 old strings; calls.json v-bb-holliday-watch readDate 2026-11-30; STATE.md on main 17,525 B. Deep sweep 390+1440 (GA + eBay aborted) on both pages: 200, no sideways scroll, 0 console errors.",
+          "note": "Transport: no /mnt/project; recipes, STATE and NEEDS-MO copies lifted by script from this session's own project_read tool log (BLOCKED Dec 1 (1) ruling), never typed; sizes + sha256 matched pending.md (board 23,708 B 71ee4d82…6b45f; desk 5,044 B 92f0d798…954c). Recipe output shas verified. Rollback: git revert 1b02a9b / 4ed96e9."
         }
       ]
     },
