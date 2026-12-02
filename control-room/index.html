@@ -628,6 +628,34 @@ details.fold>summary{min-height:44px}
 .day .floorscroll{border-color:#2a3048;box-shadow:0 0 0 4px var(--bg2),0 8px 22px rgba(20,24,40,.18)}
 .day .tbar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 18%,transparent),transparent)}
 @media (prefers-reduced-motion: no-preference){body{transition:background-color .3s ease,color .3s ease}}
+
+/* Status board (Dec 2): the Chief's status reads like a duty board. Numbered lines, a tinted plate in the level's colour.
+   On a phone the header is two rows: name and shift switch on top, the board full width under it. */
+.status{counter-reset:stl;border-radius:0 10px 10px 0;padding:7px 12px 8px 12px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--line) 30%,transparent),transparent 85%)!important}
+.status.ok{background:linear-gradient(90deg,var(--good-soft),transparent 85%)!important}
+.status.warn{background:linear-gradient(90deg,var(--warn-soft),transparent 85%)!important}
+.status.bad{background:linear-gradient(90deg,var(--bad-soft),transparent 85%)!important}
+.status b{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2}
+.status b::before{content:"STATUS";font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;font-weight:500;color:var(--muted);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;line-height:1.3}
+.status li{counter-increment:stl;display:grid;grid-template-columns:2.1em minmax(0,1fr);align-items:baseline;color:var(--ink);opacity:.86;line-height:1.35;padding:1px 0}
+.status li::before{content:counter(stl,decimal-leading-zero);font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+.status li+li{border-top:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+@media (prefers-reduced-motion: no-preference){
+  .status li{animation:stin .42s cubic-bezier(.2,.8,.2,1) both}
+  .status li:nth-child(2){animation-delay:.06s}.status li:nth-child(3){animation-delay:.12s}.status li:nth-child(n+4){animation-delay:.18s}
+  @keyframes stin{from{transform:translateX(-6px)}to{transform:none}}
+}
+@media (max-width:600px){
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px;align-items:start}
+  header .brand{grid-column:1;grid-row:1}
+  .headr{display:contents}
+  .headr .status{grid-column:1/-1;grid-row:2;max-width:none;font-size:13px}
+  .headr .shift-sw{grid-column:2;grid-row:1;align-self:start;width:44px;height:44px;padding:0;justify-content:center}
+  .headr .shift-sw #shift-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .headr .shift-sw svg{width:18px;height:18px}
+}
 </style>
 </head>
 <body>
@@ -859,7 +887,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Dec 1, 2026: the two signal tiles get a numbered tag, a colour edge for which way they moved and a source line.</span>
+    <span id="design">Design updated Dec 2, 2026: the status reads as a numbered duty board, and the phone header is two tidy rows.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
