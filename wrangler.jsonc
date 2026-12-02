@@ -1,0 +1,27 @@
+// Cloudflare Workers config for shopcardhub.com (Vercel → Cloudflare move, Dec 2026, CoS).
+// Static site = ./dist (built from the repo by tools/cf-build.mjs); /api/* = cf/worker.js running the api/ handlers.
+// Harmless to Vercel: Vercel ignores this file. Secrets are set in the Cloudflare dashboard, never here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shopcardhub",
+  "main": "cf/worker.js",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": {
+    "command": "node tools/cf-build.mjs"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /indices.html → /indices and /indices/ → /indices, the same as Vercel's cleanUrls + trailingSlash:false
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "SITE_URL": "https://www.shopcardhub.com"
+  },
+  // function logs (the eBay `{ebay:'browse', ...}` lines) — Workers & Pages → shopcardhub → Logs
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false
+}

@@ -16,7 +16,8 @@
 // can forge headers. The per-IP rate limit is the second layer; the CDN cache is the third.
 
 const HOSTS = new Set(["www.shopcardhub.com", "shopcardhub.com", "localhost", "127.0.0.1"]);
-const hostOk = (h) => HOSTS.has(h) || /\.vercel\.app$/.test(h);
+// *.workers.dev = the Cloudflare test address before/after the Dec 2026 move (shopcardhub.<account>.workers.dev)
+const hostOk = (h) => HOSTS.has(h) || /\.vercel\.app$/.test(h) || /^shopcardhub\.[a-z0-9-]+\.workers\.dev$/.test(h);
 const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ""; } };
 
 export const TOOL_HEADER = "x-shopcardhub-client";
