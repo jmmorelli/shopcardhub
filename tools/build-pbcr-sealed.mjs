@@ -75,6 +75,14 @@ for (const r of ROWS) {
   });
 }
 
+// 3. the hero price stamp (O-150, Commissioner Dec 1 2026; Deal Hunter): the newest prices on the page are these sealed
+//    sold marks, so the stamp carries their read date and says what it covers. The older figures (Oct 23 asks and chase
+//    comps, Oct 19 index tables) each print their own read date where they sit.
+const longDay = (iso) => { const [y, m, d] = String(iso).split("-").map(Number); return `${MON[m - 1]} ${d}, ${y}`; };
+if (!missing.length && /^\d{4}-\d{2}-\d{2}$/.test(cfg.read || "")) {
+  html = html.replace(/<span data-prices-updated="[^"]*">[^<]*<b>[^<]*<\/b>[^<]*<\/span>/, () => `<span data-prices-updated="${cfg.read}">Sealed sold prices updated <b>${longDay(cfg.read)}</b>; older figures show their own dates</span>`);
+}
+
 if (missing.length) console.error(`build-pbcr-sealed: no complete mark for ${missing.join(", ")}; left as is`);
 const changed = html !== before;
 if (CHECK) { console.log(changed ? "build-pbcr-sealed: page is behind the marks" : "build-pbcr-sealed: up to date"); process.exit(changed ? 1 : 0); }

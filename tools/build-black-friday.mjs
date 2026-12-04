@@ -118,9 +118,12 @@ const calText = (c) => {
   if (c.kind === 'event') return c.text + '.';
   return `${esc(c.text)}. <a href="${esc(c.href)}">Contents and prices ›</a>`;
 };
+const past = !!cfg.cyberMonday && cfg.checked > cfg.cyberMonday; // the sale days are behind the last store check
 const storeLine = seen.length
   ? `A store has posted a Black Friday price on ${seen.length} of the ${all.length} products below (checked ${longDay(cfg.checked)}). Each one sits next to what the same product sold for, labelled as an asking price.`
-  : `No store has posted a Pokémon Black Friday price for any product on this page yet. Checked ${longDay(cfg.checked)}.`;
+  : past
+    ? `We found no store page with a Black Friday or Cyber Monday price for any product on this page. Last checked ${longDay(cfg.checked)}.` // Dec 1: the sale days are past, so no "yet"
+    : `No store has posted a Pokémon Black Friday price for any product on this page yet. Checked ${longDay(cfg.checked)}.`;
 const calBlock = cal.length ? `
     <div class="bf-cal" id="black-friday-week">
       <h3>Black Friday week, day by day</h3>
@@ -138,7 +141,7 @@ const rel = cal.find((c) => c.kind === 'release');
 const remarks = cal.filter((c) => c.kind === 'remark' && c.date > cfg.read).map((c) => `${wday(c.date)} ${day(c.date)}`);
 const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const faqQ = [
-  ['When is Pokémon Black Friday 2026?', `Black Friday is ${fullDay(cfg.bfDate)}${cfg.cyberMonday ? ', and Cyber Monday is ' + fullDay(cfg.cyberMonday) : ''}. ${storeLine}`],
+  ['When is Pokémon Black Friday 2026?', `Black Friday ${past ? 'was' : 'is'} ${fullDay(cfg.bfDate)}${cfg.cyberMonday ? ', and Cyber Monday ' + (past ? 'was ' : 'is ') + fullDay(cfg.cyberMonday) : ''}. ${storeLine}`],
   [`What has ${aOrAn(topBox.name)} sold for on eBay lately?`, `A median of ${money(topBox.price)} across ${topBox.n} completed eBay sales from ${range(topBox.from, topBox.asOf)}. That is ${money(topBox.price / 36)} a pack.`],
 ];
 if (drEtb && etbG) {
