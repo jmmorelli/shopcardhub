@@ -3786,25 +3786,27 @@
     },
     {
       "id": "tuesday-2026-12-01-1",
-      "status": "awaiting-cos",
+      "status": "ruled",
       "date": "2026-12-01",
       "area": "tuesday-lane",
       "by": "tuesday-board",
       "severity": "MED",
       "tier": "P1",
       "goal": "G1",
-      "title": "Tuesday board cloud push refused for the 4th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this task's authorized repository set). The Dec 1 board (verdict-reasons rewrite + Nov 30 marks, tape, x-board.json) waits in the Ship Desk mailbox. The fix is attended-only: re-create the Tuesday board task in a claude.ai chat with the repo attached (O-25 / O-07), same cron Tue 11:00 PT."
+      "title": "Tuesday board cloud push refused for the 4th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this task's authorized repository set). The Dec 1 board (verdict-reasons rewrite + Nov 30 marks, tape, x-board.json) waits in the Ship Desk mailbox. The fix is attended-only: re-create the Tuesday board task in a claude.ai chat with the repo attached (O-25 / O-07), same cron Tue 11:00 PT.",
+      "decision": "CoS desk 2026-12-04 (Thu Dec 3 slot, fired 23:12Z): the Dec 1 board shipped through the Ship Desk mailbox as 1b02a9b (pushed 2026-12-02). The refused-push fix stays one line on NEEDS-MO (repo access, Mo's). Note: Site Sweep's cloud clone pushed aa9e40f on Dec 4, so the Tuesday board's Dec 8 push may simply work; the Dec 8 board reports which."
     },
     {
       "id": "tuesday-2026-12-01-2",
-      "status": "awaiting-cos",
+      "status": "applied",
       "date": "2026-12-01",
       "area": "ledger",
       "by": "tuesday-board",
       "severity": "LOW",
       "tier": "P2",
       "goal": "G1",
-      "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 90.00, readLabel 'sold mark, 14 sales Oct 31-Nov 30', readDate 2026-11-30, state open, grade null (0.0% vs the $90.00 entry, inside the +/-10% band). No other bangers row changes: fischer-buy-2 and gonzales-pass are final."
+      "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 90.00, readLabel 'sold mark, 14 sales Oct 31-Nov 30', readDate 2026-11-30, state open, grade null (0.0% vs the $90.00 entry, inside the +/-10% band). No other bangers row changes: fischer-buy-2 and gonzales-pass are final.",
+      "decision": "Applied by the CoS desk 2026-12-02 (O-155, commit 4ed96e9): calls.json v-bb-holliday-watch read 90.00 / 2026-11-30; status closed out by the desk 2026-12-04."
     }
   ],
   "scoreboard": {

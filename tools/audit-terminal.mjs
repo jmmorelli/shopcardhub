@@ -744,7 +744,12 @@ try {
           (mk && mk[1].match(new RegExp('data-k="' + esc(tk) + '"[\\s\\S]{0,400}?<span class="num">([-\\d.,]+)</span>')));
         if (!row && offBoard) {
           if (mk && !new RegExp('<option value="' + esc(tk) + '"').test(mk[1])) add("FAIL", "home-index-level", "index.html", `${tk} is live (${last.level} on ${last.date}) but is neither on the board nor in the HOME:markets CHART picker`);
-        } else if (!row) { add("FAIL", "home-index-level", "index.html", `${tk} is live (${last.level} on ${last.date}) but has no row in HOME:indexboard or HOME:markets`); continue; }
+        } else if (!row) {
+          /* class tickers (model "class", e.g. BOW25) live on /bowman-classes and are never on the home board by design
+             (js/home.js l.89, Oct 24 2026); this check now mirrors that skip (CoS desk 2026-12-04, BOW25 went live 751dc8b).
+             The "(pre)" label check below still runs for them. */
+          if (!(v.board === false || v.model === "class")) { add("FAIL", "home-index-level", "index.html", `${tk} is live (${last.level} on ${last.date}) but has no row in HOME:indexboard or HOME:markets`); continue; }
+        }
         else {
           const shown = Number(String(row[1]).replace(/,/g, ""));
           if (!Number.isFinite(shown) || Math.abs(shown - last.level) > 0.005)
