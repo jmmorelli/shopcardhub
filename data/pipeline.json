@@ -7290,6 +7290,16 @@
           "gates": "audit-prices FAIL 0 / WARN 54 · audit-site FAIL 0 / WARN 3 (841) · audit-terminal --feed FAIL 0 / WARN 1 (base on origin/main 66c50f9: 60/3/1) · score.mjs --check OK · renders 390+1280 on 15 pages: no overflow, 0 page errors",
           "liveVerified": "Dec 4 after push +90 s: all 15 changed URLs 200 with their markers (bowman-draft-2026 labor-line, BF 'Last checked Dec 1, 2026', Donruss 'Lowest ask, Dec 3', BCB26 AISEARCH:SEALED, TH26 UPC Dec 1, McD 'next read Dec 10', AH vs DR read-date-note, Bowman Football 'Lowest ask, Dec 3'). IndexNow 15 URLs 200.",
           "note": "Transport: Deal from the Project's local file; AI-Search, Drop and Wildcard lifted by script from this session's own project_read tool log, never typed (AI-Search 66,518 B and Drop 28,289 B sha256 matched pending.md). Main had moved f59a48e → 66c50f9: AI-Search llms conflicts regenerated; Wildcard's four files byte-identical to its proven tree. Rollback: git revert 8dfdfa7 eb759cd 8b1fe2b 80b32ab 57ce97f cfe67ac."
+        },
+        {
+          "date": "2026-12-04",
+          "commits": [
+            "this commit (Task-key: site-sweep, 2026-12-04)"
+          ],
+          "by": "Site Sweep (scheduled, cloud, R48 a; Authority: Mo 2026-09-27)",
+          "gates": "audit-prices FAIL 0 / WARN 54 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (base 54/3/1; tools/gate.sh GATE PASS)",
+          "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-04.md",
+          "note": "js/card-page.js: a PSA 10 premium of 100%+ now reads as a multiple ('A PSA 10 sells for 595 times the raw price') instead of '59359% more than raw' (same ratio as the grade grid's '× raw'; label only) · tools/build-collectors-desk.mjs + 6 regenerated desk pages (best-charizard/gengar/lugia/mewtwo/pikachu/umbreon-cards): 'No mark' → 'Too few sales' (thin-count cells) / 'Being re-read' (Price Truth hold), the card-page words; label only, no figure changed. Sweep rendered a local copy (O-127)."
         }
       ]
     },

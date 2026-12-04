@@ -105,7 +105,7 @@ function gradeCell(k, label, r, c) {
   const sane = !(k === "tag10" && p10 && r.last && r.last.p > 3 * p10);
   if (r.last && r.last.d && sane) {
     const lead = r.n === 2 ? "last of 2 dated sales" : "1 dated sale";
-    return `<div class="lad-cell lad-na"><div class="lad-k">${label}</div><div class="lad-v">No mark</div><div class="lad-s">${lead}, ${dateLong(r.last.d)}: ${money(r.last.p)}</div></div>`;
+    return `<div class="lad-cell lad-na"><div class="lad-k">${label}</div><div class="lad-v">Too few sales</div><div class="lad-s">${lead}, ${dateLong(r.last.d)}: ${money(r.last.p)}</div></div>`;
   }
   const hs = k === "psa10" && houseRow(c.id);
   return `<div class="lad-cell lad-na"><div class="lad-k">${label}</div><div class="lad-v">${k === "tag10" ? "No TAG sale" : hs ? "No eBay mark" : "No verified sale"}</div><div class="lad-s">${k === "tag10" ? "TAG is a small share of graded volume" : hs ? "trades at auction houses — latest sale below" : "no title-verified sale in 90 days"}</div></div>`;
@@ -131,7 +131,7 @@ function printBlock(slug, p, multi) {
   // it gives the card's real sale count instead of "the one recent sale" (BS1E #4 sat beside 11).
   const RAW_HOLD = { ...PT_HOLDS };
   const rawCell = RAW_HOLD[c.id]
-    ? `<div class="lad-cell lad-na"><div class="lad-k">Raw</div><div class="lad-v">No mark</div><div class="lad-s">${rn ? `${rn} dated sale${rn === 1 ? "" : "s"} in ${rdays} days, being re-checked` : "raw sales being re-checked"}</div></div>`
+    ? `<div class="lad-cell lad-na"><div class="lad-k">Raw</div><div class="lad-v">Being re-read</div><div class="lad-s">${rn ? `${rn} dated sale${rn === 1 ? "" : "s"} in ${rdays} days, being re-checked` : "raw sales being re-checked"}</div></div>`
     : c.raw == null
     ? `<div class="lad-cell lad-na"><div class="lad-k">Raw</div><div class="lad-v">Not priced</div><div class="lad-s">too few clean raw sales to mark — trades graded</div></div>`
     : rn == null
@@ -139,8 +139,8 @@ function printBlock(slug, p, multi) {
     : rn >= 3
     ? `<div class="lad-cell lad-raw"><div class="lad-k">Raw</div><div class="lad-v">${money(c.raw)}</div><div class="lad-s">median of ${rn} sales · ${rdays} days${rAsOf}</div></div>`
     : rn === 1
-    ? `<div class="lad-cell lad-na"><div class="lad-k">Raw</div><div class="lad-v">No mark</div><div class="lad-s">1 dated sale in ${rdays} days: ${money(c.raw)}${rAsOf}</div></div>`
-    : `<div class="lad-cell lad-na"><div class="lad-k">Raw</div><div class="lad-v">No mark</div><div class="lad-s">${rn ? rn + " dated sales" : "no dated sale"} in ${rdays} days — too few for a median${rAsOf}</div></div>`;
+    ? `<div class="lad-cell lad-na"><div class="lad-k">Raw</div><div class="lad-v">Too few sales</div><div class="lad-s">1 dated sale in ${rdays} days: ${money(c.raw)}${rAsOf}</div></div>`
+    : `<div class="lad-cell lad-na"><div class="lad-k">Raw</div><div class="lad-v">Too few sales</div><div class="lad-s">${rn ? rn + " dated sales" : "no dated sale"} in ${rdays} days — too few for a median${rAsOf}</div></div>`;
   const ratio = !RAW_HOLD[c.id] && c.raw && (rn == null || rn >= 3) && c.gr.psa10 && c.gr.psa10.m && c.gr.psa10.n >= 3 ? `<span class="lad-ratio">PSA 10 = <b>${(c.gr.psa10.m / c.raw).toFixed(1)}×</b> raw</span>` : "";
   // Past month (Mo, Oct 27 2026: "show the 30d performance of each card"). From PriceCharting's monthly series for the card
   // (data/cards/h-<tk>.json: [month, ungraded, grade 9, PSA 10]) — their monthly estimate built from sales, labeled as theirs.

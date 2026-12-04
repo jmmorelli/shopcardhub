@@ -232,7 +232,7 @@
       '<div class="cdp-info"><h1>' + esc(c.name) + ' #' + esc(c.num) + '</h1><p class="cdp-set">' + setLink + ' · #' + esc(c.num) + (c.rarity ? ' · ' + esc(c.rarity) : '') + '</p></div>' +
       '<div class="cdp-q" id="cdp-q"><div class="cdp-gr" role="tablist" aria-label="Grade">' + chips + '</div>' +
       '<div class="cdp-big" id="cdp-big"></div><div class="cdp-basis" id="cdp-basis"></div>' + (nextChk ? '<div class="cdp-next" id="cdp-next">Next price check ' + esc(nextChk) + '</div>' : '') +
-      (spread != null ? '<div class="cdp-spread">A PSA 10 sells for <b>' + Math.abs(spread).toFixed(0) + '% ' + (spread >= 0 ? 'more' : 'less') + '</b> than raw' + (p62 ? ' · <a href="#cdp-tab-grades" data-tab="grades">' + esc(p62.short) + '&nbsp;›</a>' : '') + '</div>' : '') +
+      (spread != null ? '<div class="cdp-spread">A PSA 10 sells for <b>' + (spread >= 100 ? (spread / 100 + 1).toFixed(spread >= 900 ? 0 : 1) + ' times</b> the raw price' : Math.abs(spread).toFixed(0) + '% ' + (spread >= 0 ? 'more' : 'less') + '</b> than raw') + (p62 ? ' · <a href="#cdp-tab-grades" data-tab="grades">' + esc(p62.short) + '&nbsp;›</a>' : '') + '</div>' : '') +
       '<div class="cdp-cta"><a class="cdp-ebay" id="cdp-ebay" data-cid="' + cid + '" target="_blank" rel="sponsored nofollow noopener"></a>' +
       '<a class="cdp-auc" id="cdp-auc" data-cid="' + cid + '" data-mode="auc" target="_blank" rel="sponsored nofollow noopener">Auctions ending soon</a>' +
       '<button type="button" class="sch-track-card" data-name="' + esc(c.name) + ' #' + esc(c.num) + ' — ' + esc(d.set) + '" data-set="' + esc(d.set) + '" data-cat="pokemon" data-grade="Raw" data-price="' + (raw == null ? '' : raw) + '">★ Watch</button></div>' + nl.html + '</div></div>' +
