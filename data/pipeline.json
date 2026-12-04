@@ -7265,6 +7265,16 @@
           "gates": "audit-prices FAIL 0 / WARN 59 · audit-site FAIL 0 / WARN 3 (840) · audit-terminal --feed FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 56 (base 59/3/1)",
           "liveVerified": "06:29Z: /bowman-bangers 'Updated Dec 1, 2026 · sold marks of Nov 30' 1, 'Dec 1 board' 2, 'Rewritten Dec 1, 2026' 4; /data/x-board.json asOf 2026-11-30; /og/x/board-latest.png 99,518 B; /best-pikachu-cards 0 of the 5 old strings; calls.json v-bb-holliday-watch readDate 2026-11-30; STATE.md on main 17,525 B. Deep sweep 390+1440 (GA + eBay aborted) on both pages: 200, no sideways scroll, 0 console errors.",
           "note": "Transport: no /mnt/project; recipes, STATE and NEEDS-MO copies lifted by script from this session's own project_read tool log (BLOCKED Dec 1 (1) ruling), never typed; sizes + sha256 matched pending.md (board 23,708 B 71ee4d82…6b45f; desk 5,044 B 92f0d798…954c). Recipe output shas verified. Rollback: git revert 1b02a9b / 4ed96e9."
+        },
+        {
+          "date": "2026-12-03",
+          "commits": [
+            "b9ce1a1 control room: status reads as a numbered duty board (STATUS tag, 01/02/03 lines, tinted plate); phone header two rows with a 44 px shift switch (Control Room Designer, built Dec 2 as 69f05c8)"
+          ],
+          "by": "Ship Desk (cloud, R48 c) — mailbox item: pending-control-room",
+          "gates": "audit-prices FAIL 0 / WARN 61 · audit-site FAIL 0 / WARN 3 (840) · audit-terminal --feed FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 56 (base on origin/main f59a48e: 61/3/1 — equal)",
+          "liveVerified": "Dec 3 after push +90 s: /control-room footer 'Design updated Dec 2, 2026: the status reads as a numbered duty board, and the phone header is two tidy rows.' 1. Deep sweep /control-room 390+1440: 200, no sideways scroll (390/390, 1440/1440), CLS 0.005/0; one 401 console line is the signed-out /api/room call (sign-in gate, expected).",
+          "note": "Transport: no /mnt/project; patch lifted by script from this session's own project_read tool log, never typed; 4,100 B, sha256 e2ea8ad78687858b matched pending.md. git am -3 clean on f59a48e. Rollback: git revert b9ce1a1."
         }
       ]
     },
