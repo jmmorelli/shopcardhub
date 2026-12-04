@@ -165,7 +165,7 @@ function printBlock(slug, p, multi) {
   })();
   const hr = houseRow(c.id);
   const house = hr ? `<div class="lad-house"><span class="lh-k">Auction house</span><span class="lh-v">Latest PSA 10 sale: <b>${money(hr.price)}</b> · ${esc(hr.house)} · ${dateLong(hr.date)} <a href="${attr(hr.src)}" target="_blank" rel="nofollow noopener">source&nbsp;&#8599;</a></span><span class="lh-s">${hr.bp ? "Price with buyer's premium, as the house reports it. " : ""}One sale, not part of the eBay figures above.${hr.note ? " " + esc(hr.note.charAt(0).toUpperCase() + hr.note.slice(1)) + "." : ""}</span></div>` : "";
-  const rank = c.rank ? `<span class="lad-rank">#${c.rank} of ${c.nCards} by weight in <a href="${c.page}">${esc(c.ticker)}</a></span>` : `<span class="lad-rank">tracked outside the <a href="${c.page}">${esc(c.ticker)}</a> level</span>`;
+  const rank = c.rank ? `<span class="lad-rank">No. ${c.rank} of ${c.nCards} in the <a href="${c.page}">${esc(c.ticker)}</a> index</span>` : `<span class="lad-rank">tracked outside the <a href="${c.page}">${esc(c.ticker)}</a> level</span>`;
   const imgName = `${c.name} #${c.num} ${c.set.replace(/^Pokémon TCG /, "")}`;
   return `
         <div class="print${multi ? " print-multi" : ""}" data-card="${attr(c.id)}">
