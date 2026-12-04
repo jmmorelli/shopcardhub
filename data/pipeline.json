@@ -7302,6 +7302,17 @@
           "gates": "audit-prices FAIL 0 / WARN 54 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (base 54/3/1; tools/gate.sh GATE PASS)",
           "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-04.md",
           "note": "js/card-page.js: a PSA 10 premium of 100%+ now reads as a multiple ('A PSA 10 sells for 595 times the raw price') instead of '59359% more than raw' (same ratio as the grade grid's '× raw'; label only) · tools/build-collectors-desk.mjs + 6 regenerated desk pages (best-charizard/gengar/lugia/mewtwo/pikachu/umbreon-cards): 'No mark' → 'Too few sales' (thin-count cells) / 'Being re-read' (Price Truth hold), the card-page words; label only, no figure changed. Sweep rendered a local copy (O-127)."
+        },
+        {
+          "date": "2026-12-04",
+          "commits": [
+            "9f0a264",
+            "e7c3cd4"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48 b) — CoS desk mailbox pending-desk.patch.txt (orig f5a59e8, 7b540cc)",
+          "gates": "audit-prices FAIL 0 / WARN 54 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 · price-truth sweep RED 0 (base 54/3/1; main before this push read terminal FAIL 1)",
+          "liveVerified": "2026-12-04 ~23:5xZ: origin/main audit-terminal.mjs carries the model === \"class\" skip (1); origin/main STATE.md contains 'Dec 4 ~23:12' (1). Nothing deploys (tools/, data/pipeline.json, claude/ only).",
+          "note": "Patch bytes lifted from this session's own project_read result in the session transcript (no /mnt/project), sha256 1de8a075…0a4a00 22,497 B matches, 10 trailing spaces intact; git am -3 clean on a67a430. Regen: none listed. Clears the terminal gate FAIL (BOW25 class ticker) — the Loop's Sat 09:00 assignment of the same fix is now moot."
         }
       ]
     },
