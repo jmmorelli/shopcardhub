@@ -12,6 +12,7 @@
 // Each sentence carries that set page's own baked answer (js/plain-read.js, written by build-sector-index.mjs — the week
 // move, its "as of" date, the card count and the mover clause) with "<TK> index:" replaced by a link naming the index, and
 // that page's `.pr-ansb` eBay button with only its customid / item renamed. Nothing is computed and nothing is typed.
+// Home button label: "See <card> listings on eBay" (Q-132); the index pages keep their own label.
 // A side whose page has no baked answer, or whose answer says its week move "is being re-read" (Q-001 rule), is left out.
 //
 // Writes only between <!-- HOME-ANSWER:START --> and <!-- HOME-ANSWER:END --> in index.html (inserted once, right after
@@ -52,7 +53,9 @@ for (const s of SIDES) {
   let btn = a[2] || "";
   if (btn) {
     if (!/customid=index-answer-[a-z0-9-]+/.test(btn)) btn = "";
-    else btn = btn.replace(/customid=index-answer-[a-z0-9-]+/, `customid=${s.id}`).replace(/item:'index-answer-[a-z0-9-]+'/, `item:'${s.id}'`);
+    else btn = btn.replace(/customid=index-answer-[a-z0-9-]+/, `customid=${s.id}`).replace(/item:'index-answer-[a-z0-9-]+'/, `item:'${s.id}'`)
+      // Q-132 (O-157, Deal's one rewrite, CoS-accepted Dec 1): the link opens eBay listings, so the home label says so.
+      .replace(/>See ([^<]*) sales on eBay<\/a>$/, ">See $1 listings on eBay</a>");
   }
   lines.push(`<div class="pr-ans" data-plain="home-${s.tk}" data-pr="answer" style="margin:8px 0 2px;font-size:14px;line-height:1.45;color:var(--th,var(--text-head,inherit))"><span data-pr-t="ans">${text}</span>${btn}</div>`);
 }
