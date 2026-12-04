@@ -49,6 +49,12 @@ const r2 = (x) => (x == null ? null : Math.round(x * 100) / 100);
 const days = (d) => (Date.parse(TODAY) - Date.parse(d)) / 864e5;
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const mdy = (d) => { const p = String(d).slice(0, 10).split("-"); return `${p[1]}/${p[2]}/${p[0].slice(2)}`; };
+// O-150 (AI-Search Hunter, Dec 1 2026): every figure in the block carries its read date, and a read older than the
+// block's own 10-day fuse says so in plain words instead of promising a weekly re-read that has not happened.
+const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const md = (d) => { const p = String(d).slice(0, 10).split("-"); return `${MON3[Number(p[1]) - 1]} ${Number(p[2])}`; };
+const TTL_DAYS = 10;
+const ageDays = (d) => Math.floor((new Date(TODAY) - new Date(String(d).slice(0, 10))) / 86400000);
 const usd = (x) => "$" + Math.round(x).toLocaleString("en-US");
 const quant = (s, q) => { const i = (s.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); };
 
@@ -165,13 +171,16 @@ function bake(c, T) {
   const cid = (k) => `tiers-${COHORT.toLowerCase()}-${k}`;
   const rows = TIERS.map((t) => {
     const o = T.tiers[t];
-    const url = assertClean(ebaySearchUrl({ q: c.ebay(t), customid: cid(t), sacat: SACAT_SPORTS, av: true }));
+    // O-150 (Dec 1 2026): customid = the page slug (RULES: EPN customid joins earnings to the page), and the tap fires
+    // the site's GA4 'click' with the tier as item, so a tier tap is counted like every other eBay link on the page.
+    const slug = c.page.replace(/^\//, "");
+    const url = assertClean(ebaySearchUrl({ q: c.ebay(t), customid: slug, sacat: SACAT_SPORTS, av: true }));
     const st = o.status === "live" ? `<span class="tl-st live">Index</span>` : o.status === "board" ? `<span class="tl-st board">Board</span>` : `<span class="tl-st thin">Thin</span>`;
     const mult = o.mult ? `<b>${o.mult.toFixed(1)}×</b><small>${o.p25.toFixed(1)}–${o.p75.toFixed(1)}× middle half</small>` : `<span class="tl-na">not enough sales</span>`;
     const lvl = o.status === "live" && o.level != null ? `<b>${o.level.toFixed(2)}</b>` : `<span class="tl-na">${o.n30}/${LIVE_N30} sales to go live</span>`;
-    const px = o.medPrice ? `<span class="roi-price">${usd(o.medPrice)}</span><small>median, ${o.window}d</small>` : `<span class="tl-na">No verified sale</span>`;
+    const px = o.medPrice ? `<span class="roi-price">${usd(o.medPrice)}</span><small>median, ${o.window}d to ${md(T.asOf)}</small>` : `<span class="tl-na">No verified sale</span>`;
     const shape = o.skew != null ? `<small>skew ${o.skew.toFixed(2)} · kurt ${o.kurt.toFixed(2)}</small>` : "";
-    return `<tr><td class="tl-t">/${t}</td><td>${st}</td><td class="tl-m">${mult}${shape}</td><td>${px}</td><td class="tl-n">${o.n30} <small>30d</small> · ${o.n90} <small>90d</small></td><td>${lvl}</td><td class="act"><a class="auc" href="${url}" target="_blank" rel="sponsored nofollow noopener" data-evt="tier_click" data-tier="${t}">Shop /${t} →</a></td></tr>`;
+    return `<tr><td class="tl-t">/${t}</td><td>${st}</td><td class="tl-m">${mult}${shape}</td><td>${px}</td><td class="tl-n">${o.n30} <small>30d</small> · ${o.n90} <small>90d</small></td><td>${lvl}</td><td class="act"><a class="auc" href="${url}" target="_blank" rel="sponsored nofollow noopener" data-evt="tier_click" data-tier="${t}" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${cid(t)}',page:location.pathname})">Shop /${t} on eBay →</a></td></tr>`;
   }).join("\n");
   const top = TIERS.flatMap((t) => T.tiers[t].recent.map((r) => ({ ...r, t }))).sort((a, b) => b.p - a.p).slice(0, 5);
   const tape = top.length ? top.map((r) => `<li><b>${usd(r.p)}</b> ${esc(r.player)} ${esc(r.par)} /${r.t} <small>sold ${mdy(r.d)}</small></li>`).join("") : "<li>No numbered sale in the last 30 days.</li>";
@@ -198,7 +207,7 @@ function bake(c, T) {
 .tl-f a{color:var(--accent,#00ccf5)}
 </style>
 <section class="tl" id="tiers" data-prices-updated="${T.asOf}" data-prices-ttl="10">
-<div class="tl-eyebrow">Serial tier ladder · ${esc(c.label)}</div>
+<div class="tl-eyebrow">Serial tier ladder · ${esc(c.label)} · sales read ${md(T.asOf)}</div>
 <h2>What scarcity costs: /99 to /5</h2>
 <p>Each numbered sale is priced as a multiple of that player's own base 1st Bowman Chrome Auto sold mark, then pooled across the top ${T.players} players. A tier becomes an index at ${LIVE_N30} sales in 30 days; until then it is a board. 1-of-1 SuperFractors are left out: one copy cannot make a tier.</p>
 <div class="tl-wrap"><table>
@@ -207,7 +216,7 @@ function bake(c, T) {
 ${rows}
 </tbody></table></div>
 <ul class="tl-tape">${tape}</ul>
-<div class="tl-f">Sold comps (SportsCardsPro ungraded, dated sales) as of ${mdy(T.asOf)}, read from SportsCardsPro item pages; re-read weekly by hand (the source blocks automated reads). Multiple = median of log(sale ÷ player's base mark); middle half = 25th–75th percentile. Skew and kurtosis are of the log multiples, shown once a tier has 20+ sales. ${T.cards} parallel cards read${T.errors ? `, ${T.errors} unreadable this run` : ""}. Shop links are eBay searches (affiliate), not prices.</div>
+<div class="tl-f">Sold comps (SportsCardsPro ungraded, dated sales) as of ${mdy(T.asOf)}, read from SportsCardsPro item pages; ${ageDays(T.asOf) > TTL_DAYS ? `not re-read since ${md(T.asOf)}: the source blocks automated reads and no hand re-read has run, so every figure here is a ${md(T.asOf)} record, not today's price` : "re-read weekly by hand (the source blocks automated reads)"}. Multiple = median of log(sale ÷ player's base mark); middle half = 25th–75th percentile. Skew and kurtosis are of the log multiples, shown once a tier has 20+ sales. ${T.cards} parallel cards read${T.errors ? `, ${T.errors} unreadable this run` : ""}. Shop links are eBay searches (affiliate), not prices.</div>
 </section>
 <!-- TIERS:${COHORT}:END -->`;
 }

@@ -36,7 +36,22 @@
    "ticker": "BCB26",
    "ld": true,
    "title": "2026 Bowman Chrome 1st Auto Prices Since Release: Dated Index · BCB26",
-   "description": "Prices for every 1st Bowman Chrome Auto in 2026 Bowman Chrome (September), from dated sales of raw cards. The BCB26 index stood at {level} on {date} (100 = {base}, the release month), {since} since release, across {priced} cards.{month} One raw copy of each card came to about {cost}. Re-marked Monday and Thursday."
+   "description": "Prices for every 1st Bowman Chrome Auto in 2026 Bowman Chrome (September), from dated sales of raw cards. The BCB26 index stood at {level} on {date} (100 = {base}, the release month), {since} since release, across {priced} cards.{month} One raw copy of each card came to about {cost}. Re-marked Monday and Thursday.",
+   "sealed": {
+    "kind": "boxes",
+    "id": "hobby-box-price",
+    "src": "data/boxes.json",
+    "row": "best-hobby-boxes-2026-bowman-chrome-baseball",
+    "ticker": "BCB26",
+    "cardsName": "1st Bowman Chrome autos",
+    "productName": "2026 Bowman Chrome Baseball hobby box",
+    "eyebrow": "Hobby box",
+    "h2": "What a 2026 Bowman Chrome hobby box sells for",
+    "item": "bcb26-hobby-box-sold",
+    "button": "Shop sealed hobby boxes on eBay",
+    "ebay": "https://www.ebay.com/sch/i.html?_nkw=Sealed%20Hobby%20Box%20Bowman%20Chrome%20Baseball%202026%20-sapphire%20-draft%20-mega%20-case%20-pack%20-packs%20-jumbo%20-blaster%20-lot%20-break&amp;LH_BIN=1&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;mkevt=1&amp;campid=5339155990&amp;toolid=10001&amp;customid=bowman-chrome-2026-index",
+    "fine": "The box price is the median of dated eBay sales of single sealed hobby boxes, read the same way as our <a href=\"/best-hobby-boxes-2026\">hobby box price list</a>, which names the source. Cases, lots, breaks, packs, jumbos and damaged boxes are left out. With fewer than 5 sales in 30 days the window widens to 60 or 90 days. The release-day price and autos per box come from that page too. Card prices are this index's own marks, each a median of that card's recent dated raw sales. The button is a live eBay search (affiliate link), not a price."
+   }
   },
   "evolving-skies-index": {
    "ticker": "EVS21",
@@ -143,7 +158,33 @@
      }
     ]
    },
-   "articleModified": true
+   "articleModified": true,
+   "sealed": {
+    "id": "upc-day-night",
+    "src": "data/black-friday.json",
+    "group": "upc",
+    "productName": "30th Celebration Ultra-Premium Collection",
+    "eyebrow": "Ultra-Premium Collection",
+    "h2": "30th Celebration Ultra-Premium Collection price: Day vs Night",
+    "rows": [
+     {
+      "id": "th26-upc-night",
+      "label": "Night",
+      "sub": "Umbreon ex",
+      "item": "upc-night-sold",
+      "ebay": "https://www.ebay.com/sch/i.html?_nkw=pokemon+30th+celebration+ultra+premium+collection+night&LH_BIN=1&mkevt=1&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339155990&toolid=10001&customid=pokemon-30th-anniversary-2026"
+     },
+     {
+      "id": "th26-upc-day",
+      "label": "Day",
+      "sub": "Espeon ex",
+      "item": "upc-day-sold",
+      "ebay": "https://www.ebay.com/sch/i.html?_nkw=pokemon+30th+celebration+ultra+premium+collection+day&LH_BIN=1&mkevt=1&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339155990&toolid=10001&customid=pokemon-30th-anniversary-2026"
+     }
+    ],
+    "holds": "Each box holds 29 booster packs and 1 Classic Collection pack.",
+    "fine": "Dated eBay sold prices for single sealed boxes, from PriceCharting's completed-sales tables, eBay rows only; the median of the most recent sales counted in the last 30 days. It is the same read and the same title rules as our <a href=\"/pokemon-black-friday-2026#upc\">Pokémon sealed price page</a>: lots, Day-and-Night pairs, opened or damaged boxes are left out. The source puts most of a day's sales on one date, so a window can read as a single day. Each box holds 29 booster packs and 1 Classic Collection pack, and no other product has that pack. Launch price: ICv2, July 9, 2026. Live asks in the product tiles below are read when the page loads; an ask is not a sale. eBay links are live searches."
+   }
   }
  },
  "answer": {
@@ -383,6 +424,11 @@
    "ticker": "BCB26"
   },
   {
+   "q": "What does a 2026 Bowman Chrome Baseball hobby box sell for, per box and per auto?",
+   "answer": "sealed:bowman-chrome-2026-index",
+   "page": "/bowman-chrome-2026-index"
+  },
+  {
    "q": "What are Pokémon Base Set Shadowless cards selling for?",
    "ticker": "BSSL"
   },
@@ -393,6 +439,11 @@
   {
    "q": "Have Pokémon 30th Celebration card prices dropped?",
    "answer": "move:pokemon-30th-anniversary-2026",
+   "page": "/pokemon-30th-anniversary-2026"
+  },
+  {
+   "q": "What is the Pokémon 30th Celebration Ultra-Premium Collection (Day and Night) selling for?",
+   "answer": "sealed:pokemon-30th-anniversary-2026",
    "page": "/pokemon-30th-anniversary-2026"
   },
   {

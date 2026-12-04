@@ -31,6 +31,19 @@
 //      already a row of the page's MOVE table, and with an eBay search on its own index page. Its last cell is that exact
 //      href re-tagged customid=<page slug> (P9 pattern, chase_click). No eligible card → a plain "not in our indices" row.
 //      Its question rides in the MOVE block's FAQPage (one FAQPage per page); llms text carries no eBay URL (R45).
+//   7. opt-in per page ("sealed": {...}, P13 Dec 1 + P14 Dec 3): the <!-- AISEARCH:SEALED:START --> … END block replaces
+//      itself in place (the first wrap is by hand; after that this tool owns it, and the nightly run refreshes it).
+//      a) default (P13, O-150): a dated sold-price table for the sealed products the page sells, read from the group
+//         sealed.group of sealed.src (data/black-friday.json, the Basket seat's sealed re-read: median, n, first/last sale
+//         counted, launch price). Two plain sentences, then one row per product, highest median first; the eBay cell is
+//         the page's own existing href (sealed.rows[].ebay, customid = page slug) with the page's GA4 'click' item.
+//      b) "kind": "boxes" (P14): one sealed hobby box, read from the row sealed.row of data/boxes.json (the Basket
+//         seat's box screener read: sold median, n, window, read date, release price, autos per box). The answer says
+//         what the box sold for, what that comes to per auto, and how many cards of the page's own index (sealed.ticker,
+//         data/indices.json, same basket rule as the box screener: w ≠ 0, priced) sold for that much, with the mark
+//         date. Then one eBay button: the Basket seat's own href for that box (sealed.ebay), re-tagged customid = page
+//         slug, GA4 'click' item sealed.item. Under 5 sales the row has no price and the block says so, with no figure.
+//      No figure is typed here. llms text carries no eBay URL (R45).
 // Every number comes from data/indices.json at build time: a live mark, its date and its n. Nothing here carries
 // an eBay URL, a listing price or an ask (R45). Run it after any mark, before tools/build-llms.mjs.
 //   node tools/build-aisearch.mjs           write
@@ -541,11 +554,139 @@ function setHead(html, p) {
   return html;
 }
 
+// ---------- AISEARCH:SEALED (P13 Dec 1, P14 Dec 3) ----------
+const SEALED = {};
+const px2 = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function sealedAnswer(slug, p) {
+  const c = p.sealed;
+  const src = JSON.parse(fs.readFileSync(path.join(ROOT, c.src), 'utf8'));
+  const g = (src.groups || []).find(x => x.id === c.group);
+  if (!g) throw new Error(slug + ': sealed group ' + c.group + ' not found in ' + c.src);
+  const rows = c.rows.map(r => ({ r, x: g.products.find(q => q.id === r.id) }))
+    .filter(o => o.x && typeof o.x.price === 'number' && o.x.n >= 3 && o.x.asOf)
+    .sort((a, b) => b.x.price - a.x.price);
+  if (!rows.length) throw new Error(slug + ': no sealed row has a dated median with n >= 3');
+  const launch = g.launch && typeof g.launch.price === 'number' ? g.launch.price : null;
+  const dates = [...new Set(rows.map(o => o.x.asOf))].sort();
+  const last = dates[dates.length - 1];
+  const px = px2;
+  const mult = n => (launch ? (n / launch).toFixed(1) : null);
+  const win = x => (x.from && x.from !== x.asOf ? `${timeTag(x.from)}&ndash;${timeTag(x.asOf)}` : timeTag(x.asOf));
+  const [a, b] = rows;
+  const on = dates.length === 1 ? 'On ' + timeTag(last) : 'In the latest reads (' + dates.map(timeTag).join(' and ') + ')';
+  const onTxt = dates.length === 1 ? 'On ' + fmtDate(last) : 'In the latest reads (' + dates.map(fmtDate).join(' and ') + ')';
+  const s1 = launch ? `Both boxes launched at ${px(launch)}.` : '';
+  const s2h = b
+    ? `${on} the ${a.r.label} box sold for a median <strong>${px(a.x.price)}</strong> across ${a.x.n} eBay sales and the ${b.r.label} box for <strong>${px(b.x.price)}</strong> across ${b.x.n}${launch ? `, ${mult(a.x.price)} and ${mult(b.x.price)} times launch` : ''}.`
+    : `${on} the ${a.r.label} box sold for a median <strong>${px(a.x.price)}</strong> across ${a.x.n} eBay sales${launch ? `, ${mult(a.x.price)} times launch` : ''}.`;
+  const s2t = b
+    ? `${onTxt} the ${c.productName} (${a.r.label}) sold for a median ${px(a.x.price)} across ${a.x.n} eBay sales and the ${b.r.label} box for ${px(b.x.price)} across ${b.x.n}${launch ? `, ${mult(a.x.price)} and ${mult(b.x.price)} times launch` : ''}.`
+    : `${onTxt} the ${c.productName} (${a.r.label}) sold for a median ${px(a.x.price)} across ${a.x.n} eBay sales.`;
+  const trs = rows.map(({ r, x }) => `        <tr><td><b>${esc(r.label)}</b><small>${esc(r.sub)}${launch ? ` &middot; launch ${px(launch)}` : ''}</small></td><td class="num">${px(x.price)}</td><td>${x.n} sales<small>${win(x)}</small></td><td><a class="upc-go" href="${r.ebay}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${esc(r.item)}',page:location.pathname})">eBay &rarr;</a></td></tr>`).join('\n');
+  const block = `<!-- AISEARCH:SEALED:START — built by tools/build-aisearch.mjs from ${c.src} + data/aisearch.json (AI-Search Hunter). Do not hand-edit. -->
+<style>
+  .upc-wrap { max-width:1060px; margin:28px auto 0; padding:0 24px; }
+  .upc { background:var(--bg2); border:1px solid var(--border2); border-left:3px solid var(--gold); padding:22px 24px 18px; }
+  .upc h2 { font-family:var(--fd); font-size:clamp(22px,3.2vw,32px); font-weight:900; text-transform:uppercase; color:var(--text-head); line-height:1.08; margin:0 0 10px; }
+  .upc-k { font-family:var(--fm); font-size:10px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .upc-a { font-size:15px; line-height:1.6; color:var(--text); margin:0 0 14px; max-width:760px; }
+  .upc-t { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .upc-t th { font-family:var(--fm); font-size:10px; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-dim); text-align:left; padding:6px 8px; border-bottom:1px solid var(--border); font-weight:700; }
+  .upc-t td { padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); }
+  .upc-t td small { display:block; font-size:11px; color:var(--text-dim); margin-top:2px; }
+  .upc-t .num { font-family:var(--fd); font-size:18px; font-weight:800; color:var(--green); white-space:nowrap; }
+  .upc-go { display:inline-block; min-height:32px; line-height:32px; font-family:var(--fm); font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; white-space:nowrap; }
+  .upc-fine { font-size:11.5px; color:var(--text-dim); line-height:1.6; margin:12px 0 0; }
+  @media (max-width:720px) { .upc-wrap { padding:0 16px; } .upc { padding:18px 14px 14px; } .upc-t { font-size:12.5px; } .upc-t th, .upc-t td { padding:8px 5px; } .upc-t .num { font-size:16px; } }
+</style>
+<div class="upc-wrap" id="${esc(c.id)}">
+  <div class="upc" role="region" aria-label="${esc(c.productName)} sold prices" data-prices-updated="${last}">
+    <div class="upc-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(last)}</div>
+    <h2>${esc(c.h2)}</h2>
+    <p class="upc-a">${s1 ? s1 + ' ' : ''}${s2h}</p>
+    <table class="upc-t">
+      <thead><tr><th>Box</th><th>Sold median</th><th>Sales &middot; dated</th><th></th></tr></thead>
+      <tbody>
+${trs}
+      </tbody>
+    </table>
+    <p class="upc-fine">${c.fine}</p>
+  </div>
+</div>
+<!-- AISEARCH:SEALED:END -->`;
+  return { block, text: `${s1 ? s1 + ' ' : ''}${s2t} ${c.holds || ''}`.trim(), last };
+}
+
+// P14 (Dec 3): one hobby box from data/boxes.json, set against the page's own index (see header 7b).
+function boxAnswer(slug, p) {
+  const c = p.sealed;
+  const src = JSON.parse(fs.readFileSync(path.join(ROOT, c.src), 'utf8'));
+  const r = (src.rows || []).find(x => x.id === c.row);
+  if (!r) throw new Error(slug + ': box row ' + c.row + ' not found in ' + c.src);
+  const s = r.sold || {};
+  const ok = typeof s.median === 'number' && s.median > 0 && s.n >= 5 && s.from && s.to && s.read;
+  const msrp = r.msrp && typeof r.msrp.value === 'number' ? r.msrp.value : null;
+  const autos = r.hits && r.hits.autos > 0 ? r.hits.autos : null;
+  const ix = idx[c.ticker];
+  const bk = ix ? (ix.basket || []).filter(x => x.w !== 0 && x.price > 0) : [];
+  const mark = bk.map(x => x.asOf).filter(Boolean).sort().at(-1);
+  const top = bk.slice().sort((a, b) => b.price - a.price)[0];
+  let h = '', t = '', stamp = s.read || src.read;
+  if (ok) {
+    const ratio = msrp ? s.median / msrp : null;
+    const vs = ratio == null ? '' : ratio >= 1.05 ? `${ratio.toFixed(1)} times its ${px2(msrp)} release-day price` : ratio <= 0.95 ? `${Math.round((1 - ratio) * 100)}% under its ${px2(msrp)} release-day price` : `about its ${px2(msrp)} release-day price`;
+    h = `A sealed ${esc(c.productName)} sold for a median <strong>${px2(s.median)}</strong> on eBay across ${s.n} sales, ${timeTag(s.from)} to ${timeTag(s.to)}${vs ? ', ' + vs : ''}.`;
+    t = `A sealed ${c.productName} sold for a median ${px2(s.median)} on eBay across ${s.n} sales from ${fmtDay(s.from)} to ${fmtDate(s.to)} (read ${fmtDate(s.read)})${vs ? ', ' + vs : ''}.`;
+    if (autos && bk.length >= 10 && mark && top) {
+      const per = s.median / autos;
+      const k = bk.filter(x => x.price >= per).length;
+      const kk = k === 0 ? 'none' : String(k);
+      const nm = `${top.name} #${String(top.num).replace(/^#/, '')}`;
+      h += ` With ${autos} autos in each box, that comes to about <strong>${usd(per)}</strong> an auto. On our ${timeTag(mark)} mark, ${kk} of the ${bk.length} ${esc(c.cardsName)} in ${esc(c.ticker)} sold for a median that high${k === 0 ? '' : ' or higher'}; the priciest, ${esc(nm)}, sold for ${px2(top.price)}.`;
+      t += ` With ${autos} autos in each box, that is about ${usd(per)} an auto; on ${fmtDate(mark)}, ${kk} of the ${bk.length} ${c.cardsName} in our ${c.ticker} index sold for a median that high${k === 0 ? '' : ' or higher'} (the priciest, ${nm}, ${px2(top.price)}).`;
+      if (mark < stamp) stamp = mark;
+    }
+  } else {
+    h = `We don't have enough dated sales of the sealed ${esc(c.productName)} to print a price yet.`;
+  }
+  const block = `<!-- AISEARCH:SEALED:START — built by tools/build-aisearch.mjs from ${c.src} + data/indices.json + data/aisearch.json (AI-Search Hunter). Do not hand-edit. -->
+<style>
+  .aisb-wrap { max-width:1060px; margin:24px auto 0; padding:0 24px; }
+  .aisb { background:var(--ds-surface-1,#161617); border-radius:var(--ds-radius,18px); padding:20px 24px; font:400 15px/1.5 var(--ds-font,system-ui,sans-serif); color:var(--text,#d2d2d7); }
+  .aisb-k { font-size:12px; font-weight:600; line-height:1.33; color:var(--text-dim,#a1a1a6); margin:0 0 4px; }
+  .aisb h2 { font-size:clamp(19px,2.4vw,24px); font-weight:700; line-height:1.2; color:var(--text-head,#f5f5f7); margin:0 0 8px; text-transform:none; letter-spacing:0; }
+  .aisb-a { margin:0 0 14px; max-width:72ch; }
+  .aisb-a strong { color:var(--text-head,#f5f5f7); }
+  .aisb-go { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:980px; background:var(--accent,#00ccf5); color:#000 !important; font-size:14px; font-weight:600; white-space:nowrap; }
+  .aisb-go:hover { background:#5cdcf8; text-decoration:none; }
+  .aisb-fine { margin:12px 0 0; font-size:12px; line-height:1.5; color:var(--text-dim,#a1a1a6); }
+  @media (max-width:760px) { .aisb-wrap { padding:0 16px; } .aisb { padding:16px; } .aisb-go { width:100%; } }
+</style>
+<div class="aisb-wrap" id="${esc(c.id)}">
+  <div class="aisb" role="region" aria-label="${esc(c.productName)} sold price" data-prices-updated="${stamp}">
+    <div class="aisb-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(stamp)}</div>
+    <h2>${esc(c.h2)}</h2>
+    <p class="aisb-a">${h}</p>
+    <a class="aisb-go" href="${c.ebay}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${esc(c.item)}',page:location.pathname})">${esc(c.button)}</a>
+    <p class="aisb-fine">${c.fine}</p>
+  </div>
+</div>
+<!-- AISEARCH:SEALED:END -->`;
+  return { block, text: ok ? t : null, last: stamp };
+}
+
 const out = new Map();
 for (const [slug, p] of Object.entries(cfg.pages)) {
   const f = path.join(ROOT, slug + '.html');
   let html = fs.readFileSync(f, 'utf8');
   html = setHead(html, p);
+  if (p.sealed) {
+    const RE = /<!-- AISEARCH:SEALED:START[\s\S]*?<!-- AISEARCH:SEALED:END -->/;
+    if (!RE.test(html)) throw new Error(slug + ': sealed needs an AISEARCH:SEALED block in place (first wrap is by hand)');
+    const a = p.sealed.kind === 'boxes' ? boxAnswer(slug, p) : sealedAnswer(slug, p);
+    SEALED[slug] = a;
+    html = html.replace(RE, () => a.block);
+  }
   if (slug === 'indices') {
     const RE = /<!-- AISEARCH:ANSWER:START[\s\S]*?<!-- AISEARCH:ANSWER:END -->/;
     if (RE.test(html)) html = html.replace(RE, () => block);
@@ -608,6 +749,11 @@ for (const q of cfg.llms) {
   if (typeof q.answer === 'string' && q.answer.startsWith('move:')) {
     const a = MOVES[q.answer.slice(5)];
     if (a) llms.push(`- [${q.q}](${SITE}${q.page}): ${a.text}`);
+    continue;
+  }
+  if (typeof q.answer === 'string' && q.answer.startsWith('sealed:')) {
+    const a = SEALED[q.answer.slice(7)];
+    if (a && a.text) llms.push(`- [${q.q}](${SITE}${q.page}): ${a.text}`);
     continue;
   }
   if (typeof q.answer === 'string' && q.answer.startsWith('searched:')) {
