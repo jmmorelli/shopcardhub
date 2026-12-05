@@ -7328,6 +7328,17 @@
           "gates": "audit-prices FAIL 0 / WARN 55 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 53 · gate.sh GATE PASS vs base 55/3/1",
           "liveVerified": "2026-12-05 ~06:2xZ: 12 new sitemap card URLs 200; /world-cup-2026-soccer-cards and /indices link McDonald's, Ronaldo, Topps Holiday (2 each, desktop+drawer); /psa-grading-guide 'Bulk reopened Dec 1, 2026 at $31.99' 1, 'Plus and Max paused' 0; /best-mewtwo-cards '©1999-2000 print' 2. Playwright --deep 6 pages at 1440 + 390 (GA/eBay aborted): no horizontal overflow, 0 console errors, all photos loaded, CLS 0.",
           "note": "No /mnt/project: patch bytes lifted by script from this session's project_read results in the session transcript, never typed; sha256 5aae36b4… (38,728 B) and f04a669b… (39,607 B) match. Both git am -3 clean on c639b4c. Regen: build-coverage-cards --gstar, build-card-template --tickers=trk,gstar (14 new pages; drx123 + leafeon-lvx-99 written but held out of the sitemap for Price Truth), build-nav (855), build-collectors-desk --only mewtwo. Rollback item 2: git revert 1d1308c 3f910c7; item 1: git revert d1378a7 7395f28 3a797f4."
+        },
+        {
+          "date": "2026-12-05",
+          "commits": [
+            "a90a0c9",
+            "72b48c9"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48 c) — mailbox item 1 Control Room Designer pending-control-room.patch.txt (orig 3929464); item 2 Cupertino run 34 pending.patch.txt (orig c4ff412c)",
+          "gates": "audit-prices FAIL 0 / WARN 55 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 53 · gate.sh GATE PASS vs base 55/3/1",
+          "liveVerified": "2026-12-05 ~14:5xZ: /control-room 'Design updated Dec 5, 2026: the idea board filters are one scoreboard row.' 1; /watchlist id=\"obLead\" 1. Playwright --deep /watchlist + /control-room at 390 and 1440 (GA/eBay aborted): no horizontal overflow, CLS 0 / ≤0.005; /watchlist 0 console errors, first table row 390: 537 (before 769), 1440: 315 (before 443); /control-room 1 console line = signed-out 401 from /api/room (expected, no API change).",
+          "note": "No /mnt/project: patch bytes lifted by script from this session's project_read results in the session transcript, never typed; sha256 57f04374… (5,010 B) and 10872d4c… (10,318 B) match. Both git am -3 clean on 1e7a3ec. No regen. Rollback: git revert 72b48c9 (watchlist); git revert a90a0c9 (control room)."
         }
       ]
     },
