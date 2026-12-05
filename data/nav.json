@@ -1,5 +1,5 @@
 {
-  "_comment": "SINGLE SOURCE OF TRUTH for the site nav (desktop dropdowns + mobile accordion drawer). Edit this file, then run `node tools/build-nav.js` from the repo root to regenerate the nav region (between <!-- NAV:START --> / <!-- NAV:END -->) on every *.html page. See tools/build-nav-README.md. ITERATION 3 (Sep 29 2026, Mo: \"go\"): Indices (mega: Pokémon new · Pokémon classic · Sports, matching the home board split) / Sports (mega, guides only) / Pokémon (mega: sets · Rip's Desk best-cards (persona renamed from Gengar, Nov 2 2026) · worth-it · compare & grade — Nov 2 2026, Mo: \"don't we have more Pokémon content than this?\") / Tools & Guides (mega: trackers · research · grading & supplies) / Watchlist CTA. Iteration 2 (Jul 7): Tools + Research / Sports / Pokémon / Grading + Supplies. Panels capped at ~5 links per column (exception: Sports → Baseball carries 6 since Oct 24 2026 — the Bowman Classes ladder sits beside the Bangers board, Mo Oct 23); overflow routes to 'All →' hub anchors (allLink:true). Pages cut from dropdowns are listed in searchExtra so site search still finds them. Sports panel carries a COMC inventory footer link (money path).",
+  "_comment": "SINGLE SOURCE OF TRUTH for the site nav (desktop dropdowns + mobile accordion drawer). Edit this file, then run `node tools/build-nav.js` from the repo root to regenerate the nav region (between <!-- NAV:START --> / <!-- NAV:END -->) on every *.html page. See tools/build-nav-README.md. ITERATION 3 (Sep 29 2026, Mo: \"go\"): Indices (mega: Pokémon new · Pokémon classic · Sports, matching the home board split) / Sports (mega, guides only) / Pokémon (mega: sets · Rip's Desk best-cards (persona renamed from Gengar, Nov 2 2026) · worth-it · compare & grade — Nov 2 2026, Mo: \"don't we have more Pokémon content than this?\") / Tools & Guides (mega: trackers · research · grading & supplies) / Watchlist CTA. Iteration 2 (Jul 7): Tools + Research / Sports / Pokémon / Grading + Supplies. Panels capped at ~5 links per column (exception: Sports → Baseball carries 6 since Oct 24 2026 — the Bowman Classes ladder sits beside the Bangers board, Mo Oct 23; Baseball 6 and Pokémon → Sets & Guides 6 since Dec 5 2026, CoS desk IX-8: the three Indexing priority pages that were linked from home only); overflow routes to 'All →' hub anchors (allLink:true). Pages cut from dropdowns are listed in searchExtra so site search still finds them. Sports panel carries a COMC inventory footer link (money path).",
   "brand": {
     "href": "/",
     "html": "Shop<span>Card</span>Hub"
@@ -178,6 +178,10 @@
               "label": "Bowman Sapphire"
             },
             {
+              "href": "/topps-holiday-baseball-2026",
+              "label": "Topps Holiday Baseball"
+            },
+            {
               "href": "/research#baseball",
               "label": "All Baseball →",
               "allLink": true
@@ -260,6 +264,10 @@
               "label": "Lionel Messi"
             },
             {
+              "href": "/cristiano-ronaldo-cards",
+              "label": "Cristiano Ronaldo"
+            },
+            {
               "href": "/research#soccer",
               "label": "All Soccer →",
               "allLink": true
@@ -297,6 +305,10 @@
             {
               "href": "/pokemon-booster-box-prices",
               "label": "Booster box & ETB prices"
+            },
+            {
+              "href": "/mcdonalds-pokemon-cards-2026",
+              "label": "McDonald's Pokémon Cards 2026"
             },
             {
               "href": "/research#pokemon",
