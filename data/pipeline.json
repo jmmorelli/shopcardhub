@@ -7349,6 +7349,16 @@
           "gates": "gate.sh GATE PASS vs base origin/main 510616d · prices 0/55 · site 0/3 · terminal 0/1 · price-truth sweep RED 0 / AMBER 23 / GREEN 53",
           "liveVerified": "Guard-only change (no served file changes): the NG00 #17 PSA 9 v-verifier hold now covers ladder reads up to 2026-12-28, so the Mon Dec 7 read cannot print the ~$5,050 untitled-1st-Ed median. Live check of /data/cards/g-ng00.json (cell still held) recorded in claude/agents/price-truth/LATEST.md.",
           "note": "tools/lib/ladder-guard.mjs VERIFIER_HOLDS ng00/17/psa9 read 2026-11-30 -> 2026-12-28 (verifier confirmed Dec 4). Unit-tested: a 2026-12-07 cell of $5,050 returns held v-verifier. Rollback: git revert this commit."
+        },
+        {
+          "date": "2026-12-05",
+          "commits": [
+            "this commit (Task-key price-truth-2026-12-05, push 2 of 2)"
+          ],
+          "by": "Price Truth Desk (scheduled, cloud, R48 a) run 31 — Index Keeper queue item (3), CoS GO 2026-11-30",
+          "gates": "gate.sh GATE PASS vs base origin/main · prices 0/55 · site 0/3 · terminal 0/1 · price-truth sweep RED 0 / AMBER 23 / GREEN 53 · universe-edit self-check: every level, divisor, basket and history row unchanged · --rescope --dry BB26/BOW26/BCB26: scope matches CONFIG, no change",
+          "liveVerified": "see claude/agents/price-truth/LATEST.md (curl /bowman-1st-chrome-index Basket/Universe 162 / 172; /bowman-2026-index 64 / 75; /bowman-chrome-2026-index BASE universe 72)",
+          "note": "Bowman GAPS G63: CPA-EHO + CPA-MC removed from BB26 (77→75) and BOW26 (174→172) universes with tools/universe-edit.mjs (neither in a basket; level unchanged) + builder guard in build-sector-index.mjs bowmanConfigs (MEGA_ONLY CPA-EHO; Max Clark prior auto 2023 Draft CDA-MC). G48: the 29 verified Sep 1sts forward-added to BCB26·BASE (43→72) and BOW26·BASE (105→134); paths probed on PriceCharting (29/29 resolve). Pages re-baked with --bake (no network). Rollback: git revert this commit."
         }
       ]
     },

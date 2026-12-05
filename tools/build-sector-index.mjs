@@ -380,7 +380,12 @@ function bowmanConfigs() {
   // [sportscardinvestor.com "2023 Bowman Chrome Prospects 1st BCP-111"; monmouthcards.com BCP-111 listing], so 2026 Bowman
   // BCP-83 carries no 1st logo and is not a 1st Bowman Chrome (base) card. Applied offline by --rescope (sub-line aware).
   for (const n of ["Josue De Paula"]) prior.base.add(norm(n));
-  const may = { auto: (name, num) => !isSepAuto(name) && !prior.auto.has(norm(name)), base: (name, num) => bcpNum(num) <= 150 && !prior.base.has(norm(name)) };
+  // Dec 5 2026 (Price Truth, Bowman KB GAPS G63; removed from BB26/BOW26 by tools/universe-edit.mjs the same day): Max Clark's
+  // 1st Bowman auto is 2023 Bowman Draft CDA-MC (BOW23), so 2026 CPA-MC is a returning auto. CPA-EHO is the only Mega-Box-only
+  // code among the 59 Sep Mega prospect autos (Holliday's 1st auto is May CPA-EH), a later card that shares the auto console.
+  for (const n of ["Max Clark"]) prior.auto.add(norm(n));
+  const MEGA_ONLY = new Set(["CPA-EHO"]);
+  const may = { auto: (name, num) => !MEGA_ONLY.has(String(num).toUpperCase()) && !isSepAuto(name) && !prior.auto.has(norm(name)), base: (name, num) => bcpNum(num) <= 150 && !prior.base.has(norm(name)) };
   const sept = { auto: (name, num) => isSepAuto(name) && sepFirstAuto(name), base: (name, num) => bcpNum(num) > 150 && sepFirstBase(name) };
   const common = {
     cat: "baseball", imgSub: "1ST BOWMAN", sacat: SACAT_SPORTS,
