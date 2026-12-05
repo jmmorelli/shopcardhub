@@ -157,7 +157,11 @@ export const VERIFIER_HOLDS = [
   // NG00 (Neo Genesis unlimited) Typhlosion #17 PSA 9 $4,042.07 on 3 sales (read Nov 30 2026): PriceCharting unlimited PSA 9
   // $1,967.55 (1st Edition PSA 9 $5,611.59), last sale $2,125 Nov 25 — the median most likely carries 1st Edition slabs
   // (verifier Dec 1 2026). It also yardsticked a /deals row "$4,500 · 10% under $5,000".
-  { tk: "ng00", key: "17", grade: "psa9", read: "2026-11-30", why: "v-verifier", note: "Price Truth Dec 1 2026: PC unl PSA 9 $1,967.55, 1st Ed $5,611.59, last $2,125" },
+  // Extended to the Dec 28 read (Price Truth Dec 5 2026, verifier Dec 4): of 14 PSA 9 rows in 365 days only three are titled
+  // Unlimited (two Swirl copies $3,904.50 / $4,042.07, one $1,000); the $5,000-$7,500 rows name no edition and sit with the
+  // 1st Ed PSA 9 sales ($6,600-$10,100); plain rows run $870-$2,125; PC Grade 9 $1,492.64 Dec 4. A Dec 7 90-day read would print
+  // ~$5,050 (~$3,560 even without Swirl), so no title filter fixes it — the general fix is the b-pc9 band (Mo's calls (l)).
+  { tk: "ng00", key: "17", grade: "psa9", read: "2026-12-28", why: "v-verifier", note: "Price Truth Dec 5 2026: PC unl PSA 9 $1,492.64 Dec 4; titled-Unlimited PSA 9 sales $1,000-$4,042 (Swirl); untitled $5-7.5k rows are 1st Ed" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];
