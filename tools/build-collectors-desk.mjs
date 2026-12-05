@@ -47,7 +47,7 @@ function phrase(q, g, ed, tk) {
   if (TT[tk]) return (g === "raw" ? q + RAW_NOT_TT : g === "psa9" ? q + ' psa 9 -"psa 10"' : g === "psa10" ? q + " psa 10" : q + TAG_Q_TT) + x;
   if (ed === "1st") return (g === "raw" ? q + RAW_NOT : g === "psa9" ? q + ' psa 9 -"psa 10"' + FIRST_NOT : g === "psa10" ? q + " psa 10" + FIRST_NOT : q + TAG_Q + FIRST_NOT) + x;
   if (ed === "shadowless") return (g === "raw" ? q + RAW_NOT : g === "psa9" ? q + ' psa 9 -"psa 10"' : g === "psa10" ? q + " psa 10" : q + TAG_Q) + " -1st" + x;
-  if (g === "raw") return q + RAW_NOT + (ed ? " -1st -shadowless" : "") + x;
+  if (g === "raw") return q + RAW_NOT + (ed ? UNL_NOT : "") + x;
   const b = (ed ? q.replace(/\bunlimited\b/i, "").replace(/\s+/g, " ").trim() + UNL_NOT : q) + x;
   if (g === "psa9") return b + ' psa 9 -"psa 10"';
   if (g === "psa10") return b + " psa 10";
