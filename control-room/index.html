@@ -159,8 +159,20 @@ h2{font-family:var(--display);font-weight:500;font-size:18px;margin:0;text-wrap:
 .ib-score .pk-bar i.n{background:var(--accent);opacity:.6}
 .ib-score .ib-sum{font-size:13px;color:var(--muted)}
 .ib-score .ib-sum b{color:var(--ink);font-family:var(--mono);font-weight:600}
-.ib-score .chip .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:0;background:var(--muted)}
-.ib-score .chip .dot.ok{background:var(--good)} .ib-score .chip .dot.warn{background:var(--warn)} .ib-score .chip .dot.bad{background:var(--bad)} .ib-score .chip .dot.open{background:var(--accent)}
+/* Dec 5: the filter chips are one scoreboard row of equal cells. Big count, short label, a top edge in the ruling's colour. One row on a phone too. */
+#board-chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
+#board-chips .chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:58px;padding:6px 10px 7px;border:0;border-left:1px solid var(--line);border-top:3px solid var(--muted);border-radius:0;background:transparent;color:var(--ink);text-align:left}
+#board-chips .chip:first-child{border-left:0}
+#board-chips .chip .n{order:-1;margin:0;font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.1;opacity:1;font-variant-numeric:tabular-nums}
+#board-chips .chip .lb{font-size:11.5px;line-height:1.15;color:var(--muted);overflow-wrap:anywhere}
+#board-chips .chip.k-all{border-top-color:var(--ink)} #board-chips .chip.k-ok{border-top-color:var(--good)} #board-chips .chip.k-warn{border-top-color:var(--warn)} #board-chips .chip.k-bad{border-top-color:var(--bad)}
+#board-chips .chip.k-open{border-top-color:var(--accent);border-top-style:dashed}
+#board-chips .chip.k-ok .n{color:var(--good)} #board-chips .chip.k-warn .n{color:var(--warn)} #board-chips .chip.k-bad .n{color:var(--bad)} #board-chips .chip.k-open .n{color:var(--accent)}
+#board-chips .chip:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#board-chips .chip[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+#board-chips .chip[aria-pressed="true"] .lb{color:var(--ink);font-weight:600}
+#board-chips .chip:focus-visible{outline-offset:-3px}
+@media (max-width:520px){#board-chips .chip{padding:6px 7px 7px}#board-chips .chip .n{font-size:18px}#board-chips .chip .lb{font-size:10.5px}}
 #board .item{border-left:3px solid var(--line)}
 #board .item.r-ok{border-left-color:var(--good)} #board .item.r-warn{border-left-color:var(--warn)} #board .item.r-bad{border-left-color:var(--bad)}
 #board .item.r-open{border-left-color:var(--accent);border-left-style:dashed}
@@ -887,7 +899,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Dec 2, 2026: the status reads as a numbered duty board, and the phone header is two tidy rows.</span>
+    <span id="design">Design updated Dec 5, 2026: the idea board filters are one scoreboard row.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
@@ -1748,9 +1760,8 @@ details.fold>summary{min-height:44px}
     var ch=$("board-chips");clear(ch);
     [["all",null,"All"]].concat(KINDS).forEach(function(k){
       var n=k[0]==="all"?list.length:tally[k[0]];if(!n)return;
-      var b=el("button","chip");b.type="button";b.setAttribute("aria-pressed",String(boardFilter===k[0]));
-      if(k[0]!=="all"){var dt=el("span","dot "+k[0]);dt.setAttribute("aria-hidden","true");b.appendChild(dt)}
-      b.appendChild(document.createTextNode(k[2]));b.appendChild(el("span","n",String(n)));
+      var b=el("button","chip k-"+k[0]);b.type="button";b.setAttribute("aria-pressed",String(boardFilter===k[0]));
+      b.appendChild(el("span","lb",k[2]));b.appendChild(el("span","n",String(n)));
       b.addEventListener("click",function(){boardFilter=k[0];boardAll=false;renderIdeas(state||{})});ch.appendChild(b);
     });
     $("board-score").hidden=list.length<2;
