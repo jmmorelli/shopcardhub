@@ -7313,6 +7313,21 @@
           "gates": "audit-prices FAIL 0 / WARN 54 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 · price-truth sweep RED 0 (base 54/3/1; main before this push read terminal FAIL 1)",
           "liveVerified": "2026-12-04 ~23:5xZ: origin/main audit-terminal.mjs carries the model === \"class\" skip (1); origin/main STATE.md contains 'Dec 4 ~23:12' (1). Nothing deploys (tools/, data/pipeline.json, claude/ only).",
           "note": "Patch bytes lifted from this session's own project_read result in the session transcript (no /mnt/project), sha256 1de8a075…0a4a00 22,497 B matches, 10 trailing spaces intact; git am -3 clean on a67a430. Regen: none listed. Clears the terminal gate FAIL (BOW25 class ticker) — the Loop's Sat 09:00 assignment of the same fix is now moot."
+        },
+        {
+          "date": "2026-12-05",
+          "commits": [
+            "3a797f4",
+            "d1378a7",
+            "7395f28",
+            "3f910c7",
+            "d09e727",
+            "1d1308c"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48 c) — mailbox item 1 Coverage Builder pending.patch.txt (orig 3cdef61, 99d700a) + regen; item 2 CoS desk pending-desk.patch.txt (orig 5be48d5, 8bd8389) + regen",
+          "gates": "audit-prices FAIL 0 / WARN 55 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 · price-truth sweep RED 0 / AMBER 23 / GREEN 53 · gate.sh GATE PASS vs base 55/3/1",
+          "liveVerified": "2026-12-05 ~00:5xZ: 12 new sitemap card URLs 200; /world-cup-2026-soccer-cards and /indices link McDonald's, Ronaldo, Topps Holiday (2 each, desktop+drawer); /psa-grading-guide 'Bulk reopened Dec 1, 2026 at $31.99' 1, 'Plus and Max paused' 0; /best-mewtwo-cards '©1999-2000 print' 2. Playwright --deep 6 pages at 1440 + 390 (GA/eBay aborted): no horizontal overflow, 0 console errors, all photos loaded, CLS 0.",
+          "note": "No /mnt/project: patch bytes lifted by script from this session's project_read results in the session transcript, never typed; sha256 5aae36b4… (38,728 B) and f04a669b… (39,607 B) match. Both git am -3 clean on c639b4c. Regen: build-coverage-cards --gstar, build-card-template --tickers=trk,gstar (14 new pages; drx123 + leafeon-lvx-99 written but held out of the sitemap for Price Truth), build-nav (855), build-collectors-desk --only mewtwo. Rollback item 2: git revert 1d1308c 3f910c7; item 1: git revert d1378a7 7395f28 3a797f4."
         }
       ]
     },
