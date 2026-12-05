@@ -413,8 +413,6 @@
     /* onboarding checklist — shown only in demo / empty state */
     .onboard { display:none; background:var(--bg2); border:1px solid var(--border2); border-left:3px solid var(--gold); padding:10px 14px 10px; margin-bottom:12px; }
     .onboard.show { display:block; animation:vcard-in .3s ease both; }
-    .ob-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
-    .ob-title { font-family:var(--fm); font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold); }
     .ob-link { background:none; border:none; color:var(--text-dim); font-family:var(--fm); font-size:10px; letter-spacing:1px; text-transform:uppercase; cursor:pointer; padding:2px 0; border-bottom:1px dotted var(--text-dim); }
     .ob-link:hover { color:var(--text-head); border-color:var(--text-head); }
     .ob-steps { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
@@ -487,9 +485,6 @@
       .vault-toolbar .tb-add, .vault-toolbar .tb-sheet { display:block; flex:1; padding:12px 8px; font-size:13px; white-space:nowrap; }
       /* onboarding: one row of three numbered chips */
       .onboard { padding:8px 10px 8px; margin-bottom:8px; }
-      .ob-head { flex-wrap:nowrap; margin-bottom:6px; gap:8px; }
-      .ob-title { font-size:9px; letter-spacing:1.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .ob-link { flex:none; font-size:9px; }
       .ob-steps { grid-template-columns:repeat(3,1fr); gap:5px; }
       .ob-step { flex-direction:column; align-items:center; text-align:center; gap:4px; padding:6px 4px; }
       .ob-n { width:18px; height:18px; font-size:9px; }
@@ -669,10 +664,13 @@
     html body .vview { border:0; border-radius:980px; background:var(--ds-surface-3); padding:2px; }
     html body .vview button { font:600 13px/1.2 var(--ds-font); letter-spacing:0; text-transform:none; color:var(--text-dim); border-radius:980px; padding:8px 14px; }
     html body .vview button.active { background:#48484a; color:var(--text-head); }
-    html body .onboard { border:0; background:var(--ds-surface-1); border-radius:18px; padding:20px 24px 24px; margin:0 0 24px; }
-    html body .ob-head { margin-bottom:16px; }
-    html body .ob-title { font:600 17px/1.3 var(--ds-font); font-size:17px !important; letter-spacing:0; text-transform:none; color:var(--text-head); }
-    html body .ob-link { font:400 14px/1.43 var(--ds-font); font-size:14px !important; letter-spacing:0; text-transform:none; color:var(--accent); border:0; padding:0; }
+    /* Run 34 (P25): the list comes first. The demo/empty state is one quiet line above the table; the steps follow the list. */
+    html body .ob-lead { margin:0 0 12px; font:400 14px/1.43 var(--ds-font); font-size:14px !important; color:var(--text-dim); }
+    html body .ob-lead[hidden] { display:none; }
+    html body .ob-lead #obTitle { font-size:14px !important; }
+    html body .onboard { border:0; background:var(--ds-surface-1); border-radius:18px; padding:24px; margin:24px 0 0; }
+    html body .ob-link { position:relative; font:400 14px/1.43 var(--ds-font); font-size:14px !important; letter-spacing:0; text-transform:none; color:var(--accent); border:0; padding:0; margin:0; background:none; }
+    html body .ob-link::after { content:''; position:absolute; inset:-12px -8px; }
     html body .ob-link:hover { color:var(--accent); text-decoration:underline; }
     html body .ob-steps { gap:16px; }
     html body .ob-step { border:0; background:var(--ds-surface-2); border-radius:12px; padding:16px; gap:12px; transition:background-color .2s var(--ds-ease); }
@@ -707,9 +705,7 @@
       html body .vault-toolbar { gap:8px; margin:16px 0 12px; }
       html body .vault-toolbar .vtab { padding:8px 10px; }
       html body .vault-toolbar .tb-add, html body .vault-toolbar .tb-sheet { padding:12px 8px; font-size:14px; }
-      html body .onboard { padding:16px; border-radius:12px; margin-bottom:16px; }
-      html body .ob-head { margin-bottom:12px; }
-      html body .ob-title { font-size:14px !important; }
+      html body .onboard { padding:16px; border-radius:12px; margin:16px 0 0; }
       html body .ob-steps { grid-template-columns:1fr; gap:8px; }
       html body .ob-step { flex-direction:row; align-items:center; text-align:left; padding:12px 16px; gap:12px; }
       html body .ob-step b { font-size:14px; line-height:1.3; }
@@ -1461,10 +1457,6 @@
         <button type="button" class="mode-btn" id="modeBtn" onclick="toggleMode()" title="Show the full toolset: portfolios, imports, analytics, columns">Advanced view</button>
       </div>
     </div>
-    <!-- SIGNUP:START — the watchlist's way home (Sep 26 2026, Mo approved: optional email, no account; the address is all we keep — the list itself stays on the device, the email links back to it). Rendered by /js/signup.js. -->
-    <div class="sch-signup" id="email" data-signup="watchlist" data-variant="watchlist" style="padding:0; margin:12px 0 0; scroll-margin-top:80px;"></div>
-    <script src="/js/signup.js?v=3" defer></script>
-    <!-- SIGNUP:END -->
 
     <!-- PORTFOLIO HEADER (own tab) — name ▾ menu, value, 5D change, meta, tiles, warnings: renderPf() -->
     <div class="pf-head" id="pfHead" hidden></div>
@@ -1521,12 +1513,15 @@
       <button class="btn tb-sheet" id="sheetBtn" onclick="openSheet()" aria-haspopup="dialog">Sort &amp; columns ▾</button>
     </div>
 
-    <!-- Onboarding checklist — replaces the old yellow Demo banner; visible only while the vault is demo or empty -->
+    <!-- The demo/empty state line, right above the list (Cupertino run 34, P25); shown and hidden with #onboard by renderOnboard() -->
+    <p class="ob-lead" id="obLead" hidden><span id="obTitle">Demo cards — here's how a watchlist fills up</span> <button class="ob-link" id="obFresh" onclick="clearDemo()">Start fresh</button></p>
+    <div class="vlist" id="vlist"></div>
+
+    <!-- "This portfolio on the tape" + Distribution (own tab): templated sentences from the numbers, no model -->
+    <div class="pf-tape" id="pfTape" hidden></div>
+
+    <!-- Onboarding steps — visible only while the vault is demo or empty; they follow the list (Cupertino run 34, P25: the list comes first) -->
     <div id="onboard" class="onboard">
-      <div class="ob-head">
-        <span class="ob-title" id="obTitle">Demo cards — here's how a watchlist fills up</span>
-        <button class="ob-link" id="obFresh" onclick="clearDemo()">Start fresh</button>
-      </div>
       <ol class="ob-steps">
         <li class="ob-step" id="ob1" onclick="location.href='/indices'"><span class="ob-n"><span>1</span></span><div><b>Open a set index</b><small>every card in the set, priced from sold comps</small></div></li>
         <li class="ob-step" id="ob2" onclick="location.href='/indices'"><span class="ob-n"><span>2</span></span><div><b>★ the cards you’re chasing</b><small>they land here with the weekly mark and live listings</small></div></li>
@@ -1534,10 +1529,10 @@
       </ol>
     </div>
 
-    <div class="vlist" id="vlist"></div>
-
-    <!-- "This portfolio on the tape" + Distribution (own tab): templated sentences from the numbers, no model -->
-    <div class="pf-tape" id="pfTape" hidden></div>
+    <!-- SIGNUP:START — the watchlist's way home (Sep 26 2026, Mo approved: optional email, no account; the address is all we keep — the list itself stays on the device, the email links back to it). Rendered by /js/signup.js. -->
+    <div class="sch-signup" id="email" data-signup="watchlist" data-variant="watchlist" style="padding:0; margin:12px 0 0; scroll-margin-top:80px;"></div>
+    <script src="/js/signup.js?v=3" defer></script>
+    <!-- SIGNUP:END -->
 
     <details class="vault-how" id="vaultHow">
       <summary>How the watchlist works</summary>
@@ -2116,6 +2111,7 @@ function renderOnboard() {
   const ob = document.getElementById('onboard');
   const show = state.demo || !state.cards.length;
   ob.classList.toggle('show', show);
+  document.getElementById('obLead').hidden = !show;
   if (!show) return;
   const real = !state.demo && state.cards.length > 0;
   let imported = real && state.cards.some(c => c.comc);
