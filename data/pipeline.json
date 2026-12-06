@@ -7359,6 +7359,17 @@
           "gates": "gate.sh GATE PASS vs base origin/main · prices 0/55 · site 0/3 · terminal 0/1 · price-truth sweep RED 0 / AMBER 23 / GREEN 53 · universe-edit self-check: every level, divisor, basket and history row unchanged · --rescope --dry BB26/BOW26/BCB26: scope matches CONFIG, no change",
           "liveVerified": "see claude/agents/price-truth/LATEST.md (curl /bowman-1st-chrome-index Basket/Universe 162 / 172; /bowman-2026-index 64 / 75; /bowman-chrome-2026-index BASE universe 72)",
           "note": "Bowman GAPS G63: CPA-EHO + CPA-MC removed from BB26 (77→75) and BOW26 (174→172) universes with tools/universe-edit.mjs (neither in a basket; level unchanged) + builder guard in build-sector-index.mjs bowmanConfigs (MEGA_ONLY CPA-EHO; Max Clark prior auto 2023 Draft CDA-MC). G48: the 29 verified Sep 1sts forward-added to BCB26·BASE (43→72) and BOW26·BASE (105→134); paths probed on PriceCharting (29/29 resolve). Pages re-baked with --bake (no network). Rollback: git revert this commit."
+        },
+        {
+          "date": "2026-12-06",
+          "commits": [
+            "1f1102e",
+            "186ca32"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48 a) — mailbox: Control Room Designer Dec 6 + Cupertino run 35",
+          "gates": "gate.sh GATE PASS vs base origin/main · prices 0/55 · site 0/3 · terminal 0/1 · price-truth sweep RED 0 / AMBER 23 / GREEN 53 (= base)",
+          "liveVerified": "2026-12-06: /control-room Dec 6 design line 1 · /css/site-fixes.css '0c+. The index middle' 1 · /bowman-chrome-2026-index at 390: chase panel border-left 0, link 'Listings on eBay →' cyan text. Deep sweep 390+1440 (GA/eBay aborted): no overflow, CLS 0, small taps = base (1/3), control-room only the signed-out 401",
+          "note": "1f1102e (orig bef6331): /control-room Waiting on Mo items as numbered tickets with age stamp. 186ca32 (orig 823a9329): P47 index middle on the 36 set-index pages (site-fixes §0c+). Patches lifted from project_read by script, sha256 a207cef1…/0cb823c9… ✓. Rollback: git revert 186ca32 · git revert 1f1102e."
         }
       ]
     },
