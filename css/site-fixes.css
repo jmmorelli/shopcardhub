@@ -112,6 +112,51 @@ html body .lnav~* .pr p{font-size:16px;line-height:1.45;}
 html body .lnav~* .pr .pr-sub{font-size:12px;}
 html body .lnav~* details.pr-how>summary{padding:12px 20px;}
 }
+/* 0c+. The index middle (run 35, P47): sub-index, chase, buy-mode chips, table caption, Show all. Spec: DESIGN-SYSTEM.md. */
+html body .lnav~* :is(.sidx-subidx,.chase){margin-top:24px;padding:24px;border:0;border-radius:var(--ds-radius);background:var(--ds-surface-1);font:400 14px/1.43 var(--ds-font);color:var(--text);}
+html body .lnav~* .sidx-subidx{gap:8px 16px;align-items:baseline;}
+html body .lnav~* .sidx-subidx-k{flex:1 1 100%;font:600 21px/1.2 var(--ds-font);font-size:21px !important;letter-spacing:0;text-transform:none;color:var(--text-head);}
+html body .lnav~* .sidx-subidx-k b{display:block;margin-bottom:4px;font:600 12px/1.33 var(--ds-font);font-size:12px !important;letter-spacing:0;color:var(--text-dim);}
+html body .lnav~* .sidx-subidx-lv{font:600 28px/1 var(--ds-font);letter-spacing:-.02em;color:var(--text-head);}
+html body .lnav~* .sidx-subidx-w{font-weight:600;}
+html body .lnav~* .sidx-subidx-sp{order:1;align-self:center;}
+html body .lnav~* .sidx-subidx-cards{order:2;flex:1 1 100%;gap:4px 24px;}
+html body .lnav~* .sidx-subidx-cards i{padding:0;border:0;border-radius:0;background:none;color:var(--text-dim);}
+html body .lnav~* .sidx-subidx-cards i b{margin-left:4px;font-weight:600;color:var(--text-head);}
+html body .lnav~* .sidx-subidx-n{order:3;max-width:75ch;font:400 12px/1.5 var(--ds-font);font-size:12px !important;color:var(--text-dim);}
+html body .lnav~* .chase .ck{margin-bottom:16px;font:600 21px/1.24 var(--ds-font);font-size:21px !important;letter-spacing:0;text-transform:none;color:var(--text-dim);text-wrap:balance;}
+html body .lnav~* .chase .ck b{font-size:inherit !important;font-weight:600;letter-spacing:0;color:var(--text-head);}
+html body .lnav~* .chase .cg{gap:16px;}
+html body .lnav~* .chase a.cc{column-gap:16px;row-gap:4px;padding:16px;border:0;border-radius:12px;background:var(--ds-surface-2);transition:background var(--ds-dur-ui) var(--ds-ease);}
+html body .lnav~* .chase a.cc:hover{background:var(--ds-surface-3);text-decoration:none;}
+html body .lnav~* .chase .ci{border-radius:4px;}
+html body .lnav~* .chase .cn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;text-wrap:balance;font:600 17px/1.24 var(--ds-font);color:var(--text-head);}
+html body .lnav~* .chase .cn small{margin-left:6px;font:400 12px/1 var(--ds-font);letter-spacing:0;color:var(--text-dim);}
+html body .lnav~* .chase .cp{font:400 12px/1.33 var(--ds-font);color:var(--text-dim);}
+html body .lnav~* .chase .cp b{margin-right:8px;font:600 21px/1.2 var(--ds-font);letter-spacing:-.01em;color:var(--text-head);}
+html body .lnav~* .chase .cp small{font-size:12px;color:var(--text-dim);}
+html body .lnav~* .chase .cgo{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 16px;border-radius:980px;background:var(--accent);color:#000;font:600 14px/1 var(--ds-font);font-size:14px !important;letter-spacing:0;text-transform:none;transition:background var(--ds-dur-ui) var(--ds-ease),transform .1s;}
+html body .lnav~* .chase a.cc:hover .cgo{background:#5cdcf8;}
+html body .lnav~* .chase a.cc:active .cgo{transform:scale(.98);}
+html body .lnav~* .chase .cf{max-width:75ch;margin-top:16px;font:400 12px/1.5 var(--ds-font);font-size:12px !important;color:var(--text-dim);}
+html body .lnav~* .glk-bar{gap:8px;margin-top:32px;font:400 12px/1.33 var(--ds-font);color:var(--text-dim);}
+html body .lnav~* .glk-bar .glk-k{margin-right:8px;font-size:12px !important;letter-spacing:0;text-transform:none;}
+html body .lnav~* .glk-bar button{min-height:40px;padding:0 16px;border:0;border-radius:980px;background:none;color:var(--text-dim);font:400 14px/1 var(--ds-font);letter-spacing:0;text-transform:none;transition:background var(--ds-dur-ui) var(--ds-ease),color var(--ds-dur-ui) var(--ds-ease);}
+html body .lnav~* .glk-bar button:hover{background:var(--ds-surface-1);color:var(--text-head);}
+html body .lnav~* .glk-bar button[aria-pressed="true"]{background:var(--ds-surface-3);color:var(--text-head);font-weight:600;}
+html body .lnav~* .glk-bar .glk-n{margin-left:8px;font-size:12px;}
+html body .lnav~* .sidx-cap{margin:24px 0 8px;font:400 12px/1.33 var(--ds-font);font-size:12px !important;letter-spacing:0;text-transform:none;color:var(--text-dim);}
+html body .lnav~* .sidx-more>summary{min-height:44px;margin:16px 0 8px;padding:0 20px;border:0;border-radius:980px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);background:none;color:var(--text-head);font:600 17px/1 var(--ds-font);letter-spacing:0;text-transform:none;transition:background var(--ds-dur-ui) var(--ds-ease);}
+html body .lnav~* .sidx-more>summary:hover{background:rgba(255,255,255,.08);color:var(--text-head);}
+@media (max-width:734px){html body .lnav~* :is(.sidx-subidx,.chase){margin-top:16px;padding:20px;}
+html body .lnav~* :is(.sidx-subidx-k,.chase .ck){font-size:17px !important;}
+html body .lnav~* .chase .cg{gap:12px;}
+html body .lnav~* .chase .cgo{min-height:0;margin-top:4px;padding:0;background:none;color:var(--accent);}
+html body .lnav~* .chase a.cc:hover .cgo{background:none;}
+html body .lnav~* .glk-bar{margin-top:24px;}
+html body .lnav~* .glk-bar .glk-k{flex:1 1 100%;}
+html body .lnav~* .glk-bar button{padding:0 12px;}
+}
 /* 0d. Card-page template (run 7). Markup: js/card-page.js. Fills stay to the Nov 13 G2 read. */
 html body .cdp section{padding:0;border-top:0;animation:none}
 html body .cdp section.cdp-panel{padding-top:14px}
