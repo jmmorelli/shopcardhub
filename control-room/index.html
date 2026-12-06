@@ -26,7 +26,7 @@ window.crShift={sync:sync,set:function(v){r.setAttribute("data-theme",v);try{loc
   color-scheme:dark;
   --bg:#0b0e19; --bg2:#0f1322; --panel:#151a2b; --ink:#eceef6; --muted:#9ca4bf; --line:#262c43;
   --accent:#e6b85c; --accent-soft:#3a2f17; --term:#10141f; --glow:rgba(230,184,92,.12); --grid:rgba(236,238,246,.035);
-  --good:#5fcf97; --good-soft:#173326; --warn:#f0b35a; --warn-soft:#3a2a10; --bad:#ff8c84; --bad-soft:#40201e;
+  --need:#6aa8ff; --good:#5fcf97; --good-soft:#173326; --warn:#f0b35a; --warn-soft:#3a2a10; --bad:#ff8c84; --bad-soft:#40201e;
   --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.35);
   --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -38,13 +38,13 @@ window.crShift={sync:sync,set:function(v){r.setAttribute("data-theme",v);try{loc
   :root:not([data-theme="dark"]){color-scheme:light;
   --bg:#f3f0e8; --bg2:#ebe6da; --panel:#fbf9f4; --ink:#1a1f33; --muted:#5b6380; --line:#d8d1c0;
   --accent:#8d6210; --accent-soft:#f2e3bf; --glow:rgba(176,124,26,.14); --grid:rgba(26,31,51,.045);
-  --good:#1c7a4b; --good-soft:#dcefe3; --warn:#8f5a00; --warn-soft:#f6e6c8; --bad:#b2392f; --bad-soft:#f7dedb;
+  --need:#2f62b8; --good:#1c7a4b; --good-soft:#dcefe3; --warn:#8f5a00; --warn-soft:#f6e6c8; --bad:#b2392f; --bad-soft:#f7dedb;
   --term:#f6f3ec; --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 18px rgba(60,48,20,.08);}
 }
 :root[data-theme="light"]{color-scheme:light;
   --bg:#f3f0e8; --bg2:#ebe6da; --panel:#fbf9f4; --ink:#1a1f33; --muted:#5b6380; --line:#d8d1c0;
   --accent:#8d6210; --accent-soft:#f2e3bf; --glow:rgba(176,124,26,.14); --grid:rgba(26,31,51,.045);
-  --good:#1c7a4b; --good-soft:#dcefe3; --warn:#8f5a00; --warn-soft:#f6e6c8; --bad:#b2392f; --bad-soft:#f7dedb;
+  --need:#2f62b8; --good:#1c7a4b; --good-soft:#dcefe3; --warn:#8f5a00; --warn-soft:#f6e6c8; --bad:#b2392f; --bad-soft:#f7dedb;
   --term:#f6f3ec; --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 18px rgba(60,48,20,.08);}
 :root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box}
@@ -668,6 +668,24 @@ details.fold>summary{min-height:44px}
   .headr .shift-sw #shift-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .headr .shift-sw svg{width:18px;height:18px}
 }
+/* Waiting on Mo (Dec 6): each open item is a numbered ticket. Gold edge = a decision, blue edge = only you can do it
+   (the same colours as the orbs over Mo's desk on the floor). The age stamp turns amber after 3 days and red after 7.
+   On a phone the note box is full width and the buttons sit under it as one even row. */
+#desk{counter-reset:tk}
+#desk .item{border-left:4px solid var(--accent);padding-left:14px}
+#desk .item.k-need{border-left-color:var(--need)}
+#desk .item.k-need .kind{color:var(--need)}
+#desk .item.answered{border-left-color:var(--good)}
+#desk .item:not(.answered){counter-increment:tk}
+#desk .item:not(.answered) .kind::before{content:"No. " counter(tk,decimal-leading-zero);display:inline-block;margin-right:9px;padding:1px 6px;border-radius:4px;border:1px solid currentColor;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#desk .item .since{align-self:flex-start;padding:2px 9px;border-radius:999px;border:1px solid var(--line);line-height:1.4}
+#desk .item .since.s1{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+#desk .item .since.s2{color:var(--bad);background:var(--bad-soft);border-color:transparent;font-weight:600}
+@media (max-width:600px){
+  #desk .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #desk .act input{grid-column:1/-1}
+  #desk .act .btn:only-of-type{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -899,7 +917,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Dec 5, 2026: the idea board filters are one scoreboard row.</span>
+    <span id="design">Design updated Dec 6, 2026: Waiting on Mo items are numbered tickets with an age stamp.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
@@ -1657,6 +1675,11 @@ details.fold>summary{min-height:44px}
     i.addEventListener("input",function(){drafts[id]=i.value});
     return i;
   }
+  /* age stamp for a waiting item: plain under 4 days, amber up to 7, red after; answered items stay plain */
+  function sinceTag(v,done){
+    var dd=days(v),w=dd==null?"":dd===0?" · today":dd===1?" · 1 day":" · "+dd+" days";
+    return el("span","since"+(done||dd==null?"":dd>7?" s2":dd>3?" s1":""),"since "+fday(v)+w);
+  }
   function renderDesk(s){
     var desk=$("desk"),keep=document.activeElement&&document.activeElement.tagName==="INPUT"&&desk.contains(document.activeElement);
     if(keep&&!busy)return; /* don't redraw under the cursor while Mo is typing a note */
@@ -1666,12 +1689,12 @@ details.fold>summary{min-height:44px}
     var live={},open=0;
     asks.forEach(function(a){
       var id=String(a.id),d=obj(decisions[id]),label=String(a.title||a.text);live[id]=1;
-      var it=el("div","item"+(d?" answered":""));
+      var it=el("div","item k-ask"+(d?" answered":""));
       var kd=el("div","kind","Decision");if(!d&&isNewItem(id)){var nt=el("span","newtag","New");nt.title="New since you last looked";kd.appendChild(nt)}it.appendChild(kd);
       it.appendChild(el("div","q",label));
       if(a.detail)it.appendChild(el("div","d",a.detail));
       if(a.recommend){var r=el("div","rec");r.appendChild(el("b",null,"Chief recommends: "));r.appendChild(document.createTextNode(a.recommend));it.appendChild(r)}
-      if(a.since){var dd=days(a.since);it.appendChild(el("span","since","since "+fday(a.since)+(dd!=null?" · "+dd+" days":"")))}
+      if(a.since)it.appendChild(sinceTag(a.since,!!d))
       if(d){it.appendChild(answerLine(id,d,true,label))}
       else{
         open++;
@@ -1684,10 +1707,10 @@ details.fold>summary{min-height:44px}
     });
     needs.forEach(function(n){
       var id=String(n.id||hashId(n.text)),d=obj(decisions[id]),label=String(n.text);live[id]=1;
-      var it=el("div","item"+(d?" answered":""));
+      var it=el("div","item k-need"+(d?" answered":""));
       var kd=el("div","kind","Only you can do this");if(!d&&isNewItem(id)){var nt=el("span","newtag","New");nt.title="New since you last looked";kd.appendChild(nt)}it.appendChild(kd);
       it.appendChild(el("div","d",n.text));
-      if(n.since){var dd=days(n.since);it.appendChild(el("span","since","since "+fday(n.since)+(dd!=null?" · "+dd+" days":"")))}
+      if(n.since)it.appendChild(sinceTag(n.since,!!d))
       if(d){it.appendChild(answerLine(id,d,true,label))}
       else{
         open++;
