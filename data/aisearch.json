@@ -50,16 +50,32 @@
     "item": "bcb26-hobby-box-sold",
     "button": "Shop sealed hobby boxes on eBay",
     "ebay": "https://www.ebay.com/sch/i.html?_nkw=Sealed%20Hobby%20Box%20Bowman%20Chrome%20Baseball%202026%20-sapphire%20-draft%20-mega%20-case%20-pack%20-packs%20-jumbo%20-blaster%20-lot%20-break&amp;LH_BIN=1&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;mkevt=1&amp;campid=5339155990&amp;toolid=10001&amp;customid=bowman-chrome-2026-index",
-    "fine": "The box price is the median of dated eBay sales of single sealed hobby boxes, read the same way as our <a href=\"/best-hobby-boxes-2026\">hobby box price list</a>, which names the source. Cases, lots, breaks, packs, jumbos and damaged boxes are left out. With fewer than 5 sales in 30 days the window widens to 60 or 90 days. The release-day price and autos per box come from that page too. Card prices are this index's own marks, each a median of that card's recent dated raw sales. The button is a live eBay search (affiliate link), not a price."
+    "fine": "The box price is the median of dated eBay sales of single sealed hobby boxes, read the same way as our <a href=\"/best-hobby-boxes-2026\">hobby box price list</a>, which names the source. Cases, lots, breaks, packs, jumbos and damaged boxes are left out. With fewer than 5 sales in 30 days the window widens to 60 or 90 days. The release-day price and autos per box come from that page too. Card prices are this index's own marks, each a median of that card's recent dated raw sales. The button is a live eBay search (affiliate link), not a price.",
+    "more": "The 2026 draft class gets its 1st Bowman Chrome autos in 2026 Bowman Draft. Our <a href=\"/bowman-draft-2026\">2026 Bowman Draft page</a> has the release date and what last year's top 10 picks' autos sell for."
    }
   },
   "evolving-skies-index": {
    "ticker": "EVS21",
    "ld": true,
-   "title": "Evolving Skies Card Prices, Umbreon VMAX #215 Included: Dated Sold Prices · EVS21",
+   "title": "Evolving Skies Card and Booster Box Prices, Umbreon VMAX #215 Included: Dated Sold Prices · EVS21",
    "description": "{card} Pokémon Evolving Skies card prices from dated sales of raw singles, Umbreon VMAX #215 (Moonbreon) included. The EVS21 index stood at {level} on {date} (100 = {base}), {since} since then, across {priced} cards. One raw copy of each card came to about {cost}. Every card is listed with its price and date.",
    "card": "umbreon-vmax-215",
-   "cardEbay": true
+   "cardEbay": true,
+   "sealed": {
+    "kind": "box",
+    "id": "booster-box-price",
+    "src": "data/sealed-prices.json",
+    "group": "booster-box",
+    "product": "evs21-box",
+    "ticker": "EVS21",
+    "productName": "Evolving Skies Booster Box",
+    "eyebrow": "Booster box",
+    "h2": "What an Evolving Skies booster box sells for",
+    "item": "evs21-booster-box-sold",
+    "button": "Shop sealed Evolving Skies booster boxes on eBay",
+    "ebay": "https://www.ebay.com/sch/i.html?_nkw=pokemon%20evolving%20skies%20booster%20box%20-etb%20-bundle%20-tin%20-case%20-japanese%20-korean%20-thai%20-lot%20-single%20-half%20-mystery%20-empty%20-opened&amp;_sacat=183456&amp;LH_BIN=1&amp;mkevt=1&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339155990&amp;toolid=10001&amp;customid=evolving-skies-index",
+    "fine": "The box price is the median of dated eBay sales of single sealed English booster boxes, read the same way as our <a href=\"/pokemon-booster-box-prices\">Pokémon booster box price list</a>, which names the source. Cases, lots, half boxes, opened or empty boxes and other languages are left out. The card price is this index's own mark, the median of that card's recent dated raw sales. The button is a live eBay search (affiliate link), not a price."
+   }
   },
   "prismatic-evolutions-index": {
    "ticker": "PRIS25",
@@ -183,7 +199,7 @@
      }
     ],
     "holds": "Each box holds 29 booster packs and 1 Classic Collection pack.",
-    "fine": "Dated eBay sold prices for single sealed boxes, from PriceCharting's completed-sales tables, eBay rows only; the median of the most recent sales counted in the last 30 days. It is the same read and the same title rules as our <a href=\"/pokemon-black-friday-2026#upc\">Pokémon sealed price page</a>: lots, Day-and-Night pairs, opened or damaged boxes are left out. The source puts most of a day's sales on one date, so a window can read as a single day. Each box holds 29 booster packs and 1 Classic Collection pack, and no other product has that pack. Launch price: ICv2, July 9, 2026. Live asks in the product tiles below are read when the page loads; an ask is not a sale. eBay links are live searches."
+    "fine": "Dated eBay sold prices for single sealed boxes: the median of the most recent sales counted in the last 30 days. It is the same read and the same title rules as our <a href=\"/pokemon-black-friday-2026#upc\">Pokémon sealed price page</a>, which names the source: lots, Day-and-Night pairs, opened or damaged boxes are left out. The source puts most of a day's sales on one date, so a window can read as a single day. Each box holds 29 booster packs and 1 Classic Collection pack, and no other product has that pack. Launch price: ICv2, July 9, 2026. Live asks in the product tiles below are read when the page loads; an ask is not a sale. eBay links are live searches."
    }
   }
  },
@@ -445,6 +461,11 @@
    "q": "What is the Pokémon 30th Celebration Ultra-Premium Collection (Day and Night) selling for?",
    "answer": "sealed:pokemon-30th-anniversary-2026",
    "page": "/pokemon-30th-anniversary-2026"
+  },
+  {
+   "q": "What does a sealed Evolving Skies booster box sell for, per box and per pack?",
+   "answer": "sealed:evolving-skies-index",
+   "page": "/evolving-skies-index"
   },
   {
    "q": "What do cards of eBay's most-searched Pokémon of 2026 sell for?",

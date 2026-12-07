@@ -43,6 +43,13 @@
 //         data/indices.json, same basket rule as the box screener: w ≠ 0, priced) sold for that much, with the mark
 //         date. Then one eBay button: the Basket seat's own href for that box (sealed.ebay), re-tagged customid = page
 //         slug, GA4 'click' item sealed.item. Under 5 sales the row has no price and the block says so, with no figure.
+//      c) "kind": "box" (P15, Dec 6): one sealed Pokémon box, read from product sealed.product of group sealed.group in
+//         sealed.src (data/sealed-prices.json, the Basket seat's booster box read: median, n, first/last sale counted,
+//         packs per box from the group). The answer says what the box sold for, what that is per pack, and what the
+//         priciest raw card of the page's own index (sealed.ticker, w ≠ 0, priced, not carried) sold for on its mark,
+//         with the mark date. One eBay button: the Basket seat's own href for that box (sealed.ebay), re-tagged
+//         customid = page slug, GA4 'click' item sealed.item. Under 5 sales the block prints no figure.
+//      b/c take an optional sealed.more: one plain HTML line under the button (an inbound house link, O-143), no figures.
 //      No figure is typed here. llms text carries no eBay URL (R45).
 // Every number comes from data/indices.json at build time: a live mark, its date and its n. Nothing here carries
 // an eBay URL, a listing price or an ask (R45). Run it after any mark, before tools/build-llms.mjs.
@@ -660,14 +667,75 @@ function boxAnswer(slug, p) {
   .aisb-go { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:980px; background:var(--accent,#00ccf5); color:#000 !important; font-size:14px; font-weight:600; white-space:nowrap; }
   .aisb-go:hover { background:#5cdcf8; text-decoration:none; }
   .aisb-fine { margin:12px 0 0; font-size:12px; line-height:1.5; color:var(--text-dim,#a1a1a6); }
-  @media (max-width:760px) { .aisb-wrap { padding:0 16px; } .aisb { padding:16px; } .aisb-go { width:100%; } }
+${c.more ? '  .aisb-more { margin:14px 0 0; font-size:14px; line-height:1.5; }\n' : ''}  @media (max-width:760px) { .aisb-wrap { padding:0 16px; } .aisb { padding:16px; } .aisb-go { width:100%; } }
 </style>
 <div class="aisb-wrap" id="${esc(c.id)}">
   <div class="aisb" role="region" aria-label="${esc(c.productName)} sold price" data-prices-updated="${stamp}">
     <div class="aisb-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(stamp)}</div>
     <h2>${esc(c.h2)}</h2>
     <p class="aisb-a">${h}</p>
-    <a class="aisb-go" href="${c.ebay}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${esc(c.item)}',page:location.pathname})">${esc(c.button)}</a>
+    <a class="aisb-go" href="${c.ebay}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${esc(c.item)}',page:location.pathname})">${esc(c.button)}</a>${c.more ? `
+    <p class="aisb-more">${c.more}</p>` : ''}
+    <p class="aisb-fine">${c.fine}</p>
+  </div>
+</div>
+<!-- AISEARCH:SEALED:END -->`;
+  return { block, text: ok ? t : null, last: stamp };
+}
+
+// P15 (Dec 6): one sealed Pokémon box from a groups file (data/sealed-prices.json), set against the page's own index (header 7c).
+function oneBoxAnswer(slug, p) {
+  const c = p.sealed;
+  const src = JSON.parse(fs.readFileSync(path.join(ROOT, c.src), 'utf8'));
+  const g = (src.groups || []).find(x => x.id === c.group);
+  if (!g) throw new Error(slug + ': sealed group ' + c.group + ' not found in ' + c.src);
+  const x = (g.products || []).find(q => q.id === c.product);
+  if (!x) throw new Error(slug + ': sealed product ' + c.product + ' not found in ' + c.src);
+  const ok = typeof x.price === 'number' && x.price > 0 && x.n >= 5 && x.asOf;
+  const packs = typeof g.packs === 'number' && g.packs > 0 ? g.packs : null;
+  const ix = idx[c.ticker];
+  const bk = ix ? (ix.basket || []).filter(b => b.w !== 0 && b.price > 0 && !b.carried) : [];
+  const top = bk.slice().sort((a, b) => b.price - a.price)[0];
+  const mark = top && top.asOf;
+  let h = '', t = '', stamp = typeof src.read === 'string' ? src.read : x.asOf;
+  if (ok) {
+    const win = x.from && x.from !== x.asOf;
+    h = `A sealed ${esc(c.productName)} sold for a median <strong>${usd2(x.price)}</strong> on eBay across ${x.n} sales${win ? `, ${timeTag(x.from)} to ${timeTag(x.asOf)}` : ` on ${timeTag(x.asOf)}`}.`;
+    t = `A sealed ${c.productName} sold for a median ${usd2(x.price)} on eBay across ${x.n} sales${win ? ` from ${fmtDay(x.from)} to ${fmtDate(x.asOf)}` : ` on ${fmtDate(x.asOf)}`}${typeof src.read === 'string' ? ` (read ${fmtDate(src.read)})` : ''}.`;
+    if (packs) {
+      h += ` With ${packs} packs in the box, that is about <strong>${px2(x.price / packs)}</strong> a pack.`;
+      t += ` With ${packs} packs in the box, that is about ${px2(x.price / packs)} a pack.`;
+    }
+    if (top && mark && bk.length >= 10) {
+      const nm = `${top.name} #${String(top.num).replace(/^#/, '')}`;
+      const cmp = x.price > top.price ? 'one sealed box sold for more than one raw copy of that card' : x.price < top.price ? 'one raw copy of that card sold for more than a sealed box' : 'a sealed box and one raw copy of that card sold for the same';
+      h += ` On our ${timeTag(mark)} mark, the priciest raw card in ${esc(c.ticker)}, ${esc(nm)}, sold for ${usd2(top.price)}, so ${cmp}.`;
+      t += ` On ${fmtDate(mark)}, the priciest raw card in our ${c.ticker} index, ${nm}, sold for ${usd2(top.price)}, so ${cmp}.`;
+      if (mark < stamp) stamp = mark;
+    }
+  } else {
+    h = `We don't have enough dated sales of the sealed ${esc(c.productName)} to print a price yet.`;
+  }
+  const block = `<!-- AISEARCH:SEALED:START — built by tools/build-aisearch.mjs from ${c.src} + data/indices.json + data/aisearch.json (AI-Search Hunter). Do not hand-edit. -->
+<style>
+  .aisb-wrap { max-width:1060px; margin:24px auto 0; padding:0 24px; }
+  .aisb { background:var(--ds-surface-1,#161617); border-radius:var(--ds-radius,18px); padding:20px 24px; font:400 15px/1.5 var(--ds-font,system-ui,sans-serif); color:var(--text,#d2d2d7); }
+  .aisb-k { font-size:12px; font-weight:600; line-height:1.33; color:var(--text-dim,#a1a1a6); margin:0 0 4px; }
+  .aisb h2 { font-size:clamp(19px,2.4vw,24px); font-weight:700; line-height:1.2; color:var(--text-head,#f5f5f7); margin:0 0 8px; text-transform:none; letter-spacing:0; }
+  .aisb-a { margin:0 0 14px; max-width:72ch; }
+  .aisb-a strong { color:var(--text-head,#f5f5f7); }
+  .aisb-go { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:980px; background:var(--accent,#00ccf5); color:#000 !important; font-size:14px; font-weight:600; white-space:nowrap; }
+  .aisb-go:hover { background:#5cdcf8; text-decoration:none; }
+  .aisb-fine { margin:12px 0 0; font-size:12px; line-height:1.5; color:var(--text-dim,#a1a1a6); }
+${c.more ? '  .aisb-more { margin:14px 0 0; font-size:14px; line-height:1.5; }\n' : ''}  @media (max-width:760px) { .aisb-wrap { padding:0 16px; } .aisb { padding:16px; } .aisb-go { width:100%; white-space:normal; text-align:center; } }
+</style>
+<div class="aisb-wrap" id="${esc(c.id)}">
+  <div class="aisb" role="region" aria-label="${esc(c.productName)} sold price" data-prices-updated="${stamp}">
+    <div class="aisb-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(stamp)}</div>
+    <h2>${esc(c.h2)}</h2>
+    <p class="aisb-a">${h}</p>
+    <a class="aisb-go" href="${c.ebay}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${esc(c.item)}',page:location.pathname})">${esc(c.button)}</a>${c.more ? `
+    <p class="aisb-more">${c.more}</p>` : ''}
     <p class="aisb-fine">${c.fine}</p>
   </div>
 </div>
@@ -683,7 +751,7 @@ for (const [slug, p] of Object.entries(cfg.pages)) {
   if (p.sealed) {
     const RE = /<!-- AISEARCH:SEALED:START[\s\S]*?<!-- AISEARCH:SEALED:END -->/;
     if (!RE.test(html)) throw new Error(slug + ': sealed needs an AISEARCH:SEALED block in place (first wrap is by hand)');
-    const a = p.sealed.kind === 'boxes' ? boxAnswer(slug, p) : sealedAnswer(slug, p);
+    const a = p.sealed.kind === 'boxes' ? boxAnswer(slug, p) : p.sealed.kind === 'box' ? oneBoxAnswer(slug, p) : sealedAnswer(slug, p);
     SEALED[slug] = a;
     html = html.replace(RE, () => a.block);
   }
