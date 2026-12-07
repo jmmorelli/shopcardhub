@@ -872,7 +872,8 @@ function block(x, c, opt = {}) {
     // cents, so a $1.36 mark never reads "$1". Display only: levels and marks unchanged.
     const carriedAll = sx.kind === "screened" ? (sx.basket || []).filter((b) => b.carried).length : 0;
     const restsTxt = !thin && sw != null && carriedAll && sl && typeof sl.priced === "number" ? ` <small>on ${sl.priced} priced · ${carriedAll} carried</small>` : "";
-    const rowPx = (b) => `<b>${money(b.price, b.price < 10 ? 2 : 0)}</b>${b.carried ? ` <small>carried since ${esc(mdy(b.lastSale || b.asOf))}</small>` : ""}`;
+    // Q-147 · IW F5 (Dec 7 2026): a Price Truth held row prints "re-read" on sub-index / ex lines too, as the table does (l.795/799).
+    const rowPx = (b) => b.ptHold ? `<span class="dim" title="raw mark under review (Price Truth); not narrated as a price">re-read</span>` : `<b>${money(b.price, b.price < 10 ? 2 : 0)}</b>${b.carried ? ` <small>carried since ${esc(mdy(b.lastSale || b.asOf))}</small>` : ""}`;
     const cards = sx.kind === "screened" ? sx.basket.slice().sort((a, b) => b.price - a.price) : sx.kind === "ex" ? x.basket.filter((b) => typeof b.price === "number" && b.w !== 0 && !sx.nums.includes(String(b.num))).sort((a, b) => b.price - a.price) : x.basket.filter((b) => sx.nums.includes(String(b.num)));
     const shown = sx.kind === "screened" || sx.kind === "ex" ? cards.slice(0, 3) : cards;
     // P75 (Price Truth, Nov 15 2026): the EX blurb stored at launch (uncap-indices / ensureEx) carries the excluded card's weight
