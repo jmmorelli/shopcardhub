@@ -157,6 +157,13 @@ html body .lnav~* .glk-bar{margin-top:24px;}
 html body .lnav~* .glk-bar .glk-k{flex:1 1 100%;}
 html body .lnav~* .glk-bar button{padding:0 12px;}
 }
+/* 0c++. The index hero (run 36, P46): the number, then one plain line and one text link. Spec: DESIGN-SYSTEM.md. */
+html body .lnav~* :is(.eyebrow,.sidx-eyebrow){text-indent:-.32em;}html body .lnav~* :is(.eyebrow,.sidx-eyebrow)::first-letter{font-size:0;}
+html body .lnav~* .sidx-tk{color:var(--text-dim);}
+html body .lnav~* .pr-ans{max-width:75ch;margin:16px 0 4px !important;font:400 14px/1.43 var(--ds-font) !important;color:var(--text-dim) !important;}
+html body .lnav~* .pr-ans a.pr-ansb{display:block !important;width:fit-content;min-height:44px !important;margin:0 !important;padding:10px 0 !important;text-wrap:balance;border-radius:0 !important;background:none !important;color:var(--accent) !important;font:400 17px/24px var(--ds-font) !important;letter-spacing:0 !important;text-transform:none !important;text-decoration:none;}
+html body .lnav~* .pr-ans a.pr-ansb::after{content:"\00a0\203A";}
+html body .lnav~* .pr-ans a.pr-ansb:hover{text-decoration:underline;}
 /* 0d. Card-page template (run 7). Markup: js/card-page.js. Fills stay to the Nov 13 G2 read. */
 html body .cdp section{padding:0;border-top:0;animation:none}
 html body .cdp section.cdp-panel{padding-top:14px}
