@@ -924,6 +924,7 @@ function block(x, c, opt = {}) {
   ${parts ? parts.read : ""}
   ${quoteLine(x, c, h)}
   <!-- SIDX:BUY -->
+  <!-- SIDX:AISEARCH -->
   <!-- SIDX:FOLLOW -->
   ${parts ? parts.tiles : ""}
   ${PRINTS[x.ticker] ? `<p class="sidx-sib">Same set, other prints — each its own index: ${PRINTS[x.ticker].filter((t) => t !== x.ticker && CONFIG[t]).map((t) => `<a href="${CONFIG[t].page}">${t} · ${esc(PRINT_LBL[t])}</a>`).join(" · ")}</p>` : ""}
@@ -1117,6 +1118,14 @@ function bake(x, c) {
   const folM = h1 ? html.match(FOL_RE) : null;
   body = body.replace("<!-- SIDX:FOLLOW -->", folM ? folM[0] : "");
   if (folM) html = html.replace(FOL_RE, "");
+  // Q-144 (Build Loop, Dec 7 2026; Night Crew BACKLOG SIDX-AISEARCH-SLOT, AI-Search P14): the dated hobby-box sold answer (an
+  // AISEARCH:SEALED block owned and rewritten in place by tools/build-aisearch.mjs) sat under the index block, ~4,275 px down
+  // at 390. Same move as the two above: cut from wherever it sits and pasted at the SIDX:AISEARCH slot, under the plain read and
+  // the buy strip, above the Follow box. Pages without the block are untouched.
+  const AIQ_RE = /<!-- AISEARCH:SEALED:START[\s\S]*?<!-- AISEARCH:SEALED:END -->/;
+  const aiqM = h1 ? html.match(AIQ_RE) : null;
+  body = body.replace("<!-- SIDX:AISEARCH -->", () => (aiqM ? aiqM[0] : ""));   // function form: the block carries a literal "$"
+  if (aiqM) html = html.replace(AIQ_RE, "");
   // Q-051 (Build Loop, Nov 26 2026; BET-20261126-1): the AI-arrival strip (an AISTRIP block owned and rewritten in place by
   // tools/build-ai-strip.mjs; empty for every visitor who is not an AI arrival) goes right under the title, at the SIDX:AISTRIP
   // slot. Same move as the two above. Pages without the block are untouched.
