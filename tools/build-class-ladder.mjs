@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // build-class-ladder.mjs — /bowman-classes, the Bowman Class Ladder (Mo, Oct 23 2026: one page covering the 1st Bowman Chrome
-// Auto classes 2009–2025, BOW26 referenced as the last row).
+// Auto classes 2010–2025, BOW26 referenced as the last row).
 //
 // Always regenerated, in full, from data/indices.json (the BOWyy class tickers tools/build-sector-index.mjs --ticker BOWyy
 // --mark writes) plus data/classes/BOWyy-universe.json for the names of classes that have not been read yet. Nothing on the
@@ -27,7 +27,7 @@ const CHECK = args.includes("--check"), SITEMAP = args.includes("--sitemap");
 const TODAY = process.env.SIDX_TODAY || new Date().toISOString().slice(0, 10);
 const SITE = "https://www.shopcardhub.com";
 const SLUG = CLASS_PAGE.slice(1), FILE = path.join(ROOT, SLUG + ".html");
-const TITLE = "Bowman 1st Auto Classes, 2009–2026";
+const TITLE = "Bowman 1st Auto Classes, 2010–2026";
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const mdy = (d) => { const p = String(d || "").slice(0, 10).split("-"); return p.length === 3 ? `${p[1]}/${p[2]}/${p[0].slice(2)}` : "—"; };
@@ -140,8 +140,8 @@ function b26Row() {
 // ---------------- page ----------------
 const nLive = live.length, nFiles = classes.length;
 const desc = nLive
-  ? `Every 1st Bowman Chrome Auto class since 2009 as its own price-weighted index: ${nLive} live, class value, median auto, hit rate at $20 and $100, skew, and a level that starts at 100 on its first live mark. Dated sold comps only.`
-  : `The 1st Bowman Chrome Auto classes 2009–2025, each to become its own price-weighted index from dated sold comps: class value, median auto, hit rate at $20 and $100, skew. No class has cleared its marks yet; ${nFiles} universe file${nFiles === 1 ? "" : "s"} on hand.`;
+  ? `Every 1st Bowman Chrome Auto class since 2010 as its own price-weighted index: ${nLive} live, class value, median auto, hit rate at $20 and $100, skew, and a level that starts at 100 on its first live mark. Dated sold comps only.`
+  : `The 1st Bowman Chrome Auto classes 2010–2025, each to become its own price-weighted index from dated sold comps: class value, median auto, hit rate at $20 and $100, skew. No class has cleared its marks yet; ${nFiles} universe file${nFiles === 1 ? "" : "s"} on hand.`;
 const empty = `<div class="cl-empty"><b>No class has cleared its marks yet.</b> ${nFiles} class universe file${nFiles === 1 ? "" : "s"} on hand${read.length ? `, ${read.length} read at least once` : ""}. A class goes live, at 100.00 on that day, only when its universe is complete and each of its 20 priciest autos carries a fresh 90-day sold mark — until then it shows no prices. BOW26, the 2026 cohort, is live on <a href="/bowman-1st-chrome-index">its own page</a>.</div>`;
 const chartHtml = nLive ? chart() : empty;
 const tbody = classes.map((c) => c.live ? liveRow(c) : preRow(c)).join("\n") + b26Row();
