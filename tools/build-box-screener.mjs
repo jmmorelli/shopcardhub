@@ -177,6 +177,7 @@ function fillNote(x) {
 
 // ---------- columns ----------
 // show: "dp" = default on desktop and phone, "d" = desktop only, "" = via "More columns"
+// data-l on a cell = its column's label: the phone list (≤ 600 px) prints it over the value (Cupertino run 37, P38)
 const COLS = [
   { k: "box", label: "Box", show: "dp", dir: "asc", sticky: true },
   { k: "sport", label: "Sport", show: "", dir: "asc" },
@@ -359,7 +360,7 @@ details.bx-how[open]>summary::after{content:' \\2212';}
 </style>`;
 
 const thead = `<thead><tr>${COLS.map((c) => `<th class="${cls(c)}" data-c="${c.k}"${c.nosort ? "" : ` aria-sort="${c.k === "sold" ? "ascending" : "none"}"`} scope="col">${c.nosort ? `<span class="bx-th">${esc(c.label)}</span>` : `<button type="button">${esc(c.label)}</button>`}</th>`).join("")}</tr></thead>`;
-const tbody = `<tbody>\n${order.map((i) => { const x = rows[i]; return `<tr data-id="${esc(x.r.id)}">${COLS.map((c) => `<td class="${cls(c)}" data-c="${c.k}">${cellHTML(c, x)}</td>`).join("")}</tr>`; }).join("\n")}\n</tbody>`;
+const tbody = `<tbody>\n${order.map((i) => { const x = rows[i]; return `<tr data-id="${esc(x.r.id)}">${COLS.map((c) => `<td class="${cls(c)}" data-c="${c.k}"${c.k === "box" || c.k === "buy" ? "" : ` data-l="${esc(c.label)}"`}>${cellHTML(c, x)}</td>`).join("")}</tr>`; }).join("\n")}\n</tbody>`;
 
 const metricLabel = boxes.profiles.metrics;
 const covLine = (p) => { const c = coverage[p.id]; return `Every figure on file for ${c.onFile} of ${rows.length}; ${c.qualify} qualify.`; };
