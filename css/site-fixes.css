@@ -979,3 +979,7 @@ html body .cdp .cdp-n2r b{white-space:nowrap;text-align:right;font-size:14px}
 html body .cdp .cdp-n2r .hd,html body .cdp .cdp-n2r .none{margin:0;padding:8px 12px;font-size:13px;color:var(--text, inherit)}
 html body .cdp .cdp-n2k{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--text, inherit)}
 html body .cdp .cdp-n2k button{min-height:44px;padding:8px 14px;border-radius:980px;border:1px solid var(--accent, currentColor);background:transparent;color:var(--accent, inherit);font:600 14px/1.2 var(--ds-font, inherit);cursor:pointer;margin-right:6px}
+
+/* Site Sweep 2026-12-08: on a 390 phone the three auction cells on host-less card pages (build-card-pages.mjs)
+   cut their labels to "HAMMERS · …" and "MEDIAN LA…". Let the label wrap instead of truncating. */
+@media (max-width:600px){html body .cp-hammers .cp-cell .l{white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:1px;line-height:1.3}}

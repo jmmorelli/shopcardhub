@@ -7530,6 +7530,16 @@
           "gates": "prices 0/57 (base 57) · site 0/3 (base 3) · terminal 0/1 (base 1) · sweep RED 0 / AMBER 24 / GREEN 108; build-box-screener regen no-op",
           "liveVerified": "2026-12-08 +90s: /best-hobby-boxes-2026 'The phone list: one tile per box' 1, data-l=\"Sold median\" 12; /control-room design line Dec 8 present. Playwright 390/1440 (GA + ebay.com aborted): BHB scrollWidth 390/1440, CLS 0, first eBay link y 100–268, hidden rows shown 0, console errors 0; control-room 401 = login gate (expected)",
           "note": "Control Room: Site room loading dock (one parcel per built-not-live fix). BHB phone screener as one tile per box (P38). Rollback: git revert 5e61a77 / cc01b68."
+        },
+        {
+          "date": "2026-12-08",
+          "commits": [
+            "this commit (Task-key: site-sweep, 2026-12-08)"
+          ],
+          "by": "Site Sweep (scheduled, cloud, R48 a; Authority: Mo 2026-09-27)",
+          "gates": "audit-prices FAIL 0 / WARN 57 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (base 57/3/1; tools/gate.sh GATE PASS)",
+          "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-08.md",
+          "note": "Retired name 'the Vault' → 'your watchlist' where it labels the /watchlist link: home tile 'Open the Vault ›' → 'Open your watchlist ›' (index.html skeleton line outside the HOME:* blocks + its source tools/lib/home-v2.mjs; home-v2.html re-derived by build-home-v2.mjs, which also caught it up to index.html), /how-prices-work guide card, and the build-card-pages.mjs related-link label (23 host-less card pages pick it up at their next Monday bake). css/site-fixes.css: auction-cell labels on host-less card pages wrap on phones instead of cutting to 'HAMMERS · …' / 'MEDIAN LA…'. No figure changed. Sweep rendered a local copy (O-127)."
         }
       ]
     },

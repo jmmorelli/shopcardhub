@@ -357,7 +357,7 @@ function renderCard(c) {
   if (!f.isTcg) related.push(["The board", "2026 Bowman Bangers", "/bowman-bangers"]);
   related.push(["All tickers", "Set Indices", "/indices"]);
   related.push(["Methodology", "How our prices work", "/how-prices-work"]);
-  related.push(["Your list", "Open the Vault", "/watchlist"]);
+  related.push(["Your list", "Open your watchlist", "/watchlist"]);
   const relHtml = related.slice(0, 6).map(([t, n, h]) => `<a href="${attr(h)}"><div class="rt">${esc(t)}</div><div class="rn">${esc(n)}</div></a>`).join("\n        ");
   const photo = f.img
     ? `<a class="cp-photo" id="cp-photo" href="${attr(f.ebaySearch)}" target="_blank" rel="noopener sponsored" aria-label="${attr(c.label)} on eBay"><img id="cp-img" src="${attr(f.img.url)}" alt="${attr(c.label)}" loading="eager"><span class="sch-ebay-tag" aria-hidden="true">eBay</span></a>`

@@ -369,7 +369,7 @@ export function skeleton(carry) {
   <section class="h2-tile" aria-labelledby="h2-wlh">
     <div class="q"><h2 id="h2-wlh">Your watchlist</h2><small>stays on your device</small></div>
     <ul id="h2-wl"></ul>
-    <div class="q" style="margin:8px 0 0;"><a class="all" style="margin-left:auto" href="/watchlist">Open the Vault ›</a></div>
+    <div class="q" style="margin:8px 0 0;"><a class="all" style="margin-left:auto" href="/watchlist">Open your watchlist ›</a></div>
   </section>
   </div>
 
