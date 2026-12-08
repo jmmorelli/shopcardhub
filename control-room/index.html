@@ -782,6 +782,7 @@ details.fold>summary{min-height:44px}
       <span><i style="background:#c98f2b"></i>crate: an open order on its way to a team</span>
       <span><i style="background:#eadfbd"></i>scroll: a report coming back to the Chief</span>
       <span><i style="background:#e6b85c;border-radius:50%"></i>orb: waiting on you</span>
+      <span><i style="background:#e9d9b0"></i>parcel on the Site dock: a fix built, not live yet</span>
       <span>lit desk: reported today or yesterday</span>
       <span>! late or down</span>
     </div>
@@ -939,7 +940,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Dec 7, 2026: the idea box is a dispatch slip with a fill line and a sent stamp.</span>
+    <span id="design">Design updated Dec 8, 2026: the Site room has a loading dock where built fixes wait to go live.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
@@ -1187,7 +1188,22 @@ details.fold>summary{min-height:44px}
       /* each room's own gear, moved only by its own numbers */
       var mv=tm.metric&&tm.metric.value!=null?String(tm.metric.value):"",ml=tm.metric&&tm.metric.label?String(tm.metric.label):"";
       if(id==="growth"||id==="intel"){var a0=id==="growth"?1.3:1.8;wallText(ctx,TEAM[id].n,o,"L",3.4,WALLH-7,tc,12);if(ml)wallText(ctx,ml.toLowerCase().slice(0,18),o,"R",a0,25,COL.mute,8);if(mv)wallText(ctx,mv.slice(0,12),o,"R",a0,16,COL.ink,11)}
-      if(id==="site"&&/mailbox/i.test(ml)){for(var j=0;j<Math.min(lead(mv),4);j++)(function(j){later(o.x+o.y+2+j,function(){box(ctx,o.x+.25,o.y+1.6+j*.75,.5,.5,7,"#e9d9b0","#c4b184","#a8966c",7)})})(j)}
+      /* the Site dock: a loading platform along the room's street edge. One parcel per fix that is built but not live yet,
+         from the Site team's mailbox number; the beacon breathes only while something is parked; an empty dock means nothing waits. */
+      if(id==="site"&&/mailbox/i.test(ml)){(function(){var nm=lead(mv),dk=o.x+RS-.9,dy=o.y+.55,DL=2.6,DH=5;
+        later(dk+dy+.3,function(){
+          box(ctx,dk,dy,.92,DL,DH,"#454c6c","#2c3250","#2c3250");
+          for(var s2=0;s2<7;s2++){var a=dy+.05+s2*.37;poly(ctx,[iso(dk+.92,a,DH),iso(dk+.92,a+.17,DH),iso(dk+.92,a+.29,1.6),iso(dk+.92,a+.12,1.6)],"#e6b85c")}
+          poly(ctx,[iso(dk,dy,DH),iso(dk+.92,dy,DH),iso(dk+.92,dy+DL,DH),iso(dk,dy+DL,DH)],null,"#5b6386",1)});
+        for(var j=0;j<Math.min(nm,8);j++)(function(j){var py=dy+.12+(j%4)*.62,lz=DH+Math.floor(j/4)*7;
+          later(dk+py+.6+Math.floor(j/4)*.01,function(){box(ctx,dk+.2,py,.5,.5,7,"#e9d9b0","#c4b184","#a8966c",lz);var m=iso(dk+.45,py,lz+7),m2=iso(dk+.45,py+.5,lz+7);line(ctx,m,m2,"#a8966c",1)})})(j);
+        later(dk+dy+.95,function(){var b=iso(dk+.8,dy+.1,DH),top=iso(dk+.8,dy+.1,DH+22);line(ctx,b,top,"#4a4f69",2);
+          var on=nm>0,k=on?(reduce?1:.55+.45*Math.sin(t*2.2)):0;
+          if(on){ctx.fillStyle=rgba(COL.warn,.12+.18*k);ctx.beginPath();ctx.arc(top.x,top.y-3,11,0,6.3);ctx.fill()}
+          px(top.x-3,top.y-7,7,6,on?COL.warn:"#3a3f55");if(on)px(top.x-1,top.y-6,2,2,"#fff3c4");
+        });
+        if(nm)later(o.x+o.y+91,function(){var q=iso(dk+1.05,dy+DL*.62,0);plate(nm+" built, not live",q.x,q.y,COL.warn,9,true)});
+      })()}
       if(id==="studio"){var pl=arr(tm.pipeline).slice(0,6),building=pl.some(function(p){return p&&p.stage==="build"});
         pl.forEach(function(p,j){var c=p.stage==="uploaded"?COL.good:p.stage==="blocked"?COL.bad:p.stage==="brief"?COL.mute:COL.gold;later(o.x+o.y+1.5+j*.55,function(){box(ctx,o.x+.22,o.y+1.4+j*.55,.36,.36,5,mix(c,"#ffffff",.25),c,mix(c,"#000000",.35),12)})});
         var rc=iso(o.x+2.6,o.y,17);ctx.save();ctx.transform(1,.5,0,1,rc.x,rc.y);ctx.strokeStyle=tc;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,9,0,6.3);ctx.stroke();var ra=building&&!reduce?t*2:.4;for(var q2=0;q2<3;q2++){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(ra+q2*2.094)*9,Math.sin(ra+q2*2.094)*9);ctx.stroke()}ctx.restore()}
@@ -1251,6 +1267,7 @@ details.fold>summary{min-height:44px}
     var head=el("div","fi-head");head.appendChild(el("b",null,tm.name||id));head.appendChild(el("span","pill "+(tm.status==="blocked"?"bad":tm.status==="watch"?"warn":"ok"),tm.status==="blocked"?"Blocked":tm.status==="watch"?"Watch":"Ready"));info.appendChild(head);
     if(tm.now)info.appendChild(el("div","fi-line","Now: "+tm.now));
     if(tm.next)info.appendChild(el("div","fi-line","Next: "+tm.next));
+    if(id==="site"&&tm.metric&&/mailbox/i.test(String(tm.metric.label||""))){var dn=lead(tm.metric.value);info.appendChild(el("div","fi-sub","At the dock"));info.appendChild(el("div","fi-line",dn?dn+(dn===1?" fix is":" fixes are")+" built and waiting to go live ("+String(tm.metric.label)+": "+String(tm.metric.value)+").":"Nothing parked. Every built fix is live."))}
     var cr=arr(model.crates[id]);
     if(cr.length){info.appendChild(el("div","fi-sub",cr.length+" open "+(cr.length===1?"order":"orders")+" in this room"));cr.forEach(function(o){var d=el("div","fi-order");d.appendChild(el("span","fi-id",o.id||""));d.appendChild(el("span",null,(o.order||"")+(o.due?"  · due "+o.due:"")));info.appendChild(d)})}
     var ag=arr(model.agents[id]);
