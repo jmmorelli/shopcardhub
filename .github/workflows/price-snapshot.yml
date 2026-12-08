@@ -267,6 +267,11 @@ jobs:
             # AI-Search patch 4 (Commissioner wired 2026-11-09): /what-is-a-1st-bowman-card re-reads BOW26/BCB26 after the mark.
             if node tools/build-first-bowman-page.mjs > /dev/null; then git add what-is-a-1st-bowman-card.html
             else echo "::warning::build-first-bowman-page failed - the page keeps its previous bake"; git checkout -- what-is-a-1st-bowman-card.html 2>/dev/null || true; fi
+            # Q-156 (Build Loop Dec 8, BET-20261207-1): the AI landers' provenance line follows each page's own read stamp.
+            PROVF="mcdonalds-pokemon-cards-2026.html pokemon-booster-box-prices.html pokemon-30th-celebration-binder-collection.html pokemon-delta-reign-2026.html pokemon-black-friday-2026.html moonbreon-worth.html pokemon-card-gift-guide-2026.html"
+            # Warn-only, no checkout: these pages may already carry this run's other bakes; a page whose anchor is missing is skipped untouched.
+            node tools/build-provenance-line.mjs > /dev/null || echo "::warning::build-provenance-line skipped a page - it keeps its previous line"
+            git add $PROVF
             if node tools/build-llms.mjs > /dev/null; then git add llms.txt llms-full.txt
             else echo "::warning::build-llms failed - llms files keep their previous bake"; git checkout -- llms.txt llms-full.txt 2>/dev/null || true; fi
             LDSTALE=$(node tools/build-index-jsonld.mjs --check 2>/dev/null | sed -n 's/^stale: //p')

@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sitemapText } from './lib/sitemap-files.mjs'; // IX-1: sitemap.xml + sitemap-cards.xml
+import { PROV_PAGES, pageReads, fmtDay } from './lib/provenance-pages.mjs'; // Q-156 (BET-20261207-1): AI landers' read date
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.shopcardhub.com';
@@ -67,6 +68,14 @@ const line = (u, label, note) => `- [${label}](${SITE}${u === '/' ? '' : u})${no
 const qPath = path.join(ROOT, 'data/aisearch-llms.txt');
 const questions = fs.existsSync(qPath) ? fs.readFileSync(qPath, 'utf8').trim() : '';
 
+function provNote(u) {
+  const cfg = PROV_PAGES.find(c => '/' + c.page === u);
+  const f = cfg && path.join(ROOT, `${cfg.page}.html`);
+  if (!f || !fs.existsSync(f)) return '';
+  const r = pageReads(cfg, fs.readFileSync(f, 'utf8'));
+  return r ? `eBay sold prices, read ${fmtDay(r.newest)}${r.older.length ? ` (some figures ${r.older.join(', ')})` : ''}` : '';
+}
+
 const short = [
   head,
   '## Start here',
@@ -79,7 +88,8 @@ const short = [
   ...live.map(t => { const m = lastMark(t); return line(t.page, entity(t), `${m.level} on ${fmtDate(m.date)}`); }),
   '',
   '## Optional',
-  ...guides.map(u => line(u, u.slice(1).replace(/-/g, ' '))),
+  // Q-156 (BET-20261207-1): an AI lander's entry carries the same read date as the line on its page (the page's own stamp)
+  ...guides.map(u => line(u, u.slice(1).replace(/-/g, ' '), provNote(u))),
   '',
 ].join('\n');
 
