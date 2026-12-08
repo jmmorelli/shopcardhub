@@ -79,7 +79,9 @@ const CONFIG = [
     title: () => "How Much Is Van Gogh Pikachu Worth? Dated Sold Comps, Raw and Graded",
     h1: () => "<em>by grade: dated comps below</em>",
     meta: () => "Van Gogh Pikachu (Pikachu with Grey Felt Hat, SVP 085) priced from dated sold comps, raw, PSA 10, PSA 9 and CGC 10. Sold comps, not asks." },
-  { page: "pitch-black-set-guide.html", tk: "PB26", num: "116", path: "pokemon-pitch-black/mega-darkrai-ex-116", alt: { num: "120", path: "pokemon-pitch-black/mega-darkrai-ex-120" },
+  // Q-160 (O-177 a, KB P103, CoS Dec 7): the PB guide's lead reads the same PB26 index marks as its table (one date on the
+  // page; the table and dated lines are rolled by tools/build-pb-guide-marks.mjs), not the nightly feed.
+  { page: "pitch-black-set-guide.html", tk: "PB26", num: "116", path: "pokemon-pitch-black/mega-darkrai-ex-116", alt: { num: "120", path: "pokemon-pitch-black/mega-darkrai-ex-120" }, idxLead: true,
     hero: /The figures on this page were read on Sep 28, 2026: the Mega Darkrai ex SIR sold around \$184\.01 then, with the gold Mega Hyper Rare #120 below it at \$155\.03\./ },
 ];
 
@@ -245,7 +247,12 @@ for (const c of CONFIG) {
   const file = path.join(REPO, c.page); let html = fs.readFileSync(file, "utf8"); const before = html;
   const r = { raw: rawOf(c.tk, c.num, c.path) || covOf(c.cov), ...gradedOf(c.tk, c.num) };
   let inner;
-  if (c.hero) {
+  if (c.hero && c.idxLead) {
+    const ib = (n) => (IDX[c.tk]?.basket || []).find((b) => String(b.num) === String(n) && b.price > 0 && !b.ptHold && !b.heldMove);
+    const s1 = ib(c.num), s2 = ib(c.alt.num);
+    inner = s1 ? `On the ${c.tk} index's ${day(s1.asOf)} sold marks (PriceCharting ungraded sold comps), the Mega Darkrai ex SIR is ${m2(s1.price)}${s2 && s2.asOf === s1.asOf ? `, with the gold Mega Hyper Rare #120 at ${m2(s2.price)}` : ""}.` : "The dated sold marks for every chase card are in the table below.";
+    r.raw = s1 ? { m: s1.price, d: s1.asOf, src: `${c.tk} index mark` } : null;
+  } else if (c.hero) {
     const a = rawOf(c.tk, c.alt.num, c.alt.path);
     inner = r.raw ? `On the ${day(r.raw.d)} sold marks, the Mega Darkrai ex SIR sells for a ${m2(r.raw.m)} raw median (${r.raw.n} sales, 30 days)${a ? `, with the gold Mega Hyper Rare #120 at ${m2(a.m)} (${a.n} sales)` : ""}.` : "The dated sold marks for every chase card are in the table below.";
   } else if (r.raw) {
