@@ -543,6 +543,17 @@ put("BOXBF", bfBlock, /(?=<!-- BOXSCREENER:START)/);
 // the hero's read line and the Article dateModified follow the read date (BET-20261118-1)
 html = html.replace(/<span data-prices-updated="[^"]*">[^<]*<\/span>/, `<span data-prices-updated="${READ}">read ${dLong(READ)}</span>`);
 html = html.replace(/"dateModified": "[^"]*"/, `"dateModified": "${READ}"`);
+// title + meta description follow the read too (IX-10, BET-20261206-1, Q-150): the cheapest priced box and the read date,
+// both from boxes.json through this tool, never typed
+{
+  const priced = rows.map((x) => x.m.price).filter((v) => v != null);
+  if (priced.length) {
+    const title = `2026 Hobby Boxes by Sold Price: ${rows.length} Boxes From ${money(Math.min(...priced))} (${dShort(READ)} Read) | ShopCardHub`;
+    const desc = `What each 2026 baseball, football and basketball hobby box has sold for: the median of its single-box eBay sales in the 30 days to ${dLong(READ)}, with the sale count and dates, price per hit, and who it fits. ${rows.length} boxes, cheapest first.`;
+    html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
+    html = html.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(desc)}">`);
+  }
+}
 
 if (PRINT) {
   console.log("box | sold | n | $/hit | lottery | skew | kurt | k≥$/hit | best fit (pos, score) | " + profiles.filter((p) => !p.needsMonths).map((p) => p.name).join(" | "));
