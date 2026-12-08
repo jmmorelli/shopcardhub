@@ -19,7 +19,12 @@ const START = "<!-- BOXRULE:START";
 const END = "<!-- BOXRULE:END -->";
 
 const PAGES = [
-  { page: "bowman-chrome-baseball-2026.html", anchor: "bowman-chrome-baseball", format: "hobby", after: "at a median of $509.99" },
+  { page: "bowman-chrome-baseball-2026.html", anchor: "bowman-chrome-baseball", format: "hobby", after: "at a median of $509.99",
+    // IX-14 (BET-20261206-1, Q-154): the <title> and meta description carry the same read, written here, never typed
+    head: (s, yr) => ({
+      title: `2026 Bowman Chrome Baseball Checklist and Box Price: ${money(s.median)} Sold (${md(s.read)}) | ShopCardHub`,
+      desc: `2026 Bowman Chrome Baseball came out Sep 9, 2026. Hobby boxes sold for a ${money(s.median)} median of ${s.n} single hobby-box sales, ${md(s.from)} – ${md(s.to)}, ${yr} (read ${md(s.read)}). The 1st Bowman Chrome autos and their BCB26 index, the refractor ladder, and a searchable checklist.`,
+    }) },
   { page: "bowman-football.html", anchor: "bowman-football", format: "hobby", after: "Hobby is the only format with enough sales to read." },
 ];
 
@@ -54,6 +59,12 @@ for (const cfg of PAGES) {
     if (close < 0) { console.error(`build-box-rule-line: no </p> after the anchor in ${cfg.page}; skipped`); continue; }
     const cut = close + 4;
     out = html.slice(0, cut) + "\n    " + block + html.slice(cut);
+  }
+  if (cfg.head && s.median != null && s.n >= 5) {
+    const h = cfg.head(s, yr);
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    out = out.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(h.title)}</title>`);
+    out = out.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(h.desc)}">`);
   }
   if (out !== html) { changed++; if (!CHECK) fs.writeFileSync(file, out); }
   console.log(`${out !== html ? (CHECK ? "would write" : "wrote") : "unchanged"}  ${cfg.page}  ${s.median != null ? money(s.median) + " n=" + s.n + " read " + s.read : "no price"}`);
