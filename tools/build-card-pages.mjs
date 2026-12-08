@@ -88,7 +88,7 @@ try {
 const marketOf = (id) => { const m = market || {}; const k = "ebay:" + id; return m[k] || (m.byKey && m.byKey[k]) || (m.cards && m.cards[k]) || null; };
 const hasHammers = (id) => { const b = marketOf(id); return !!(b && (((b.hammers || []).length) || b.watching)); };
 const HAMMERS_EMPTY = `<div class="cp-empty">No auction close recorded for this card yet.</div>`;
-const HAMMERS_SHELL = `<div class="cp-hammers"><div class="cp-cell"><div class="l">Hammers · 30d</div><div class="v">—</div><div class="s">ended with a bid on them</div></div><div class="cp-cell"><div class="l">Median last bid</div><div class="v">—</div><div class="s">a floor, not the sale price</div></div><div class="cp-cell"><div class="l">Watching</div><div class="v">—</div><div class="s">live auctions tracked nightly</div></div></div>`;
+const HAMMERS_SHELL = `<div class="cp-hammers"><div class="cp-cell"><div class="l">Auctions · 30d</div><div class="v">—</div><div class="s">ended with a bid on them</div></div><div class="cp-cell"><div class="l">Median last bid</div><div class="v">—</div><div class="s">a floor, not the sale price</div></div><div class="cp-cell"><div class="l">Watching</div><div class="v">—</div><div class="s">live auctions tracked nightly</div></div></div>`;
 
 // ---------- per-card derived facts ----------
 const TCG_SETS = {
@@ -298,7 +298,7 @@ const CLIENT_JS = `
     var n = (b.hammers||[]).length;
     if (!n && !b.watching) { if (box.querySelector('.cp-hammers')) box.innerHTML = EMPTY; return; }
     box.innerHTML = '<div class="cp-hammers">' +
-      '<div class="cp-cell"><div class="l">Hammers \\u00b7 30d</div><div class="v">' + n + '</div><div class="s">ended with a bid on them</div></div>' +
+      '<div class="cp-cell"><div class="l">Auctions \\u00b7 30d</div><div class="v">' + n + '</div><div class="s">ended with a bid on them</div></div>' +
       '<div class="cp-cell"><div class="l">Median last bid</div><div class="v">' + (b.hammerMedian!=null ? fmt(b.hammerMedian) : '\\u2014') + '</div><div class="s">a floor, not the sale price</div></div>' +
       '<div class="cp-cell"><div class="l">Watching</div><div class="v">' + (b.watching||0) + '</div><div class="s">live auctions tracked nightly</div></div></div>';
   }).catch(function(){});
@@ -414,10 +414,10 @@ ${nav}
   </div>
 
   <div class="cp-strip">
-    <div class="cp-cell"><div class="l">Engine mark</div><div class="v" id="cp-mark">${last != null ? fmt$(last) : "—"}</div><div class="s" id="cp-mark-d">${last != null ? "engine mark · " + esc(day) : "no verified mark yet"}</div></div>
+    <div class="cp-cell"><div class="l">Our price</div><div class="v" id="cp-mark">${last != null ? fmt$(last) : "—"}</div><div class="s" id="cp-mark-d">${last != null ? "engine mark · " + esc(day) : "no verified mark yet"}</div></div>
     <div class="cp-cell"><div class="l">30-day change</div><div class="v" id="cp-roc">—</div><div class="s">vs 30 nights ago</div></div>
-    <div class="cp-cell"><div class="l">Verified asks</div><div class="v" id="cp-n">—</div><div class="s" id="cp-n-s">in tonight's mark</div></div>
-    <div class="cp-cell"><div class="l">Supply</div><div class="v" id="cp-sup">—</div><div class="s" id="cp-sup-s">live listings of this card</div></div>
+    <div class="cp-cell"><div class="l">For sale now</div><div class="v" id="cp-n">—</div><div class="s" id="cp-n-s">in tonight's mark</div></div>
+    <div class="cp-cell"><div class="l">Listings</div><div class="v" id="cp-sup">—</div><div class="s" id="cp-sup-s">live listings of this card</div></div>
   </div>
   <div class="cp-actions">
     <button class="sch-track-card" data-name="${attr(c.label)}" data-set="${attr(f.set)}" data-cat="${attr(f.cat)}" data-grade="Raw" data-feed="ebay:${attr(c.id)}">&#9733; Track this card</button>

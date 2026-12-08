@@ -1079,7 +1079,7 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
 </script>
 <!-- NAV:END -->
 
-<main class="cp-wrap" data-prices-updated="2026-12-06">
+<main class="cp-wrap" data-prices-updated="2026-12-07">
   <div class="cp-crumbs"><a href="/">Home</a> <span>/</span> <a href="/cards">Card Charts</a> <span>/</span> <span>Konnor Griffin</span></div>
 
   <div class="cp-head">
@@ -1092,10 +1092,10 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
   </div>
 
   <div class="cp-strip">
-    <div class="cp-cell"><div class="l">Engine mark</div><div class="v" id="cp-mark">—</div><div class="s" id="cp-mark-d">no verified mark yet</div></div>
+    <div class="cp-cell"><div class="l">Our price</div><div class="v" id="cp-mark">—</div><div class="s" id="cp-mark-d">no verified mark yet</div></div>
     <div class="cp-cell"><div class="l">30-day change</div><div class="v" id="cp-roc">—</div><div class="s">vs 30 nights ago</div></div>
-    <div class="cp-cell"><div class="l">Verified asks</div><div class="v" id="cp-n">—</div><div class="s" id="cp-n-s">in tonight's mark</div></div>
-    <div class="cp-cell"><div class="l">Supply</div><div class="v" id="cp-sup">—</div><div class="s" id="cp-sup-s">live listings of this card</div></div>
+    <div class="cp-cell"><div class="l">For sale now</div><div class="v" id="cp-n">—</div><div class="s" id="cp-n-s">in tonight's mark</div></div>
+    <div class="cp-cell"><div class="l">Listings</div><div class="v" id="cp-sup">—</div><div class="s" id="cp-sup-s">live listings of this card</div></div>
   </div>
   <div class="cp-actions">
     <button class="sch-track-card" data-name="Konnor Griffin — 2026 Bowman Sapphire" data-set="2026 Bowman Sapphire" data-cat="baseball" data-grade="Raw" data-feed="ebay:konnor-griffin-sapphire">&#9733; Track this card</button>
@@ -1113,7 +1113,7 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
   <section class="cp-sec" id="sold">
     <h2>Auction bid watch</h2>
     <p class="sub">The engine watches live auctions and records the last bid it sees before they end. It looks once a night, so that last look lands a median of about 12 hours before the close — and eBay auctions do most of their bidding in the final minutes. Treat these as a floor: the card sold for at least this, usually more. They are not sale prices and are never blended into the mark.</p>
-    <div id="cp-hammers"><div class="cp-hammers"><div class="cp-cell"><div class="l">Hammers · 30d</div><div class="v">—</div><div class="s">ended with a bid on them</div></div><div class="cp-cell"><div class="l">Median last bid</div><div class="v">—</div><div class="s">a floor, not the sale price</div></div><div class="cp-cell"><div class="l">Watching</div><div class="v">—</div><div class="s">live auctions tracked nightly</div></div></div></div>
+    <div id="cp-hammers"><div class="cp-hammers"><div class="cp-cell"><div class="l">Auctions · 30d</div><div class="v">—</div><div class="s">ended with a bid on them</div></div><div class="cp-cell"><div class="l">Median last bid</div><div class="v">—</div><div class="s">a floor, not the sale price</div></div><div class="cp-cell"><div class="l">Watching</div><div class="v">—</div><div class="s">live auctions tracked nightly</div></div></div></div>
   </section>
 
   <section class="cp-sec" id="live">
@@ -1146,7 +1146,7 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
         <a href="/bowman-bangers"><div class="rt">The board</div><div class="rn">2026 Bowman Bangers</div></a>
         <a href="/indices"><div class="rt">All tickers</div><div class="rn">Set Indices</div></a>
         <a href="/how-prices-work"><div class="rt">Methodology</div><div class="rn">How our prices work</div></a>
-        <a href="/watchlist"><div class="rt">Your list</div><div class="rn">Open the Vault</div></a>
+        <a href="/watchlist"><div class="rt">Your list</div><div class="rn">Open your watchlist</div></a>
     </div>
   </section>
 
@@ -1238,7 +1238,7 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
     var n = (b.hammers||[]).length;
     if (!n && !b.watching) { if (box.querySelector('.cp-hammers')) box.innerHTML = EMPTY; return; }
     box.innerHTML = '<div class="cp-hammers">' +
-      '<div class="cp-cell"><div class="l">Hammers \u00b7 30d</div><div class="v">' + n + '</div><div class="s">ended with a bid on them</div></div>' +
+      '<div class="cp-cell"><div class="l">Auctions \u00b7 30d</div><div class="v">' + n + '</div><div class="s">ended with a bid on them</div></div>' +
       '<div class="cp-cell"><div class="l">Median last bid</div><div class="v">' + (b.hammerMedian!=null ? fmt(b.hammerMedian) : '\u2014') + '</div><div class="s">a floor, not the sale price</div></div>' +
       '<div class="cp-cell"><div class="l">Watching</div><div class="v">' + (b.watching||0) + '</div><div class="s">live auctions tracked nightly</div></div></div>';
   }).catch(function(){});
