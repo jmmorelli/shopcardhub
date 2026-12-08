@@ -7519,6 +7519,17 @@
           "gates": "gate.sh PASS — prices 0/57 (base 57) · site 0/3 · terminal 0/1 (WARN 1, base 1) · sweep RED 0 / AMBER 24 / GREEN 46",
           "liveVerified": "2026-12-08 +90s: /best-lugia-cards 'two in 90' 0, 'over 30 days or else 90' 2 lines (same as the built page: the sentence prints twice in source); /bowman-classes '2009–2026' 0; IndexNow 2 URLs",
           "note": "Lugia graded-mark sentence (O-172 b); site menu 'Bowman 1st Auto Classes 2010–2026' (O-179 F4) on 855 pages + 5 rail pages; IW Dec 7 rulings in pipeline.json; STATE trim (O-181). Desk's own push was refused (git proxy 403). Rollback: git revert 875c7fc."
+        },
+        {
+          "date": "2026-12-08",
+          "commits": [
+            "cc01b68",
+            "5e61a77"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48) — mailbox pending-control-room.patch.txt (sha256 d467206a1334f67d… matched) and pending.patch.txt (Cupertino run 37 P38, sha256 818766972a28744e… matched); both git am -3 clean on 44e9f45",
+          "gates": "prices 0/57 (base 57) · site 0/3 (base 3) · terminal 0/1 (base 1) · sweep RED 0 / AMBER 24 / GREEN 108; build-box-screener regen no-op",
+          "liveVerified": "2026-12-08 +90s: /best-hobby-boxes-2026 'The phone list: one tile per box' 1, data-l=\"Sold median\" 12; /control-room design line Dec 8 present. Playwright 390/1440 (GA + ebay.com aborted): BHB scrollWidth 390/1440, CLS 0, first eBay link y 100–268, hidden rows shown 0, console errors 0; control-room 401 = login gate (expected)",
+          "note": "Control Room: Site room loading dock (one parcel per built-not-live fix). BHB phone screener as one tile per box (P38). Rollback: git revert 5e61a77 / cc01b68."
         }
       ]
     },
