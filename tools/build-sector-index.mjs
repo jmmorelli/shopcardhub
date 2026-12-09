@@ -47,6 +47,7 @@ import { cardId, cardKey, assignKeys, rawNot, RAW_EXTRA, WOTC, EDITION, writeCar
 import { holoTest, hasRarity } from "./lib/holo-tier.mjs";
 import { isReprintTitle, REPRINT_PAIRS, reprintFloor } from "./lib/reprint-filter.mjs";
 import { holdIfUnconfirmed, tagReread } from "./lib/move-guard.mjs";
+import { reconStrike } from "./lib/recon-math.mjs";
 import { tagPtHold } from "./lib/pt-holds.mjs";
 import { tagClassicCollection, CC_LABEL } from "./lib/classic-collection.mjs";
 import { createRequire } from "node:module";
@@ -1686,7 +1687,14 @@ if (has("--init")) {
   rescope(x, c, "SCOPE CORRECTION (CONFIG scope applied before the reconstitution)");   // excluded rows leave first, logged
   assertScope(x, c);
   assertScreen(x);
+  // Dec 9 2026 (Deputy CoS, P1): the level is MARKED at today's prices first (as --mark does, move guard included), then the
+  // membership change is struck level-neutral. The old code took `before` at the old prices, so moves since the last mark
+  // vanished into the divisor. Math + tests: tools/lib/recon-math.mjs, tools/qa/recon-math.test.mjs.
   const before = levelOf(x), inBasket = new Map(x.basket.map((b) => [b.path, b]));
+  const oldBasket = x.basket.map((b) => ({ path: b.path, price: b.price, w: b.w }));
+  const priceNow = new Map();   // old-basket path → the price it would carry at today's mark
+  const gctx = { root: ROOT, idx: IDX, ticker: TICKER, today: TODAY, window: SCREEN.window, bv: basketValue(x.basket), log: console.log };
+  let held = 0;
   const isHolo = holoOf(c);
   const next = [];
   for (const u of x.universe) {
@@ -1696,20 +1704,23 @@ if (has("--init")) {
       const r = await readCard(u);
       const m = markFor(r, anchor);
       const keep = anchor ? true : cur ? r.clean30 >= SCREEN.stay : r.clean30 >= SCREEN.enter;   // holo rule: an anchor never exits on the screen
-      if (keep && m) { const b = cur ? { ...cur } : { num: u.num, name: u.name, path: u.path, price: null, asOf: null, w: 1 }; setMark(b, m, TODAY, anchor); if (!cur) { b.prevPrice = null; b.prevAsOf = null; } next.push(b); }
+      if (keep && m) { const b = cur ? { ...cur } : { num: u.num, name: u.name, path: u.path, price: null, asOf: null, w: 1 }; if (cur && holdIfUnconfirmed(b, m, gctx)) held++; else setMark(b, m, TODAY, anchor); if (!cur) { b.prevPrice = null; b.prevAsOf = null; } else priceNow.set(u.path, b.price); next.push(b); }
+      else if (!keep && cur && m) { const t = { ...cur }; priceNow.set(u.path, holdIfUnconfirmed(t, m, gctx) ? cur.price : m.price); }   // an exit is still marked at today's read before it leaves
       else if (keep && cur) next.push({ ...cur, n30: r.clean30, carried: true });
     } catch (e) { if (cur) next.push({ ...cur, carried: true }); console.log(`${u.name} #${u.num}: ${e.message}`); }
     if (!READ_CACHE_HIT) await sleep(PAUSE);
   }
   setWeights(next, exW(c));
-  const bvNew = basketValue(next), divisor = r4(bvNew / before);          // level identical before and after
+  const strike = reconStrike({ oldBasket, oldDivisor: x.divisor, priceNow, next });
+  const bvNew = strike.bvNew, divisor = strike.divisor, marked = strike.levelMarked;   // level moves with prices; membership is level-neutral
   const entered = next.filter((b) => !inBasket.has(b.path)).length, exited = x.basket.filter((b) => !next.some((n) => n.path === b.path)).length;
-  x.divisorLog.push({ date: TODAY, before: x.divisor, after: divisor, why: `reconstitution — ${entered} entered, ${exited} exited; one copy of each, uncapped; level ${before} unchanged` });
+  x.divisorLog.push({ date: TODAY, before: x.divisor, after: divisor, why: `reconstitution — ${entered} entered, ${exited} exited; one copy of each, uncapped; level marked ${before} → ${marked} at today's prices${held ? ` (${held} held, move guard)` : ""}, membership level-neutral` });
   x.screenLog.push({ date: TODAY, pass: next.length, fail: x.universe.length - next.length, entered, exited });
   x.basket = next; x.divisor = divisor;
-  x.history.push({ date: TODAY, level: before, basketValue: r2(bvNew), divisor, priced: next.length, kind: "divisor", note: `reconstitution (+${entered}/−${exited})` });
+  const carriedN = next.filter((b) => b.carried).length;
+  x.history.push({ date: TODAY, level: marked, basketValue: r2(bvNew), divisor, priced: next.length - carriedN, kind: "divisor", note: [`reconstitution (+${entered}/−${exited})`, carriedN ? `${carriedN} carried` : "", held ? `${held} held (move guard)` : ""].filter(Boolean).join(" · ") });
   await subMark(x, TODAY);
-  console.log(`${TICKER} reconstitution ${TODAY}: ${next.length} in basket (+${entered}/−${exited}) · divisor ${x.divisor} · level ${before} unchanged`);
+  console.log(`${TICKER} reconstitution ${TODAY}: ${next.length} in basket (+${entered}/−${exited}) · divisor ${x.divisor} · level ${before} → ${marked} (prices), membership level-neutral`);
   save(); bake(x, c);
 } else if (has("--holo")) {
   const x = IDX[TICKER]; if (!x || x.status !== "live") { console.error(`${TICKER} is not live`); process.exit(2); }
