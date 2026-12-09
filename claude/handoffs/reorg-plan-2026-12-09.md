@@ -28,7 +28,7 @@
   - CoS desk "14:00" runs at 17:11.
   - Integrity Watch's prompt says "daily", but it runs Mon/Thu.
   - Seven prompts say opus but run sonnet. Ops even flags non-opus as drift, about its own lane.
-- **Mac-linked lanes: unverified.** 11 Card Hub lanes record "succeeded" in 1–4 seconds. Two readings are possible: the run was only dispatched to the Mac, or the Mac was absent and nothing happened. The heartbeat's `device_absent` lines suggest the second, at least some of the time. Four of these lanes push to the site: the Monday price lane, the Tuesday board, the CoS desk and the CoS weekly audit. Per R48 they should be cloud lanes.
+- **Mac-linked lanes: verified working on Dec 9 (THREAD D-04). The 1–4 s figure is only the hand-off to the Mac. The text below is kept as written.** 11 Card Hub lanes record "succeeded" in 1–4 seconds. Two readings are possible: the run was only dispatched to the Mac, or the Mac was absent and nothing happened. The heartbeat's `device_absent` lines suggest the second, at least some of the time. Four of these lanes push to the site: the Monday price lane, the Tuesday board, the CoS desk and the CoS weekly audit. Per R48 they should be cloud lanes.
 
 ## 2. Target shape: about 30 lanes, roughly half the usage
 
