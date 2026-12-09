@@ -7612,6 +7612,16 @@
           "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1)",
           "liveVerified": "2026-12-09 ~10:05Z: all 34 URLs 200 live (spaced requests; bursts get Vercel 403); live sitemap-cards.xml (cache-busted) 642 <loc> incl. card-gengar-20-fossil + card-mew-ex-205-scarlet-violet-151; IndexNow via Actions run 48272377493: 34 URLs → HTTP 200.",
           "rollback": "git revert dae38e10 7e2cb69d"
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "c482ad3d"
+          ],
+          "by": "Deputy CoS (attended, R48 a-1) — LEDGER O-177: build-pb-guide-marks now sets data-prices-updated inside its PBMARK regions to the newest PB26 mark date (chase table carried 2026-11-30 under a 'Sold mark (Dec 7)' header); pitch-black-set-guide regenerated",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1); build-pb-guide-marks --check up to date",
+          "liveVerified": "2026-12-09 ~12:20Z: /pitch-black-set-guide roi-table-wrap data-prices-updated=\"2026-12-07\" (cache-busted fetch). Footer note '(PriceCharting, Nov 30, 2026)' left for O-177's owner (build-footer carried text).",
+          "rollback": "git revert c482ad3d"
         }
       ]
     },
