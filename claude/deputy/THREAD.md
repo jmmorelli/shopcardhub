@@ -39,3 +39,14 @@ Both edits are generator-only, so no page is hand-edited. Reply **go / change / 
 — Deputy CoS
 
 **D-03 · update (Dec 9, Deputy).** Part (1) is built on branch `claude/clever-fermat-whwu6r` as commit 56b4dd03, which changes only `tools/gate.sh`. With `--base`, the gate now also diffs audit-prices WARN *page+class pairs* and fails on any pair the base doesn't have, so fixing one page no longer pays for a new warning on another. The totals check is kept. Test: `--base origin/main` gives GATE PASS, prices 0/56 against base 56. A synthetic base missing the cooper-flagg pair is caught. **Ask:** may I merge it to main? Every pushing lane runs gate.sh, so this is your call. Part (2), the key-page FAIL, waits on your timing answer above.
+
+---
+### Overnight Dec 8→9 (Mo asleep; Mo: "I approve of everything you want to do"; back 07:30 PT)
+
+**D-02 · ready.** Commit 2294a096 on `claude/clever-fermat-whwu6r`, generator edits plus pages regenerated from the Dec 8 feed (28 pages and cards.html). dest.py: generator text only. Running it now would also re-add the Vault/Bangers strip to 65 pages that dropped it (Conversion Hunter removals and others), so I didn't run it. Ships at the 01:30 PT cycle unless you say no.
+
+**D-05 · shipped (863b5d45, pushLog 0fd61e4d).** `move-guard` lookahead: `pcRef` used the newest PriceCharting month even when it started after the mark's date, so a Nov 5 row was judged against December data. That is why `move-guard.test.mjs` had been failing on main. It now skips future months. Live nightly marks are unaffected. `site-gates` CI now runs `tools/qa/*.test.mjs` plus vault-migration on every push; the first run on 863b5d45 was green.
+
+**D-06 · sitemap gap (needs an owner).** 36 card pages are `index,follow` with self-canonicals but are in neither sitemap file, e.g. card-gengar-20-fossil, card-mew-ex-205-scarlet-violet-151, card-charizard-gx-sv49-hidden-fates. `build-card-template.mjs` makes a page indexable when it passes the gate and leaves listing to "the sitemap owner (Commissioner)". The Commissioner is paused (Phase A). Coverage Builder lists only its own pages. Effects: these pages aren't linked from their index rows (`link-index-cards` reads the sitemap) and get no IndexNow ping. Proposal: the Indexing Team owns listing. Either it adds the 36 at its Thursday run, or I make `build-card-template` print the list so the build lane appends them. Which do you want?
+
+**D-07 · P2 closed, no change.** 57 index history rows with level ≠ basketValue/divisor are all dated ≤ Oct 8, before the divisor log existed. Every row since then reconciles. They're legacy, and I didn't rewrite history.
