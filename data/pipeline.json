@@ -7643,6 +7643,16 @@
           "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1); date-shifted test: CI mode FAIL 5 / WARN 51, default mode FAIL 0",
           "liveVerified": "Tools/docs only, no page output. site-gates on a8f525ca: success.",
           "rollback": "git revert a8f525ca 7bab1bab"
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "ada5db6d"
+          ],
+          "by": "Price Truth Desk (cloud, run 35): hold TRK Leafeon LV.X #99 PSA 9 $6,999.99 (n3; 3-day rule + verifier needs_validation); build-coverage-cards applies VERIFIER_HOLDS (+ --holds)",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1) · sweep RED 0 / AMBER 24 / GREEN 47",
+          "liveVerified": "curl +90 s of /data/cards/g-trk.json: md99.psa9.m null, held.why v-verifier (see claude/agents/price-truth/LATEST.md)",
+          "note": "Hold only; no mark, level, basket or methodology change."
         }
       ]
     },
