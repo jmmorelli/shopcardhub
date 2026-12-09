@@ -7601,6 +7601,17 @@
           "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1)",
           "liveVerified": "2026-12-09 ~07:45Z: /card-gage-jump and /pitch-black-set-guide show 'These are asking prices, not sales' and data-prices-updated=2026-12-08; /cards data-prices-updated=2026-12-08; Vercel status success on 1b548ade.",
           "rollback": "git revert 1b548ade 8d16d6fd"
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "7e2cb69d",
+            "dae38e10"
+          ],
+          "by": "Deputy CoS (attended, R48 a-1) — CoS intake O-191: sitemap-cards.xml lists 34 index,follow card pages that were in neither sitemap file (additions only; rayquaza-ex-123 + leafeon-lvx-99 left out, Coverage Builder hold for Price Truth); build-card-template prints UNLISTED on stderr; new indexnow workflow pings added sitemap URLs",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1)",
+          "liveVerified": "2026-12-09 ~10:05Z: all 34 URLs 200 live (spaced requests; bursts get Vercel 403); live sitemap-cards.xml (cache-busted) 642 <loc> incl. card-gengar-20-fossil + card-mew-ex-205-scarlet-violet-151; IndexNow via Actions run 48272377493: 34 URLs → HTTP 200.",
+          "rollback": "git revert dae38e10 7e2cb69d"
         }
       ]
     },
