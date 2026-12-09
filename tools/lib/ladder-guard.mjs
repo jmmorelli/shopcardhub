@@ -162,6 +162,10 @@ export const VERIFIER_HOLDS = [
   // 1st Ed PSA 9 sales ($6,600-$10,100); plain rows run $870-$2,125; PC Grade 9 $1,492.64 Dec 4. A Dec 7 90-day read would print
   // ~$5,050 (~$3,560 even without Swirl), so no title filter fixes it — the general fix is the b-pc9 band (Mo's calls (l)).
   { tk: "ng00", key: "17", grade: "psa9", read: "2026-12-28", why: "v-verifier", note: "Price Truth Dec 5 2026: PC unl PSA 9 $1,492.64 Dec 4; titled-Unlimited PSA 9 sales $1,000-$4,042 (Swirl); untitled $5-7.5k rows are 1st Ed" },
+  // TRK (tracked, no index) Majestic Dawn Leafeon LV.X #99 PSA 9 $6,999.99 on 3 sales in 90 days (read Dec 4 2026, last $7,883.58
+  // Nov 1). Re-logged unchanged Dec 4-8 (🔴 by the 3-day rule); verifier Dec 9: needs_validation — PokeInvest PSA 9 median $2,800
+  // (3 sales), PriceCharting Grade 9 (any grader) $5,994.47; the Nov 1 sale could not be read. Held until the next TRK read.
+  { tk: "trk", key: "md99", grade: "psa9", read: "2026-12-04", why: "v-verifier", note: "Price Truth Dec 9 2026: verifier needs_validation; PokeInvest PSA 9 median $2,800 vs our $6,999.99 (n3)" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];

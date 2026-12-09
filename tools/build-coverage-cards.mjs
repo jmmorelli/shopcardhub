@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { soldRows, medianOf } from "./league/lib.mjs";
 import { ladderFromHtml, histFromHtml } from "./build-card-ladder.mjs";
 import { writeSearch } from "./lib/card-files.mjs";
-import { guardTicker, pcOf, holdCell } from "./lib/ladder-guard.mjs";
+import { guardTicker, pcOf, holdCell, verifierHoldTicker } from "./lib/ladder-guard.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -68,6 +68,7 @@ const gOut = (lad) => ({ psa9: lad.psa9, psa10: lad.psa10, tag10: lad.tag10 });
 // a PSA 9 median above PriceCharting's own PSA 10 estimate is an inverted ladder (another grade's sales leaking in) → held.
 function guard(tk, g, raws, h) {
   const held = guardTicker(g, raws, h);
+  held.push(...verifierHoldTicker(tk, g, TODAY));   // Price Truth Dec 9 2026: the verifier list (ladder-guard VERIFIER_HOLDS) applies to TRK/GSTAR too
   if (tk === "TRK") for (const [key, c] of Object.entries(g)) {
     const pc = pcOf(h[key], c.asOf), x = c.psa9;
     if (x && !x.held && x.m != null && pc && pc.v && x.m > pc.v) { held.push({ key, grade: "psa9", why: "cb-p9-over-pc10", m: x.m }); c.psa9 = holdCell(x, "cb-p9-over-pc10"); }
@@ -129,5 +130,16 @@ function buildGstar() {
   return rows;
 }
 
-if (GSTAR) buildGstar(); else await buildTrk();
-if (!DRY) { writeSearch(ROOT); console.log("data/card-search.json rebuilt"); }
+// --holds: re-apply the Price Truth verifier holds to the stored g-trk.json / g-gstar.json (no network, no figure changes)
+// so a verifier hold engages the same day, without waiting for the next PriceCharting read (Price Truth Dec 9 2026).
+const HOLDS = args.includes("--holds");
+function reHold() {
+  for (const tk of ["trk", "gstar"]) {
+    const f = "data/cards/g-" + tk + ".json", doc = readJ(f);
+    const held = verifierHoldTicker(tk, doc.cards, doc.day);
+    for (const x of held) console.log(`  ${tk.toUpperCase()} ${x.key} ${x.grade} held: ${x.why}${x.m != null ? " (" + x.m + ")" : ""}`);
+    if (held.length && !DRY) writeJ(f, doc);
+  }
+}
+if (HOLDS) reHold(); else if (GSTAR) buildGstar(); else await buildTrk();
+if (!DRY && !HOLDS) { writeSearch(ROOT); console.log("data/card-search.json rebuilt"); }
