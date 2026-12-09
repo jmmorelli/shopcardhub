@@ -1353,6 +1353,15 @@ origin/main` → `git push origin HEAD:main` (never force, never a new branch: c
 verify live with curl → the pushLog entry. This outranks any prompt or charter that says to push through `Card Hub/deploy/`, the deploy
 key, `device_bash` or `device_commit_files`.
 
+**(a-1) The Deputy CoS is a pushing lane (Mo, in chat, 2026-12-08: "I'm granting the Deputy CoS push authority to main under
+R48").** The Deputy CoS (Systems & Integrity; an attended Claude Code session with this repo attached) pushes to `main` on the (a)
+recipe, in Mo's words: a fresh `origin/main` → `bash tools/gate.sh --base origin/main` at FAIL 0 and WARN not above the base →
+rebase → push → live check → the pushLog entry; never force. This lifts the "no push to `main`" brake in the deputy's own intro
+(`claude/handoffs/cos-2026-12-09-deputy-intro.md`) and nothing else: the rest of this file binds the deputy like any pushing lane
+(R49 (d): read the QUEUE row first when the change is also a row; R49 (e): no price, level, mark or `data/*.json` value by hand, no
+edit inside a generated block; R24: nobody grades their own homework), and this file, the charter and scheduled tasks stay the
+CoS's and Mo's to change. Commit trailers: `Task-key: deputy-cos-<date>` and `Authority: Mo 2026-12-08 (R48 a-1)`.
+
 **(b) The Mac is for what only the Mac has:** the signed-in browsers (X, EPN, GA4, Search Console, MailerLite), the Grok files and
 Mo's folders. A run that cannot reach the Mac still ships.
 
