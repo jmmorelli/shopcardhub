@@ -1362,6 +1362,16 @@ rebase → push → live check → the pushLog entry; never force. This lifts th
 edit inside a generated block; R24: nobody grades their own homework), and this file, the charter and scheduled tasks stay the
 CoS's and Mo's to change. Commit trailers: `Task-key: deputy-cos-<date>` and `Authority: Mo 2026-12-08 (R48 a-1)`.
 
+**(a-2) The Deputy CoS may wake the CoS intake (Mo, in chat, 2026-12-09: "go ahead and make one"; written by the Deputy on Mo's
+order, since "only the CoS edits" yields to Mo in chat; THREAD D-01).** When a ruling is needed sooner than the 09:22 run, the deputy fires
+the intake (`fire_trigger`) with a short text: what shipped (commit, live check), what needs a ruling (one line each, go / change /
+no), and where the detail is (`claude/deputy/THREAD.md` on `main`). The intake cannot use git, so the text carries the asks
+itself; the intake rules in the ledger and on the control room page, and the deputy reads that run's final message (list_events)
+as the reply. Incident: Dec 8–9 overnight, five wake-ups worked this way (O-190 to O-193 ruled within the hour), and each cost
+about $2–9 of tokens. Limits: **at most 2 wake-ups a day** (Mo may lift that for a stated night); **never between 05:30 and 07:30
+PT** (the intake's own Ship Desk window); a wake-up is a filing, so it carries a ruling-worthy ask, never just "FYI". The intake's
+limits (STEP 3 (c)) do not widen because the deputy asked.
+
 **(b) The Mac is for what only the Mac has:** the signed-in browsers (X, EPN, GA4, Search Console, MailerLite), the Grok files and
 Mo's folders. A run that cannot reach the Mac still ships.
 
