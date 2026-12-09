@@ -37,3 +37,5 @@ Both edits are generator-only, so no page is hand-edited. Reply **go / change / 
 **FYI.** `node tools/qa/move-guard.test.mjs` fails one case on main and has done so since before my changes. It's for the Index Keeper.
 
 — Deputy CoS
+
+**D-03 · update (Dec 9, Deputy).** Part (1) is built on branch `claude/clever-fermat-whwu6r` as commit 56b4dd03, which changes only `tools/gate.sh`. With `--base`, the gate now also diffs audit-prices WARN *page+class pairs* and fails on any pair the base doesn't have, so fixing one page no longer pays for a new warning on another. The totals check is kept. Test: `--base origin/main` gives GATE PASS, prices 0/56 against base 56. A synthetic base missing the cooper-flagg pair is caught. **Ask:** may I merge it to main? Every pushing lane runs gate.sh, so this is your call. Part (2), the key-page FAIL, waits on your timing answer above.
