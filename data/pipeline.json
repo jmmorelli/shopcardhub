@@ -1,6 +1,6 @@
 {
   "_comment": "LIVE SYSTEM STATE for /card-dungeon (Phase 1, Aug 10 2026). Written by the scheduled runs (Monday shopcardhub-weekly-trend-scan + Tuesday bowman-bangers-tuesday-update + Thursday comc-trader) as part of their normal repo edits; deployed by Vercel like calls.json. The dungeon reads this client-side and renders REAL pipeline state alongside the sim. SCHEMA: agents{key:{label,role,lastRun,nextRun,actions[{ts,msg}]}} — keys are dm|seeker|curator|inspector|gengar|trader (first five map to sprites; trader added Aug 19, feed-only; append newest action LAST, keep ~12 max per agent). TRADER REDACTION RULE: trader actions must NEVER contain card names, prices, quantities, costs, or budget figures — counts, lanes, hit rates and lessons only; this file is public and the trader's book is not. items[{slug,title,stage,note,ts}] — stage enum: discovered (on the radar, no work yet) | proposed (new-page idea awaiting Mo) | scaffolded (draft stub exists) | built (page built locally, unpushed) | live (deployed) | skipped (with reason). Keep live to the ~8 most recent; prune stale discovered/proposed when resolved. proposals[{id,area,summary,status}] — status: awaiting-mo | approved | applied | declined. scoreboard mirrors data/calls.json rollup. Update 'generated' every write.",
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "generator": "shopcardhub-weekly-trend-scan (Monday 2026-10-12, STEP 3.9)",
   "agents": {
     "seeker": {
@@ -75,13 +75,9 @@
     "curator": {
       "label": "CURATOR",
       "role": "Page builder + Bangers board (Monday builds, Tuesday board update)",
-      "lastRun": "2026-12-07",
+      "lastRun": "2026-12-08",
       "nextRun": "2026-12-14",
       "actions": [
-        {
-          "ts": "2026-12-07",
-          "msg": "No page built by this lane (STEP 2 is read-only). Card pages, /cards and the home index tabs regenerated from the Dec 7 marks."
-        },
         {
           "ts": "2026-10-06",
           "msg": "Board re-marked on the 30-day sold mark (nightly sold catalog, read Oct 6): Fischer $155.00 (+4.2%), Holliday $105.00 (-2.6%), Gonzales $70.00 (-11.9%, bottom), Florentino $69.00 (-0.7%). Kim comes off the board (no sale since Aug 5, no 30-day mark; the CoS kim-gate ruling applied) with a departures row; Aloy takes #5 at $57.00 on 19 sales, the highest mark of any unseated card (Jump $50.00 is a 90-day median on 1 sale in 30 days, Arquette $41.00 on 5). Seat choice differs from the ruling's named Arquette: filed awaiting-cos."
@@ -129,6 +125,10 @@
         {
           "ts": "2026-12-01",
           "msg": "Tuesday board Dec 1: no seat moved. Florentino -3.6% to $67.00 (bottom) keeps #3 by $0.10 over Gonzales $66.90 (+0.4%); Arquette +1.0% to $51.00 (top); Fischer -1.0% to $125.00 (Hold stands, $10.00 over $115); Holliday $90.00 on 14 sales, a fourth read under $95, Watch stands. Fischer/Holliday/Gonzales verdict reasons rewritten on the sold mark (the Sep 22 reasons quoted the SCP guide value; PREBUILD Tue Dec 1, iw-2026-10-08-2). BB26 64.13 Nov 30. board-history.json Dec 1 week prepended; no departures."
+        },
+        {
+          "ts": "2026-12-08",
+          "msg": "Tuesday board Dec 8: one seat moved. Gonzales +10.3% to $73.76 (top, 9 sales) takes #3 from Florentino -1.8% to $65.79 (bottom, 14 sales); Arquette +9.8% to $56.00 (7 sales); Fischer $125.00 on 19 sales, same figure as Nov 30 on a new window (Hold stands, $10.00 over $115); Holliday $89.88 on 13 sales, a fifth read under $95, Watch stands. Florentino verdict + change-our-mind reasons rewritten on the sold mark (PREBUILD Tue Dec 8, G75). BB26 64.11 Dec 7. board-history.json Dec 8 week prepended; no departures."
         }
       ],
       "log": [
@@ -141,17 +141,9 @@
     "inspector": {
       "label": "INSPECTOR",
       "role": "Price checker + verification (Monday STEP 3, post-deploy checks)",
-      "lastRun": "2026-12-07",
+      "lastRun": "2026-12-08",
       "nextRun": "2026-12-14",
       "actions": [
-        {
-          "ts": "2026-12-07",
-          "msg": "Price sweep: no hand edits this week. /pitch-black-set-guide waits on the CoS's P103 ruling (which read it prints), so it was not rolled. 29 card-bearing pages are past their 21-day stamp (sports pages have no sold reader this lane may use under R20); listed for the CoS as price-exceptions-2026-12-07."
-        },
-        {
-          "ts": "2026-12-07",
-          "msg": "Gates on the run tree: gate.sh PASS, audit-prices 0 FAIL/55 WARN, audit-site 0/3, audit-terminal 0/1 (base 55/3/1 on e56b373)."
-        },
         {
           "ts": "2026-11-30",
           "msg": "Price sweep: /pitch-black-set-guide rolled from the Sep 28 PB26 marks to the Nov 30 marks (9 table cells, 2 banner cards, the index stat, the single's price, every stamp); card order and notes unchanged and still true. 27 other pages are past their 21-day stamp, 26 of them sports pages with no sold source this lane may read (R20); listed for the CoS."
@@ -199,6 +191,10 @@
         {
           "ts": "2026-12-01",
           "msg": "Tuesday board read the nightly sold catalog (day 2026-11-30; the Dec 1 nightly had not landed by 19:10Z): 5 seats priced on 30-day medians of 9-21 dated SCP sales; Kim 90-day only (2 sales, last Oct 28), still gated. Engine asks now/30d: Fischer 12/21, Holliday 23/23, Florentino 28/29, Arquette 6/8."
+        },
+        {
+          "ts": "2026-12-08",
+          "msg": "Tuesday board read the nightly sold catalog (price-data sold-marks.json, day 2026-12-08, generated 20:42Z): 5 seats priced on 30-day medians of 7-19 dated SCP sales. Kim: 1 sale in 30 days ($50.00 Dec 6), 90-day median $73.00 on 3, no 30-day mark, still gated. Aloy $50.00 on 16 is the closest unseated card."
         }
       ],
       "log": [
@@ -213,13 +209,9 @@
     "dm": {
       "label": "DM",
       "role": "Ledger keeper + orchestration (/track-record, calls.json)",
-      "lastRun": "2026-12-07",
+      "lastRun": "2026-12-08",
       "nextRun": "2026-12-14",
       "actions": [
-        {
-          "ts": "2026-12-07",
-          "msg": "Ledger read (calls.json not edited): v-bb-holliday-watch reads $90.00 on the Dec 3 BB26 sold mark (ungraded 30-day median, 15 sales), flat against its $90.00 entry; finalizes after 2027-01-19. 23 final, 1 open, 0 new, 0 finalized."
-        },
         {
           "ts": "2026-10-20",
           "msg": "Ledger reads Oct 20 (calls.json NOT edited by this run; reads filed for the CoS): Gonzales PASS $70.00 vs $90.00 entry (-22.2%, finalizes Nov 3); Fischer re-entry $152.85 vs $146.80 (+4.1%). Board tape og/x/board-latest.png and data/x-board.json regenerated (asOf 2026-10-20)."
@@ -267,6 +259,10 @@
         {
           "ts": "2026-12-01",
           "msg": "Board tape og/x/board-latest.png + data/x-board.json regenerated (asOf 2026-11-30). Cloud push refused (git proxy 403, task lacks the repo): board mailboxed for the Ship Desk. calls.json not staged: v-bb-holliday-watch read $90.00 Nov 30 (0.0%, ungraded) filed as tuesday-2026-12-01-2. Tuesday Tape paused (Mo, Nov 17)."
+        },
+        {
+          "ts": "2026-12-08",
+          "msg": "Board tape og/x/board-latest.png + data/x-board.json regenerated (asOf 2026-12-08). calls.json not staged: v-bb-holliday-watch read $89.88 Dec 8 (-0.1%, ungraded) filed as tuesday-2026-12-08-2. Tuesday Tape paused (Mo, Nov 17). No X action."
         }
       ],
       "log": [
@@ -3909,6 +3905,28 @@
       "goal": "CHORE",
       "title": "LOW: BS1E sub-index line prints 'Blastoise #2 $1,075' for a row Price Truth holds (table reads 're-read'); rowPx in build-sector-index.mjs ignores ptHold.",
       "decision": "Applied by the Build Loop 2026-12-07 (Q-147 35dbd1c, LEDGER O-179): sub-index lines print 're-read' for a held row; Price Truth run 33 checked it live."
+    },
+    {
+      "id": "tuesday-2026-12-08-1",
+      "status": "awaiting-cos",
+      "date": "2026-12-08",
+      "area": "tuesday-lane",
+      "by": "tuesday-board",
+      "severity": "MED",
+      "tier": "P1",
+      "goal": "G1",
+      "title": "Tuesday board cloud push refused for the 5th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this task's authorized repository set). The Dec 4 note that the Dec 8 push 'may simply work' did not hold: Site Sweep's task has the repo, this one does not. The Dec 8 board (Gonzales takes #3, Florentino G75 rewrite, tape, x-board.json) waits in the Ship Desk mailbox. Fix is attended-only: re-create the Tuesday board task in a claude.ai chat with the repo attached (NEEDS-MO repo-access line)."
+    },
+    {
+      "id": "tuesday-2026-12-08-2",
+      "status": "awaiting-cos",
+      "date": "2026-12-08",
+      "area": "ledger",
+      "by": "tuesday-board",
+      "severity": "LOW",
+      "tier": "P2",
+      "goal": "G1",
+      "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 89.88, readLabel 'sold mark $89.88 (SportsCardsPro ungraded 30-day median, 13 sales Nov 8-Dec 8, mark of Dec 8 2026) at the Dec 8 board read (entry 90.00 -> 89.88, -0.1%, inside +/-10%)', readDate 2026-12-08, state open, grade null. No other bangers row changes: fischer-buy-2, gonzales-pass, florentino-buy and arquette-buy are final."
     }
   ],
   "scoreboard": {
@@ -7540,6 +7558,28 @@
           "gates": "audit-prices FAIL 0 / WARN 57 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (base 57/3/1; tools/gate.sh GATE PASS)",
           "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-08.md",
           "note": "Retired name 'the Vault' → 'your watchlist' where it labels the /watchlist link: home tile 'Open the Vault ›' → 'Open your watchlist ›' (index.html skeleton line outside the HOME:* blocks + its source tools/lib/home-v2.mjs; home-v2.html re-derived by build-home-v2.mjs, which also caught it up to index.html), /how-prices-work guide card, and the build-card-pages.mjs related-link label (23 host-less card pages pick it up at their next Monday bake). css/site-fixes.css: auction-cell labels on host-less card pages wrap on phones instead of cutting to 'HAMMERS · …' / 'MEDIAN LA…'. No figure changed. Sweep rendered a local copy (O-127)."
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "7dfc913",
+            "9e80448"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48) — mailbox item 1 pending-desk.patch.txt (CoS desk Dec 8 slot, docs; sha256 fca6b8c0… matched, git am -3 clean on 4ec80b4, tree 7cd1179a = expected) and item 2 pending-tuesday-board.recipe.txt (Tuesday board Dec 8; sha256 367b5315… matched, replayed on 4ec80b4: page 25e18ff5…, board-history 9baf1509…, board-latest.png 6a876eb8… all = expected)",
+          "gates": "GATE PASS · prices 0/57 · site 0/3 · terminal 0/1 (base 57/3/1) · sweep RED 0 / AMBER 24 / GREEN 47",
+          "liveVerified": "2026-12-09 +95s: /bowman-bangers data-prices-updated=\"2026-12-08\" 2, 'Dec 8 board' 2, 'Rewritten Dec 8, 2026' 2, entry-rank 03 = Justin Gonzales; /data/x-board.json asOf 2026-12-08, rank 3 Justin Gonzales PASS; /og/x/board-latest.png sha 6a876eb8… ; STATE.md on main has the Dec 9 ~03:40 entry. Playwright --deep /bowman-bangers 390/1440 (GA + ebay.com aborted): scrollWidth = viewport, CLS 0, 0 console errors, phone small taps 0.",
+          "note": "No /mnt/project; both files lifted by script from this session's project_read results, never typed. Rollback: git revert 9e80448 (board) · 7dfc913 (docs)."
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "6a501b44",
+            "3d175e39"
+          ],
+          "by": "Deputy CoS (attended, R48 a-1, Mo 2026-12-08) — QUEUE rows DX-1..DX-4 (claude/handoffs/cos-2026-12-09-integrity-rows.md): recon marks before rebasing (P1), no-feed no-bake (P4), hammer median at 5+ closes (P5), engine re-bake from the Dec 8 feed",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 57/3/1); node tools/qa/recon-math.test.mjs all passed",
+          "liveVerified": "2026-12-09 ~06:58Z by the deputy (session network now allows shopcardhub.com): /js/engine-block.js?v=8 HAM_MIN x5; /pitch-black-set-guide data-prices-updated=\"2026-12-08\", engine mark · 2026-12-08, engine-block.js?v=8; /pokemon-30th-anniversary-2026 engine mark · 2026-12-08 x2, v=8. Vercel prod deployment 8401954502 success.",
+          "rollback": "git revert 3d175e39 6a501b44"
         }
       ]
     },

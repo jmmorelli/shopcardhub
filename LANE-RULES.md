@@ -707,6 +707,42 @@ and the charter points at it. **If you see a day in any other document, this tab
 > lane it replaces; find-and-file lanes are capped at two (Integrity Watch, X Desk Watch). Task prompts that
 > still say "daily" or "13:30" are stale by this table — the table wins.
 
+> **REORG PHASE A — 2026-12-09 (Mo's go to the Deputy CoS; recorded by the CoS, attended, the same night).**
+> Schedules only; no prompt was edited by the deputy. Before: about 220 Card Hub runs a week, weighted usage about 490
+> (opus 3, sonnet 1, fable 4). After: about 320 (−35%). **These rows win over the Oct 1 table below, over ORG.md §3 and
+> over any task prompt.** Handoff: `claude/handoffs/reorg-phase-a-applied-2026-12-09.md` (rollback table). Ops grades
+> SLAs from the Project doc `claude/cos/ORG-SLA.md`, which mirrors this block and lists every cloud lane.
+>
+> | Lane | Before | Now (PT) | File must move within |
+> |---|---|---|---|
+> | CoS intake | 09:22, 12:22, 15:22, 22:22 daily | **09:22 daily** | 24 h |
+> | Build Loop | 04:47, 10:47, 16:47, 22:47 | **04:47 + 16:47** | 14 h |
+> | Ops Agent | 07:05 + 18:05 | **07:05** | 24 h |
+> | CEO Desk | daily 13:47 | **Mon 13:47** | 7 d |
+> | Control Room Designer | nightly 01:43 | **Sun 01:43** | 7 d |
+> | Pokémon KB Agent · Bowman KB Agent | daily 01:35 · 01:55 | **Mon/Wed/Fri** 01:35 · 01:55 | 72 h; never late on Tue, Thu, Sat, Sun |
+> | X Growth Team | nightly 01:13 | **Mon/Wed/Fri 01:13** | 72 h; never late on Tue, Thu, Sat, Sun |
+> | Goal League Commissioner + Deal, Drop, AI-Search, Conversion, Wildcard | daily 05:56 + Sun/Tue/Thu evenings (22 runs a week) | **paused** | off, not down; never re-fired |
+>
+> **Goal League (CoS ruling, 2026-12-09, on Mo's "rule on Season 2 or close it"): Season 2 is suspended, not closed; round 1
+> is void; all six tasks stay off.** *Why:* six days of round 1 produced 8 eBay clicks across the 37 league pages, and the
+> expected-dollar score could not separate the top two seats. Telling a seat that is twice as good from its rival takes
+> about 54 clicks between the pair (one-sided 5%, 80% power); the whole field makes about 19 a round. Twenty-two runs a week
+> were buying a ranking that is noise. *What carries on:* the idea board `claude/goal-league/IDEAS.md` (the daily review still
+> rules every row in 48 h), the lessons in `claude/goal-league/HOUSE-PLAYBOOK.md`, and the seats' open bets, which Measurement
+> reads on their dates and the CEO Desk rules. Drop's calendar pages and Deal's box pages are built as `claude/queue/QUEUE.md`
+> rows by the Build Loop (R49). *It reopens* when league pages carry **60 or more eBay clicks in 7 days on two Monday reads
+> running** (Measurement), or on Mo's word; the CoS checks on Mon Jan 11 2027. R27 Am. 3 and `claude/goal-league/RULES.md`
+> stand for the day it reopens.
+>
+> **Model line (Mo, in chat, 2026-12-08: "I made the model change. Our usage was too high. There were too many things
+> that could be moved to cheaper models").** This supersedes the Sep 27 "every lane on opus-5-5" rule: nine enabled lanes
+> run on sonnet by Mo's own change, and cheaper is the default where the work allows. From today the intended model per lane is the Model column of `claude/cos/ORG-SLA.md`; Ops reports drift against
+> that column. A model change is Mo's or an attended CoS sitting's.
+>
+> **Build Loop wording.** R49 (b) says "every hour". The Loop ran every 6 hours from Nov 30 (Mo, usage) and runs twice a
+> day from today. R49 (f)'s numbers (median under 24 h from ready to live, at least 10 rows a week) are unchanged.
+
 ### The schedule (rewritten 2026-10-01 by the monthly roster review from the live scheduled-task list — every lane below is a task in the scheduled-task API; times Pacific)
 
 *Why rewritten:* the previous two tables still listed Integrity Watch and the Ideas Desk as twice weekly, the desk as weekdays, Growth League as Mon + Thu, X Desk Watch as a Grok-vendor audit, had no rows for Night Crew, Night Crew deploy, Site Sweep or X Daily Posts, and called the Monday/Tuesday/Thursday/Sunday/Dungeon lanes desktop-only. The monthly review compares this table with `list_triggers` every month (CHARTER §6). Owners and the number each lane moves: CHARTER §2A.
@@ -717,7 +753,7 @@ and the charter points at it. **If you see a day in any other document, this tab
 | **Earnings Ideas Desk** | **Tue/Fri** 04:15 (Oct 8, R33) | cloud | Find-and-file only: 1–3 earnings ideas in the nine-line format of `claude/ideas/README.md`, never repeating `claude/ideas/LEDGER.md`; the desk rules on each (adopt/park/decline). |
 | **Retention Desk** | **Sun–Thu** 03:40 (Oct 9; first fire Sun Oct 11) | cloud | Find-and-file only: 1 (max 2) reason-to-return idea a night in the nine-line format of `claude/retention/README.md`, each with a Fit Analyst verdict against the live site; never repeats `claude/retention/LEDGER.md`; stops at 4 unruled rows; the desk rules (adopt/park/decline) at STEP 5 (R34). |
 | **Integrity Watch** | **Mon/Thu** 05:00 (mark days; Oct 8, R33) | cloud | Find-and-file only (R24). Part A: feed counts, marks, signals, index cadence, auction closes vs trailing-14 medians, the age of the last GA4 read in STATE (HIGH if > 7 days). Part B: six live pages a run, claims vs data. Files `claude/cos/integrity-watch-<date>.md` + proposals JSON; the desk adjudicates. |
-| **Goal League Commissioner** (was Growth League; Oct 27 2026) | daily 05:56 | cloud + Mac deploy key | Referees the Goal League (claude/goal-league/RULES.md): rules claims, integrates contestant patches, gates, pushes, scores. Contestants Deal/Drop/AI-Search/Conversion/Wildcard run Sun/Tue/Thu evenings in the cloud and never push (R27 Am. 3). |
+| **Goal League Commissioner** (was Growth League; Oct 27 2026) — **PAUSED Dec 9 2026 with all five seats (block above)** | ~~daily 05:56~~ | cloud + Mac deploy key | Referees the Goal League (claude/goal-league/RULES.md): rules claims, integrates contestant patches, gates, pushes, scores. Contestants Deal/Drop/AI-Search/Conversion/Wildcard run Sun/Tue/Thu evenings in the cloud and never push (R27 Am. 3). |
 | **Night Crew deploy** | **Mon/Wed/Fri** 07:52 (Oct 8, R33) | Mac-linked | Applies the night's patch, gates, push, live check, reverts on regression. |
 | **X Daily Posts (CoS-approved)** | daily 08:17 | cloud + Mo's Chrome | 3 posts drafted and approved by the CoS; queued on Mo's "go" (R10 Am. 2/3). |
 | **Site Sweep — bugs + UX** | **Tue/Fri** 10:10 (Oct 8, R33) | Mac-linked | Full sitemap sweep + new-collector read; fixes S-size; the independent inspector (R24). |
@@ -1317,6 +1353,15 @@ origin/main` → `git push origin HEAD:main` (never force, never a new branch: c
 verify live with curl → the pushLog entry. This outranks any prompt or charter that says to push through `Card Hub/deploy/`, the deploy
 key, `device_bash` or `device_commit_files`.
 
+**(a-1) The Deputy CoS is a pushing lane (Mo, in chat, 2026-12-08: "I'm granting the Deputy CoS push authority to main under
+R48").** The Deputy CoS (Systems & Integrity; an attended Claude Code session with this repo attached) pushes to `main` on the (a)
+recipe, in Mo's words: a fresh `origin/main` → `bash tools/gate.sh --base origin/main` at FAIL 0 and WARN not above the base →
+rebase → push → live check → the pushLog entry; never force. This lifts the "no push to `main`" brake in the deputy's own intro
+(`claude/handoffs/cos-2026-12-09-deputy-intro.md`) and nothing else: the rest of this file binds the deputy like any pushing lane
+(R49 (d): read the QUEUE row first when the change is also a row; R49 (e): no price, level, mark or `data/*.json` value by hand, no
+edit inside a generated block; R24: nobody grades their own homework), and this file, the charter and scheduled tasks stay the
+CoS's and Mo's to change. Commit trailers: `Task-key: deputy-cos-<date>` and `Authority: Mo 2026-12-08 (R48 a-1)`.
+
 **(b) The Mac is for what only the Mac has:** the signed-in browsers (X, EPN, GA4, Search Console, MailerLite), the Grok files and
 Mo's folders. A run that cannot reach the Mac still ships.
 
@@ -1342,7 +1387,7 @@ id, tier (R44 b), goal (G1/G2/G3/CHORE), what ships, where the detail is, the li
 (`ready` · `building <UTC time>` · `shipped <sha>` · `blocked <why>` · `needs-mo` · `dropped <why>`). Order: P0, then P1, then P2; inside
 a tier, top row first. Only the CoS (attended, review, intake) re-ranks.
 
-**(b) The Build Loop** (cloud, every hour, push authority under R48 a; charter `claude/queue/CHARTER.md`) takes the top `ready` row,
+**(b) The Build Loop** (cloud, every hour until Nov 30, then every 6 hours, **twice a day from Dec 9 2026: 04:47 + 16:47 PT**; push authority under R48 a; charter `claude/queue/CHARTER.md`) takes the top `ready` row,
 builds it on a fresh `origin/main`, runs `bash tools/gate.sh --base origin/main`, pushes, checks it live, marks the row, and takes the
 next one. It reverts its own commit on a live regression. It stops a row after two failed fix rounds (R44 c) and marks it `blocked`.
 
