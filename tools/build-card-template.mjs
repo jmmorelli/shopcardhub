@@ -262,6 +262,7 @@ function cardLd(d, c, nm, setShort, slug, desc) {
 const slugsSeen = new Map();
 const JOBS = [];   // BET-20261119-1: written after the loop, once every sibling page is known
 let nStatic = 0, nIndexed = 0;
+const UNLISTED = [];   // O-191 (CoS intake, Dec 9 2026): index,follow pages in neither sitemap file — printed for the Indexing Team, never auto-added
 for (const tk of STATIC_TICKERS) {
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cards", tk + ".json"), "utf8"));
   const setShortOf = (c) => String(c.set || d.set).replace(/^Pokémon TCG /, "");   // c.set: TRK / GSTAR card files span sets (build-coverage-cards.mjs)
@@ -301,7 +302,7 @@ for (const tk of STATIC_TICKERS) {
       id: esc(c.id), load, lnav: lnavOf(esc(c.id), esc(nm), load),
       ld: cardLd(d, c, nm, setShort, slug, desc),
     } });
-    nStatic++; if (indexable) nIndexed++;
+    nStatic++; if (indexable) { nIndexed++; if (!SITEMAP.has(`/card-${slug}`)) UNLISTED.push(`/card-${slug}`); }
   }
 }
 // BET-20261119-1 (CEO Desk Nov 19; Night Crew Nov 23): every static card page carries one baked "More from <index>" block
@@ -319,4 +320,6 @@ for (const j of JOBS) {
   j.o.sib = `<section class="cdp-more cdp-sib" id="cdp-sib" aria-label="${head}"><h2>${head}</h2>${sibs.length ? `<div class="g">${sibs.map((x) => `<a href="/card-${x.slug}"><b>${esc(x.c.name)} #${esc(x.c.num)}</b>${esc(tracked || j.d.kind === "board" || !x.c.rarity ? String(x.c.set || j.d.set || "").replace(/^Pokémon TCG /, "") : x.c.rarity)}</a>`).join("")}</div>` : ""}<p>${back}</p></section>`;
   if (!DRY) fs.writeFileSync(j.file, page(j.o));
 }
+// O-191 (stderr, before the summary: callers read the summary as the last stdout line): sitemap owner is this list (the Commissioner is paused). The Indexing Team reads it Mon/Thu and files a row when it is not empty.
+console.warn(UNLISTED.length ? `UNLISTED: ${UNLISTED.length} index,follow card page(s) in neither sitemap file — Indexing Team to list (sitemap-cards.xml, additions only):\n  ${UNLISTED.join("\n  ")}` : "UNLISTED: 0 (every index,follow card page is in a sitemap file)");
 console.log(`${DRY ? "would write" : "wrote"} ${nStatic} static card pages (${nIndexed} index,follow at >= ${GATE_N90} raw sales / 90 d and raw >= $${GATE_RAW}) across ${STATIC_TICKERS.length} tickers`);
