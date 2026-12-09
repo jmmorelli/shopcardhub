@@ -7558,6 +7558,17 @@
           "gates": "audit-prices FAIL 0 / WARN 57 · audit-site FAIL 0 / WARN 3 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (base 57/3/1; tools/gate.sh GATE PASS)",
           "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-08.md",
           "note": "Retired name 'the Vault' → 'your watchlist' where it labels the /watchlist link: home tile 'Open the Vault ›' → 'Open your watchlist ›' (index.html skeleton line outside the HOME:* blocks + its source tools/lib/home-v2.mjs; home-v2.html re-derived by build-home-v2.mjs, which also caught it up to index.html), /how-prices-work guide card, and the build-card-pages.mjs related-link label (23 host-less card pages pick it up at their next Monday bake). css/site-fixes.css: auction-cell labels on host-less card pages wrap on phones instead of cutting to 'HAMMERS · …' / 'MEDIAN LA…'. No figure changed. Sweep rendered a local copy (O-127)."
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "7dfc913",
+            "9e80448"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48) — mailbox item 1 pending-desk.patch.txt (CoS desk Dec 8 slot, docs; sha256 fca6b8c0… matched, git am -3 clean on 4ec80b4, tree 7cd1179a = expected) and item 2 pending-tuesday-board.recipe.txt (Tuesday board Dec 8; sha256 367b5315… matched, replayed on 4ec80b4: page 25e18ff5…, board-history 9baf1509…, board-latest.png 6a876eb8… all = expected)",
+          "gates": "GATE PASS · prices 0/57 · site 0/3 · terminal 0/1 (base 57/3/1) · sweep RED 0 / AMBER 24 / GREEN 47",
+          "liveVerified": "2026-12-09 +95s: /bowman-bangers data-prices-updated=\"2026-12-08\" 2, 'Dec 8 board' 2, 'Rewritten Dec 8, 2026' 2, entry-rank 03 = Justin Gonzales; /data/x-board.json asOf 2026-12-08, rank 3 Justin Gonzales PASS; /og/x/board-latest.png sha 6a876eb8… ; STATE.md on main has the Dec 9 ~03:40 entry. Playwright --deep /bowman-bangers 390/1440 (GA + ebay.com aborted): scrollWidth = viewport, CLS 0, 0 console errors, phone small taps 0.",
+          "note": "No /mnt/project; both files lifted by script from this session's project_read results, never typed. Rollback: git revert 9e80448 (board) · 7dfc913 (docs)."
         }
       ]
     },
