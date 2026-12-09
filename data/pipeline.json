@@ -7632,6 +7632,17 @@
           "gates": "audit-prices FAIL 0/WARN 56 · audit-site FAIL 0/WARN 3 · audit-terminal FAIL 0/WARN 1 (price-data feed) = base · sweep RED 0 / AMBER 24 / GREEN 47",
           "liveVerified": "2026-12-09 (curl +90 s: 'justify-self:start; max-width:100%' = 1 on /pokemon-black-friday-2026 and /pokemon-booster-box-prices; deep sweep 390+1440: scrollWidth = viewport, CLS 0, 0 console errors, phone small taps 0)",
           "note": "patch 2,753 B sha256 1bb7e89c… lifted by script from project_read result; git am -3 clean on 1e1d894"
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "7bab1bab",
+            "a8f525ca"
+          ],
+          "by": "Deputy CoS on Mo's direct answers in chat (Dec 9 morning): D-01 LANE-RULES R48 (a-2) deputy may wake the intake (max 2/day); D-03 part 2 key-page stale-prices + graded-claim-unsourced FAIL in site-gates CI from 2026-12-12 (AUDIT_KEY_FAIL=1; gate.sh and price bots unaffected)",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1); date-shifted test: CI mode FAIL 5 / WARN 51, default mode FAIL 0",
+          "liveVerified": "Tools/docs only, no page output. site-gates on a8f525ca: success.",
+          "rollback": "git revert a8f525ca 7bab1bab"
         }
       ]
     },
