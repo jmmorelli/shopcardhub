@@ -84,6 +84,9 @@ html = html.replace(regionRe, (whole, body) => {
   // the single tile and the weekly note
   b = b.replace(/(Mega Darkrai ex SIR #116<\/div>\s*<div class="product-price green">)\$[\d,.]+(<\/div>\s*<div class="product-desc">PB26 sold mark, )[A-Z][a-z]{2} \d{1,2}, \d{4}/, (x, a, z) => a + m2(mark("116").price) + z + long(D))
     .replace(/(re-marks every Monday from dated PriceCharting sales\. )[A-Z][a-z]{2} \d{1,2}, \d{4}(: <strong>)[\d.]+/, (x, a, z) => a + long(D) + z + last.level.toFixed(2));
+  // the machine stamp on anything inside the region (Deputy CoS, Dec 9 2026 · O-177: the chase table's roi-table-wrap kept
+  // data-prices-updated="2026-11-30" under a "Sold mark (Dec 7)" header, so the page carried two price dates)
+  b = b.replace(/data-prices-updated="\d{4}-\d{2}-\d{2}"/g, `data-prices-updated="${D}"`);
   // every other printed PB26 mark date inside the region
   if (oldLong) b = b.split(oldLong).join(long(D));
   if (oldShort) b = b.replace(new RegExp(`\\b${oldShort}\\b(?!\\d)`, "g"), short(D));
