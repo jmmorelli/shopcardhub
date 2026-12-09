@@ -428,7 +428,7 @@ ${nav}
 
   <section class="cp-sec" id="chart">
     <h2>Nightly price line</h2>
-    <p class="sub">One point per night: the trimmed low-ask mark for <b>this exact card</b> (price + shipping, cheapest junk dropped). Asks proxy solds; the method is identical every night, so the shape is what matters. <span id="cp-chart-n"></span></p>
+    <p class="sub">One point per night: the trimmed low-ask mark for <b>this exact card</b> (price + shipping, cheapest junk dropped). These are asking prices, not sales — sold prices are shown separately where we have them. The method is identical every night, so the shape is what matters. <span id="cp-chart-n"></span></p>
     <div class="cp-chart" id="cp-chart"><div class="cp-empty">Loading the nightly series&hellip;</div></div>
   </section>
 

@@ -28,7 +28,7 @@ STRIP = u'''
 <div class="dest-strip">
   <a class="dest-tile" href="/watchlist" onclick="if(typeof gtag==='function')gtag('event','dest_strip',{dest:'vault',page:location.pathname})">
     <span class="dt-ico">&#9733;</span>
-    <span><span class="dt-k">Your Vault</span><span class="dt-t" style="display:block;">Track any card on this page</span><span class="dt-s" style="display:block;">Tap &#9733; Track next to a card &mdash; it lands in your free Vault with live prices and P/L. No account.</span></span>
+    <span><span class="dt-k">Your Vault</span><span class="dt-t" style="display:block;">Track any card on this page</span><span class="dt-s" style="display:block;">Tap &#9733; Track next to a card &mdash; it lands in your free Vault with nightly prices and P/L. No account.</span></span>
     <span class="dt-arrow">&rarr;</span>
   </a>
   <a class="dest-tile bangers" href="/bowman-bangers" onclick="if(typeof gtag==='function')gtag('event','dest_strip',{dest:'bangers',page:location.pathname})">
@@ -39,8 +39,8 @@ STRIP = u'''
 </div>
 <!-- DEST:END -->
 '''
-NOTRACK = u'Tap &#9733; Track next to a card &mdash; it lands in your free Vault with live prices and P/L. No account.'
-NOTRACK_ALT = u'Your free watchlist + portfolio with live prices and P/L. No account, nothing leaves your browser.'
+NOTRACK = u'Tap &#9733; Track next to a card &mdash; it lands in your free Vault with nightly prices and P/L. No account.'
+NOTRACK_ALT = u'Your free watchlist + portfolio with nightly prices and P/L. No account, nothing leaves your browser.'
 
 # Pokémon pages: the second destination is the SET INDEX, not Bowman Bangers (Mo, Aug 24 2026 —
 # Bangers is a baseball-niche destination; Pokémon pages route to their own set's live index).

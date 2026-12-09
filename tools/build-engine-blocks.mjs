@@ -234,7 +234,7 @@ function renderBlock(c, i) {
     <div class="cp-grid">
     <section class="cp-sec" id="chart-${id}">
       <h2 class="cp-h">Nightly price line</h2>
-      <p class="sub">Trimmed low-ask mark for <b>this exact card</b>, one point per night (price + shipping, cheapest junk dropped). Asks proxy solds; the method is identical every night, so the shape is what matters. <span data-k="chart-n"></span></p>
+      <p class="sub">Trimmed low-ask mark for <b>this exact card</b>, one point per night (price + shipping, cheapest junk dropped). These are asking prices, not sales — sold prices are shown separately where we have them. The method is identical every night, so the shape is what matters. <span data-k="chart-n"></span></p>
       <div class="cp-chart" data-k="chart"><div class="cp-empty">Loading the nightly series&hellip;</div></div>
     </section>
     <div class="cp-side">
