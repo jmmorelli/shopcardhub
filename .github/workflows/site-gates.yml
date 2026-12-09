@@ -39,6 +39,9 @@ jobs:
             echo "## audit-prices"; node tools/audit-prices.mjs | tail -25; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
             echo; echo "## audit-site"; node tools/site-auditor/audit-site.mjs | tail -25; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
             echo; echo "## audit-terminal"; node tools/audit-terminal.mjs --feed data/feed | tail -25; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+            # Unit tests for the price math (Deputy CoS, Dec 9 2026): move-guard failed on main for days with nobody running it.
+            echo; echo "## unit tests (tools/qa)"
+            for t in tools/qa/*.test.mjs tools/qa/vault-migration.test.cjs; do node "$t" > qa.log 2>&1 && echo "ok   $t" || { echo "FAIL $t"; grep -E '^FAIL' qa.log | head -5; fail=1; }; done
             if [ "${{ github.event_name }}" != "push" ]; then
               echo; echo "## watch-checks (feed freshness + desk heartbeat)"; node tools/ci/watch-checks.mjs; [ $? -eq 0 ] || fail=1
               # Rendered image gate (Sep 25 2026, Mo: images must work on every page, checked nightly). Loads every

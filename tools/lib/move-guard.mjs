@@ -69,6 +69,7 @@ export function pcRef(root, ticker, b, today) {
       const [ym, ung] = pts[i];
       if (!(ung > 0)) continue;
       const age = (Date.parse(today) - Date.parse(`${ym}-01`)) / 864e5;
+      if (age < 0) continue; // a month that starts after `today` is lookahead (Deputy CoS, Dec 9 2026): judge a mark only by what was known then
       if (!(age <= MOVE_GUARD.PC_MAX_AGE_D)) return null;
       return { value: ung, month: ym };
     }
