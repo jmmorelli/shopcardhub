@@ -7569,6 +7569,17 @@
           "gates": "GATE PASS · prices 0/57 · site 0/3 · terminal 0/1 (base 57/3/1) · sweep RED 0 / AMBER 24 / GREEN 47",
           "liveVerified": "2026-12-09 +95s: /bowman-bangers data-prices-updated=\"2026-12-08\" 2, 'Dec 8 board' 2, 'Rewritten Dec 8, 2026' 2, entry-rank 03 = Justin Gonzales; /data/x-board.json asOf 2026-12-08, rank 3 Justin Gonzales PASS; /og/x/board-latest.png sha 6a876eb8… ; STATE.md on main has the Dec 9 ~03:40 entry. Playwright --deep /bowman-bangers 390/1440 (GA + ebay.com aborted): scrollWidth = viewport, CLS 0, 0 console errors, phone small taps 0.",
           "note": "No /mnt/project; both files lifted by script from this session's project_read results, never typed. Rollback: git revert 9e80448 (board) · 7dfc913 (docs)."
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "6a501b44",
+            "3d175e39"
+          ],
+          "by": "Deputy CoS (attended, R48 a-1, Mo 2026-12-08) — QUEUE rows DX-1..DX-4 (claude/handoffs/cos-2026-12-09-integrity-rows.md): recon marks before rebasing (P1), no-feed no-bake (P4), hammer median at 5+ closes (P5), engine re-bake from the Dec 8 feed",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 57/3/1); node tools/qa/recon-math.test.mjs all passed",
+          "liveVerified": "NOT verified from the deputy session: its egress proxy refuses www.shopcardhub.com (CONNECT 403). Vercel production deployment 8401954502 for 3d175e39 = success (GitHub status). Independent live check requested (R24): /js/engine-block.js?v=8 contains HAM_MIN; /pitch-black-set-guide data-prices-updated=\"2026-12-08\" and engine-block.js?v=8",
+          "rollback": "git revert 3d175e39 6a501b44"
         }
       ]
     },
