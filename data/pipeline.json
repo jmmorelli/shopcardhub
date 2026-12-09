@@ -7580,6 +7580,16 @@
           "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 57/3/1); node tools/qa/recon-math.test.mjs all passed",
           "liveVerified": "2026-12-09 ~06:58Z by the deputy (session network now allows shopcardhub.com): /js/engine-block.js?v=8 HAM_MIN x5; /pitch-black-set-guide data-prices-updated=\"2026-12-08\", engine mark · 2026-12-08, engine-block.js?v=8; /pokemon-30th-anniversary-2026 engine mark · 2026-12-08 x2, v=8. Vercel prod deployment 8401954502 success.",
           "rollback": "git revert 3d175e39 6a501b44"
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "863b5d45"
+          ],
+          "by": "Deputy CoS (attended, R48 a-1, Mo 2026-12-08) — P9/P10: move-guard pcRef no longer uses PriceCharting months after the mark's date (lookahead); tools/qa unit tests now run in site-gates CI",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1); tools/qa: move-guard, recon-math, reprint-filter, x-board-guards, vault-migration all pass",
+          "liveVerified": "2026-12-09 ~07:25Z: site-gates workflow on 863b5d45 completed success (includes the new unit-test block). Tools/CI only, no page output changed.",
+          "rollback": "git revert 863b5d45"
         }
       ]
     },
