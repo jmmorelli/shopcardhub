@@ -13,7 +13,7 @@ Only the schedules and names changed; no prompt was edited. Undo any row by putt
 | Pokémon KB Agent / Bowman KB Agent | daily 01:35 / 01:55 | **Mon/Wed/Fri** |
 | X Growth Team | nightly 01:13 | **Mon/Wed/Fri 01:13** |
 
-Weighted usage: about 490 → about 300 per week (opus 3, sonnet 1, fable 4).
+Weighted usage: about 490 → about 320 per week (−35%) (opus 3, sonnet 1, fable 4).
 
 ## For the CoS: records to bring in line (the CoS's own files, CHARTER §6)
 1. **LANE-RULES cadence table and ORG.md §3 SLAs:** set the cadences above. Ops judges each lane's SLA from ORG.md. Until that is done, it will count the KB agents as late on Tue/Thu/Sat/Sun and may re-fire them.
