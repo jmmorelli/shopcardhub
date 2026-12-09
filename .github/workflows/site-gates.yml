@@ -36,7 +36,7 @@ jobs:
           set +e
           fail=0
           {
-            echo "## audit-prices"; node tools/audit-prices.mjs | tail -25; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+            echo "## audit-prices"; AUDIT_KEY_FAIL=1 node tools/audit-prices.mjs | tail -25; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
             echo; echo "## audit-site"; node tools/site-auditor/audit-site.mjs | tail -25; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
             echo; echo "## audit-terminal"; node tools/audit-terminal.mjs --feed data/feed | tail -25; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
             # Unit tests for the price math (Deputy CoS, Dec 9 2026): move-guard failed on main for days with nobody running it.

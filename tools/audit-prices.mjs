@@ -42,7 +42,24 @@ const GRADED_RETRACT = /struck|never (?:been )?a (?:verified )?sale|withdrawn|re
 const GRADED_EXAMPLE_PAGES = new Set(["psa-grading-guide.html"]);
 
 const findings = []; // {page, level, type, detail}
-const add = (page, level, type, detail) => findings.push({ page, level, type, detail });
+// Key-page escalation (Mo, in chat, 2026-12-09: "yes"; Deputy CoS D-03 part 2). On the 14 CHARTER §4 key pages a stale price
+// stamp or an unsourced graded figure is a FAIL, not a WARN, from KEY_FAIL_FROM: the day after O-192 (the 13 graded rows,
+// Build Loop) is due. Scope: only where AUDIT_KEY_FAIL=1 is set — the independent site-gates CI run (R24), which then opens the
+// gate-watch issue the CoS desk must clear. Not in gate.sh or the price bots: a FAIL there blocks every push (gate.sh fails on
+// any FAIL), so the Build Loop could not ship a fix for one key page while another still failed, and the nightly marks would
+// stop. Pushing lanes are already held by the ratchet (a new page+class WARN fails gate.sh --base).
+const KEY_PAGES = new Set(["index.html", "watchlist.html", "bowman-bangers.html", "research.html", "indices.html",
+  "cooper-flagg-rookie-cards.html", "bowman-chrome-baseball-2026.html", "psa-grading-guide.html", "hobby-box-roi-calculator.html",
+  "track-record.html", "blog.html", "pokemon-tcg-2026.html", "destined-rivals-index.html", "topps-chrome-basketball-2026.html"]);
+const KEY_FAIL_CLASSES = new Set(["stale-prices", "graded-claim-unsourced"]);
+const KEY_FAIL_FROM = "2026-12-12";
+const add = (page, level, type, detail) => {
+  if (level === "WARN" && KEY_PAGES.has(page) && KEY_FAIL_CLASSES.has(type)) {
+    if (process.env.AUDIT_KEY_FAIL === "1" && today.toISOString().slice(0, 10) >= KEY_FAIL_FROM) { level = "FAIL"; detail += " — key page (CHARTER §4): FAIL in CI"; }
+    else detail += ` — key page (CHARTER §4): FAIL in CI from ${KEY_FAIL_FROM}`;
+  }
+  findings.push({ page, level, type, detail });
+};
 
 const pages = readdirSync(ROOT).filter((f) => f.endsWith(".html")).sort();
 let pagesWithPrices = 0;
