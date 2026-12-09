@@ -1691,7 +1691,7 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
       if (!sig) { var v = txt(en.querySelector('.entry-verdict strong')).match(/verdict:\s*([a-z]+)/i); sig = v ? v[1] : ''; }
       if (!en.id) en.id = 'bb-' + slug(key);
       rank++;
-      rows.push({ key: key, rank: parseInt(txt(rk), 10) || rank, name: name, sub: txt(en.querySelector('.entry-sport-tag')), price: txt(en.querySelector('.price-main')), sig: sig.toUpperCase(), id: en.id, el: null });
+      rows.push({ key: key, rank: parseInt(txt(rk), 10) || rank, name: name, sub: txt(en.querySelector('.entry-sport-tag')), price: (function () { var pm = txt(en.querySelector('.price-main')); if (pm) return pm; var sm = txt(en.querySelector('.price-sub')).match(/Sold mark (\$[\d,]+(?:\.\d+)?)/); return sm ? sm[1] : ''; })(), sig: sig.toUpperCase(), id: en.id, el: null });
     });
     rows.sort(function (a, b) { return a.rank - b.rank; });
     rank = rows.length;
@@ -1840,7 +1840,6 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
         </div>
         <div class="entry-price-block">
           <div class="price-label">Chrome Auto (eBay sold)</div>
-          <div class="price-main">~$105–$135</div>
           <div class="price-sub">Sold mark $125.00 · PSA 10 $650.00 <em>(dated sale, Sep 7 2026)</em> · &minus;1.0% vs the Nov 23 sold mark · last sale $120.50 on Nov 30 · 21 sales Oct 31&ndash;Nov 30 · Nov 30</div>
           <div class="entry-since">ON THE BOARD SINCE JUN 12, 2026 · SUGGESTED SIZING 1%–4%</div>
           <div class="rank-hist"><span class="rh-lab">RANK</span><span class="rh-cell">now 1</span><span class="rh-cell">1wk 1</span><span class="rh-cell">1mo 1</span><span class="rh-cell">3mo 3</span></div>
@@ -1885,7 +1884,6 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
         </div>
         <div class="entry-price-block">
           <div class="price-label">Chrome Auto (eBay sold)</div>
-          <div class="price-main">~$85–$110</div>
           <div class="price-sub">Sold mark $90.00 · PSA 10 $720.00 <em>(1 dated sale, Aug 6 2026 &mdash; restored Sep 25, see the correction)</em> · unchanged on the Nov 23 mark, 0.0%, under his $95 floor a fourth read · last sale $136.00 on Nov 30 · 14 sales Oct 31&ndash;Nov 30 · Nov 30</div>
           <div class="entry-since">ON THE BOARD SINCE JUN 12, 2026 · SUGGESTED SIZING 2%–6%</div>
           <div class="rank-hist"><span class="rh-lab">RANK</span><span class="rh-cell">now 2</span><span class="rh-cell">1wk 2</span><span class="rh-cell">1mo 2</span><span class="rh-cell">3mo 1</span></div>
@@ -1929,7 +1927,6 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
         </div>
         <div class="entry-price-block">
           <div class="price-label">Chrome Auto (eBay sold)</div>
-          <div class="price-main">~$50–$70</div>
           <div class="price-sub">Sold mark $67.00 · PSA 10 $492.00 <em>(dated sale, Aug 17 2026)</em> · &minus;3.6% vs the Nov 23 sold mark, the board&rsquo;s bottom move · last sale $72.79 on Nov 30 · 14 sales Oct 31&ndash;Nov 30 · Nov 30</div>
           <div class="entry-since">ON THE BOARD SINCE AUG 18, 2026 · SUGGESTED SIZING 1%–4%</div>
           <div class="rank-hist"><span class="rh-lab">RANK</span><span class="rh-cell">now 3</span><span class="rh-cell">1wk 3</span><span class="rh-cell">1mo 4</span><span class="rh-cell">3mo 4</span></div>
@@ -1967,7 +1964,6 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
         </div>
         <div class="entry-price-block">
           <div class="price-label">Chrome Auto (eBay sold)</div>
-          <div class="price-main">~$60–$85</div>
           <div class="price-sub">Sold mark $66.90 · PSA 10 <em>no verified sale</em> · +0.4% vs the Nov 23 sold mark · last sale $83.22 on Nov 30 · 10 sales Oct 31&ndash;Nov 30 · Nov 30</div>
           <div class="entry-since">ON THE BOARD SINCE SEP 8, 2026 · SUGGESTED SIZING 1%–4%</div>
           <div class="rank-hist"><span class="rh-lab">RANK</span><span class="rh-cell">now 4</span><span class="rh-cell">1wk 4</span><span class="rh-cell">1mo 3</span><span class="rh-cell">3mo —</span></div>
@@ -2010,7 +2006,6 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
         </div>
         <div class="entry-price-block">
           <div class="price-label">Chrome Auto (eBay sold)</div>
-          <div class="price-main">~$40&ndash;$60</div>
           <div class="price-sub">Sold mark $51.00 · PSA 10 $76.00 <em>(1 dated sale, Aug 21 2026)</em> · +1.0% vs the Nov 23 sold mark, the board&rsquo;s top move · last sale $79.99 on Nov 24 · 9 sales Oct 31&ndash;Nov 30 · Nov 30</div>
           <div class="entry-since">ON THE BOARD JUN 12 &ndash; SEP 8, 2026, AND AGAIN SINCE NOV 10, 2026 · SUGGESTED SIZING 1%–4%</div>
           <div class="rank-hist"><span class="rh-lab">RANK</span><span class="rh-cell">now 5</span><span class="rh-cell">1wk 5</span><span class="rh-cell">1mo —</span><span class="rh-cell">3mo 5</span></div>
