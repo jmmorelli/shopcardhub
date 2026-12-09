@@ -11,6 +11,8 @@
  * are preferred when the nightly ships them non-null). Every write is guarded by the target
  * element's presence, so hosts still on the 4-cell markup render exactly as before. */
 (function () {
+  // Dec 9 2026 (Deputy CoS, P5): a hammer-basis figure needs >= 5 closes (STATE standing rule); fewer prints the count only.
+  var HAM_MIN = 5;
   'use strict';
   var FEED = '/feed';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -108,7 +110,7 @@
       var h = a[0], m = a[1];
       var e = h[KEY]; var box = $('chart'); if (!e || !box) return;
       var b = m && (m[KEY] || (m.byKey && m.byKey[KEY]) || (m.cards && m.cards[KEY]));
-      var ref = b && b.hammerMedian != null && isFinite(b.hammerMedian) && (b.hammers || []).length ? b.hammerMedian : null;
+      var ref = b && b.hammerMedian != null && isFinite(b.hammerMedian) && (b.hammers || []).length >= HAM_MIN ? b.hammerMedian : null;
       var pts = (e.series || []).filter(function (p) { return p && p.p != null && isFinite(p.p); });
       set('chart-n', pts.length + ' nightly point' + (pts.length === 1 ? '' : 's') + (pts.length ? ' · ' + dstr(pts[0].d) + ' → ' + dstr(pts[pts.length - 1].d) : ''));
       if (pts.length < 2) { box.innerHTML = '<div class="cp-empty">' + pts.length + ' point so far — the line fills in one point per night as the engine re-marks this card.</div>'; return; }
@@ -142,7 +144,7 @@
       var hs = (b.hammers || []).filter(function (v) { return v != null && isFinite(v); }); var n = hs.length;
       var c = d && (d.cards || []).filter(function (x) { return x.key === KEY; })[0];
       var last = c && c.last != null ? c.last : null;
-      if ($('ham') && n && b.hammerMedian != null) {
+      if ($('ham') && n >= HAM_MIN && b.hammerMedian != null) {
         set('ham', fmt(b.hammerMedian));
         set('ham-s', n + ' last bid' + (n === 1 ? '' : 's') + ' · a floor');
       }
@@ -150,11 +152,11 @@
       if (!n && !b.watching) return;
       if (root.classList.contains('cp-t1')) {
         box.innerHTML = '<div class="cp-closes">' + (n ? hs.slice().sort(function (p, q) { return q - p; }).map(function (v) { return '<span class="c">' + fmt(v) + '</span>'; }).join('') : '<span class="cp-empty">No watched close yet — asks only.</span>') +
-          '<span class="m">' + (n ? n + ' close' + (n === 1 ? '' : 's') + ' · median ' + fmt(b.hammerMedian) + ' · ' : '') + (b.watching || 0) + ' live auction' + (b.watching === 1 ? '' : 's') + ' watched nightly</span></div>';
+          '<span class="m">' + (n ? n + ' close' + (n === 1 ? '' : 's') + (n >= HAM_MIN ? ' · median ' + fmt(b.hammerMedian) : ' · median shown at ' + HAM_MIN + '+') + ' · ' : '') + (b.watching || 0) + ' live auction' + (b.watching === 1 ? '' : 's') + ' watched nightly</span></div>';
       } else {
         box.innerHTML = '<div class="cp-hammers">' +
           '<div class="cp-cell"><div class="l">Closed auctions · 30d</div><div class="v">' + n + '</div><div class="s">ended with a bid on them</div></div>' +
-          '<div class="cp-cell"><div class="l">Median last bid</div><div class="v">' + (b.hammerMedian != null ? fmt(b.hammerMedian) : '—') + '</div><div class="s">a floor, not the sale price</div></div>' +
+          '<div class="cp-cell"><div class="l">Median last bid</div><div class="v">' + (n >= HAM_MIN && b.hammerMedian != null ? fmt(b.hammerMedian) : '—') + '</div><div class="s">' + (n >= HAM_MIN ? 'a floor, not the sale price' : 'shown at ' + HAM_MIN + '+ closes') + '</div></div>' +
           '<div class="cp-cell"><div class="l">Watching</div><div class="v">' + (b.watching || 0) + '</div><div class="s">live auctions tracked nightly</div></div></div>';
       }
     }).catch(function () {});

@@ -30,7 +30,7 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DRY = process.argv.includes("--dry");
 const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7) || null;
 const FEED_BASE = process.env.FEED_BASE || "https://www.shopcardhub.com/feed";
-const JS_V = 7; // bump when js/engine-block.js changes (cache-buster on the <script> tag)
+const JS_V = 8; // bump when js/engine-block.js changes (cache-buster on the <script> tag)
 const STATS_V = 1; // js/engine-stats.js (shared return math) — loaded before engine-block.js
 const EPN = "mkcid=1&mkrid=711-53200-19255-0&siteid=0&mkevt=1&campid=5339155990&toolid=10001";
 
@@ -152,7 +152,14 @@ try {
     : JSON.parse(fs.readFileSync(path.join(FEED_BASE, "prices-latest.json"), "utf8"));
 } catch { latest = null; }
 const latestBy = new Map(((latest && latest.cards) || []).map((c) => [c.key, c]));
-const day = (latest && latest.day) || new Date().toISOString().slice(0, 10);
+// Dec 9 2026 (Deputy CoS, P4): no feed → no bake. The old fallback stamped data-prices-updated with TODAY on pages whose marks
+// it could not read ("no verified mark yet"), which blanked the marks AND made the stale-price gate read the page as fresh.
+// The previous bake stays live until a run can read the feed.
+if (!latest || !latest.day || !Array.isArray(latest.cards)) {
+  console.error(`build-engine-blocks: prices-latest.json unavailable from ${FEED_BASE} — no pages written (the previous bake stays live)`);
+  process.exit(2);
+}
+const day = latest.day;
 
 export function hostOf(c) { return c.slug && exists(c.slug + ".html") ? c.slug : null; }
 
