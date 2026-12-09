@@ -7590,6 +7590,17 @@
           "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1); tools/qa: move-guard, recon-math, reprint-filter, x-board-guards, vault-migration all pass",
           "liveVerified": "2026-12-09 ~07:25Z: site-gates workflow on 863b5d45 completed success (includes the new unit-test block). Tools/CI only, no page output changed.",
           "rollback": "git revert 863b5d45"
+        },
+        {
+          "date": "2026-12-09",
+          "commits": [
+            "8d16d6fd",
+            "1b548ade"
+          ],
+          "by": "Deputy CoS (attended, R48 a-1) — CoS intake ruling O-190 (Dec 9 07:13Z): D-03 gate ratchet merged (tools/gate.sh: a new audit-prices page+class WARN not on the base fails); D-02 copy: 'Asks proxy solds' → 'These are asking prices, not sales…' (build-card-pages, build-engine-blocks; dest.py generator text only), pages regenerated from the Dec 8 feed",
+          "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1)",
+          "liveVerified": "2026-12-09 ~07:45Z: /card-gage-jump and /pitch-black-set-guide show 'These are asking prices, not sales' and data-prices-updated=2026-12-08; /cards data-prices-updated=2026-12-08; Vercel status success on 1b548ade.",
+          "rollback": "git revert 1b548ade 8d16d6fd"
         }
       ]
     },
