@@ -735,8 +735,9 @@ and the charter points at it. **If you see a day in any other document, this tab
 > running** (Measurement), or on Mo's word; the CoS checks on Mon Jan 11 2027. R27 Am. 3 and `claude/goal-league/RULES.md`
 > stand for the day it reopens.
 >
-> **Model line.** The Sep 27 "every lane on opus-5-5" rule no longer describes the live list: nine enabled lanes run on
-> sonnet. From today the intended model per lane is the Model column of `claude/cos/ORG-SLA.md`; Ops reports drift against
+> **Model line (Mo, in chat, 2026-12-08: "I made the model change. Our usage was too high. There were too many things
+> that could be moved to cheaper models").** This supersedes the Sep 27 "every lane on opus-5-5" rule: nine enabled lanes
+> run on sonnet by Mo's own change, and cheaper is the default where the work allows. From today the intended model per lane is the Model column of `claude/cos/ORG-SLA.md`; Ops reports drift against
 > that column. A model change is Mo's or an attended CoS sitting's.
 >
 > **Build Loop wording.** R49 (b) says "every hour". The Loop ran every 6 hours from Nov 30 (Mo, usage) and runs twice a
