@@ -433,7 +433,9 @@
     return Object.keys(SCREENS).map(function (id) {
       var sm = screenMeta(model, id);
       return '<tbody data-screen-body="' + id + '" data-name="' + esc(sm.name) + '" data-meta="' + esc(sm.meta) + '"' + (id === active ? '' : ' hidden') + '>' + renderScreen(model, id) + '</tbody>';
-    }).join('\n');
+    }).join('\n') +
+      // Q-169 (CoS weekly Dec 9, R35 item 7): label only. The Signal column is the engine's ask-side read, never a /bowman-bangers board call.
+      '\n<tfoot><tr><td colspan="14" class="empty scr-legend">Signal: engine signal from eBay asks — not a board call. <a href="/bowman-bangers">Board calls are on the Bangers board ›</a></td></tr></tfoot>';
   }
   /* Ending Soon (homepage rework, Sep 19 2026): the Auction Desk's live rows on the cards the engine tracks —
    * auctions with a bid first, soonest close first, one family tag per row so a reader knows which desk it belongs to.
