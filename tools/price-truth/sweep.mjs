@@ -213,6 +213,8 @@ for (const [tk, v] of Object.entries(IDX)) {
     const esc = String(b.name).replace(/&/g, "&amp;").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const cell = new RegExp(`<span class="cn">${esc} #${String(b.num).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^]*?</small>`).exec(html);
     const narrated = !cell || /recent sales/.test(cell[0]);
+    // Dec 10 2026: a ptHold row prints "raw mark being re-read" and no number in the strip → GREEN with its expiry, never hidden.
+    if (b.ptHold && cell && /being re-read/.test(cell[0])) { add(4, G, `${tk}#${b.num}-held`, `${tk} strip: ${b.name} #${b.num} raw held (ptHold) until ${b.ptHold.until}, prints "being re-read"`, { page: v.page }); continue; }
     if (narrated) add(4, R, `${tk}#${b.num}`, `${tk} strip/plain read: ${b.name} #${b.num} $${b.price} narrated as "recent sales" on ${b.n30} sale(s)`, { page: v.page });
     else add(4, A, `${tk}#${b.num}-thin`, `${tk} strip: ${b.name} #${b.num} $${b.price} on ${b.n30} sale(s), disclosed "thin" in the strip`, { page: v.page });
   }

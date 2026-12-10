@@ -2,10 +2,10 @@
   "_comment": "Price Truth raw-mark display holds (charter step 3, 'hold first'). A held card's raw mark stays in data/indices.json and in the index level (no restatement); every surface that prints it as a price, a move or a ratio prints 'being re-read' instead until `until`, or until the line is removed. Applied by tools/lib/pt-holds.mjs (tagPtHold at every sector bake/save).",
   "raw": {
     "bs1e-4": {
-      "since": "2026-11-18",
-      "until": "2026-12-03",
-      "shown": 4500,
-      "why": "KB P78 / ledger O-14: the Nov 16 90-day median ($4,500) rests on PriceCharting rows whose titles never say 1st Edition (6 of 10; $500–$4,500); the 4 clean 1st Edition rows median ~$10,100. No sale after Nov 12, so the 'down 36%' move is not a market move. Verifier confirmed Nov 18. Root cause: 1st Edition title check in tools/build-sector-index.mjs (from the Nov 19 mark)."
+      "since": "2026-12-10",
+      "until": "2026-12-17",
+      "shown": 9586.22,
+      "why": "Price Truth Dec 10: the $9,586.22 mark is the median of 2 rows ($12,700 Sep 4, $6,472.44 Sep 14); the Sep 4 row has left the 90-day window and the Dec 7 read proposed $4,486.22 (n2), but the move guard kept the thin prior. PriceCharting ungraded $4,500 (Dec 10 page) / $4,152 (Dec month); no clean 1st Ed raw sale since mid-September near $9.6k. Re-logged 🟡 Dec 7-9 (3-day rule). Verifier confirmed Dec 10. Releases at the first mark after Dec 17, or when the Thu Dec 10 mark (second read within 20% of $4,486) replaces the prior."
     },
     "bs1e-2": {
       "since": "2026-11-20",

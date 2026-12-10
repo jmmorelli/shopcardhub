@@ -48,7 +48,10 @@ function cardPage(p) {
   return fs.existsSync(path.join(ROOT, slug + '.html')) ? `${SITE}/${slug}` : null;
 }
 const cleanSold = b => b && typeof b.price === 'number' && b.price > 0 && /^\d{4}-\d{2}-\d{2}$/.test(b.asOf || '')
-  && !b.carried && /^sold\b/i.test(b.basis || '') && !/carried/i.test(b.basis || '');
+  && !b.carried && /^sold\b/i.test(b.basis || '') && !/carried/i.test(b.basis || '')
+  // Price Truth, Dec 10 2026: a raw mark on a Price Truth hold (ptHold, tools/lib/pt-holds.mjs) or an unconfirmed move-guard
+  // read (heldMove) prints no number on any surface; the feed listed BS1E Charizard #4 at $9,586.22 while the page said "re-read".
+  && !b.ptHold && !b.heldMove;
 
 const indices = [];
 for (const [k, x] of Object.entries(idx)) {
