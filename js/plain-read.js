@@ -141,7 +141,6 @@
      * "move" is the mark correcting, not the card moving (NDC1E Hitmontop #3 $30 → $67) */
     /* Price Truth Nov 20 2026: a mark on fewer than 3 sales (thin holo row, wn/n30 < 3) is never the "biggest move" — ND1E Shining
      * Kabutops #108 printed "▼ 53%" on two September sales when the 1st Edition title check thinned its rows. */
-    function thinN(c) { var nn = c.wn != null ? c.wn : c.n30; return typeof nn === 'number' && nn < 3; }
     var movers = basket.filter(function (c) { return typeof c.prevPrice === 'number' && c.prevPrice > 0 && c.price >= 10 && !c.heldMove && !c.reread && !c.ptHold && !thinN(c); })
       .map(function (c) { return { c: c, p: (c.price / c.prevPrice - 1) * 100 }; })
       .filter(function (m) { return Math.abs(m.p) >= 1; })
@@ -157,8 +156,10 @@
     }
     var rr = wk != null && !measureChanged ? heldShare(basket) : null;
     var br = !rr && cost && prevRow && wk != null && !measureChanged ? breadth(basket, String(prevRow.date).slice(0, 10)) : null;
+    var th = !rr && wk != null && !measureChanged ? thinShare(basket, r.divisor, level) : null;
+    if (th && br && br.top && br.top.c !== th.c) br = null;   // never name another card the biggest move over the thin row
     return { n: n, level: level, wk: wk, since: since, basket: basket, name: name, started: started, baseTxt: baseTxt, sinceLbl: sinceLbl,
-      top: top, mover: movers.length && !measureChanged ? movers[0] : null, v: rr ? { w: 'Being re-read', c: '' } : weekFirst(verdict(wk), wk, since, wkLbl), cost: cost, wkLbl: wkLbl, br: br, rr: rr, asOf: day(h[n - 1].date) };
+      top: top, mover: movers.length && !measureChanged && !th ? movers[0] : null, th: th, v: rr ? { w: 'Being re-read', c: '' } : weekFirst(verdict(wk), wk, since, wkLbl), cost: cost, wkLbl: wkLbl, br: br, rr: rr, asOf: day(h[n - 1].date) };
   }
 
   /* Q-001 · Pokémon KB P69 (Build Loop, Nov 26 2026): when cards whose marks are being re-read (ptHold, reread, heldMove) carry
@@ -166,6 +167,32 @@
    * the heat word say "re-read" instead. Label only: the level, the cost and every figure are unchanged. Mirrored in
    * tools/lib/home-v2.mjs (heldShare) for the home rows. */
   function isHeldRow(c) { return !!(c && (c.ptHold || c.reread || c.heldMove)); }
+  function thinN(c) { var nn = c.wn != null ? c.wn : c.n30; return typeof nn === 'number' && nn < 3; }
+  /* O-49 / IW 2026-12-07 F2 (CoS ruling Dec 7 2026, "F2 is GO" Dec 9; display only; Price Truth Dec 10 2026): when one thin row
+   * (fewer than 3 sales, not held) carries more than half of the latest mark's move, the read names that row, its sale count and
+   * the move without it, over the window the rows' own previous marks give (each row carries only its previous mark, so the week
+   * base cannot be split by card; Loop Q-159). BS1E Dec 3: +16.6%, of which Charizard #4 on 2 sales was ~95%; without it +1.4%.
+   * No other card is named the biggest move over it. Level, marks and figures unchanged. */
+  function thinShare(basket, divisor, level) {
+    if (!(divisor > 0) || !(level > 0)) return null;
+    var tot = 0, top = null;
+    (basket || []).forEach(function (c) {
+      if (typeof c.prevPrice !== 'number' || !(c.prevPrice > 0) || !(c.price > 0)) return;
+      var d = (c.price - c.prevPrice) * (typeof c.w === 'number' ? c.w : 1);
+      tot += d;
+      if (!isHeldRow(c) && thinN(c) && (!top || Math.abs(d) > Math.abs(top.d))) top = { c: c, d: d };
+    });
+    if (!top || !top.d || !tot || (top.d < 0) !== (tot < 0) || !(Math.abs(top.d) > 0.5 * Math.abs(tot))) return null;
+    var prevLvl = level - tot / divisor; if (!(prevLvl > 0) || Math.abs(tot / divisor / prevLvl) < 0.01) return null;   // a level move under 1% is not narrated
+    var nn = top.c.wn != null ? top.c.wn : top.c.n30;
+    return { c: top.c, d: top.d, n: nn, win: top.c.win || null, since: top.c.prevAsOf || null, share: top.d / tot,
+      all: tot / divisor / prevLvl * 100, without: (tot - top.d) / divisor / prevLvl * 100 };
+  }
+  function thinTxt(f) {
+    var t = f.th; if (!t) return '';
+    return ' Most of the move' + (t.since ? ' since ' + day(t.since) : '') + ' is ' + cardNm(t.c) + ', on ' + t.n + ' sale' + (t.n === 1 ? '' : 's') + (t.win ? ' in ' + t.win + ' days' : '') +
+      '; without it the index is ' + (Math.abs(t.without) < 0.05 ? 'flat' : pctTxt(t.without)) + (t.since ? ' since then' : '') + '.';
+  }
   function heldShare(basket) {
     var tot = 0, held = 0, n = 0;
     (basket || []).forEach(function (c) {
@@ -233,7 +260,7 @@
       var chg = Math.abs(f.since) < 0.5 ? 'about the same as now' : 'so they are about ' + Math.abs(f.since).toFixed(0) + '% ' + (f.since < 0 ? 'cheaper' : 'pricier') + ' now';
       s = '<b>' + money(c.now) + '</b> buys one raw copy of each of ' + (/^\d/.test(f.name) ? 'the ' + what + ' (' + c.n + ' cards)' : 'the ' + c.n + ' ' + what) + ' today (' + c.basis + ', ' + c.asOf + '). The same cards cost about <b>' + money(c.then) + '</b> ' + when + ', ' + chg;
       if (f.rr) s += '; the move ' + f.wkLbl + ' rests mostly on ' + nCards(f.rr.n) + ' whose prices are being re-read, so we do not call it yet.';
-      else if (f.wk != null) s += '; ' + (Math.abs(f.wk) < 0.05 ? 'flat' : (f.wk < 0 ? 'down ' : 'up ') + Math.abs(f.wk).toFixed(1) + '%') + ' ' + f.wkLbl + '.' + brTxt(f);
+      else if (f.wk != null) s += '; ' + (Math.abs(f.wk) < 0.05 ? 'flat' : (f.wk < 0 ? 'down ' : 'up ') + Math.abs(f.wk).toFixed(1) + '%') + ' ' + f.wkLbl + '.' + (f.th && !f.br ? thinTxt(f) : brTxt(f));
       else s += '.';
       s += '<span class="pr-sub">Singles only, not sealed boxes or packs.</span>';
     }
@@ -241,7 +268,7 @@
       var vs = f.baseTxt ? 'than ' + f.baseTxt : 'than when we started on ' + f.started;
       s = what + ' are worth <b>' + (Math.abs(f.since) < 0.5 ? 'about the same' : 'about ' + Math.abs(f.since).toFixed(0) + '% ' + (f.since < 0 ? 'less' : 'more')) + '</b> ' + vs;
       if (f.rr) s += '; the move ' + f.wkLbl + ' rests mostly on ' + nCards(f.rr.n) + ' whose prices are being re-read, so we do not call it yet.';
-      else if (f.wk != null) s += '; <b>' + (Math.abs(f.wk) < 0.05 ? 'flat' : (f.wk < 0 ? 'down ' : 'up ') + Math.abs(f.wk).toFixed(1) + '%') + ' ' + f.wkLbl + '</b>.';
+      else if (f.wk != null) s += '; <b>' + (Math.abs(f.wk) < 0.05 ? 'flat' : (f.wk < 0 ? 'down ' : 'up ') + Math.abs(f.wk).toFixed(1) + '%') + ' ' + f.wkLbl + '</b>.' + thinTxt(f);
       else s += '.';
     }
     return '<p><span class="pr-v ' + f.v.c + '">' + f.v.w + '</span> ' + s + '</p>';
@@ -252,16 +279,17 @@
   function tileTop(f) { return f.top ? esc(f.top.name) + (f.top.num ? ' <small>#' + esc(f.top.num) + (f.top.cc ? ' · Classic Collection reprint' : '') + '</small>' : '') : 'No priced card yet'; }
   function tileTopV(f) { return f.top ? (f.top.ptHold ? '<small>raw mark being re-read</small>' : money(f.top.price) + '<small>recent sales</small>') : ''; }   // ptHold: Price Truth hold (tools/lib/pt-holds.mjs)
   /* R23: on a dollar basket with the shared week window, the tile names the card that moved the index most (largest $ change) */
-  function mvOf(f) { return f.br ? f.br.top : f.mover; }
-  function tileMv(f) { if (f.br) return cardNm(f.br.top.c, true); return f.mover ? esc(f.mover.c.name) + (f.mover.c.num ? ' <small>#' + esc(f.mover.c.num) + (f.mover.c.cc ? ' · Classic Collection reprint' : '') + '</small>' : '') : (f.wk == null ? 'Nothing to compare yet' : 'No card moved 1% or more'); }
+  function mvOf(f) { return f.br ? f.br.top : f.th && !f.mover ? f.th : f.mover; }
+  function tileMv(f) { if (f.br) return cardNm(f.br.top.c, true); if (f.th && !f.mover) return cardNm(f.th.c, true); return f.mover ? esc(f.mover.c.name) + (f.mover.c.num ? ' <small>#' + esc(f.mover.c.num) + (f.mover.c.cc ? ' · Classic Collection reprint' : '') + '</small>' : '') : (f.wk == null ? 'Nothing to compare yet' : 'No card moved 1% or more'); }
   /* Retention B (Nov 1 2026): the tile compares each card with its previous mark (3–4 days on a Mon/Thu set, longer after a
    * missed mark), so its header names that window when it is not a week — never "this week" over 4 or 11 days. */
   function tileMvK(f) {
     if (f.br) return 'Moved the index most ' + f.wkLbl;
+    if (f.th && !f.mover) return f.th.since ? 'Most of the move since ' + day(f.th.since) : 'Most of the move';
     var c = f.mover && f.mover.c, d = c && c.asOf && c.prevAsOf ? spanDays(c.asOf, c.prevAsOf) : null;
     return d == null || (d >= 5 && d <= WEEK_MAX_DAYS) ? 'Biggest move this week' : 'Biggest move since ' + day(c.prevAsOf);
   }
-  function tileMvV(f) { if (f.br) { var t = f.br.top; return (t.d < 0 ? '▼ ' : '▲ ') + money(Math.abs(t.d)) + '<small>' + (t.p < 0 ? '−' : '+') + Math.abs(t.p).toFixed(0) + '% ' + f.wkLbl + '</small>'; } return f.mover ? (f.mover.p < 0 ? '▼ ' : '▲ ') + Math.abs(f.mover.p).toFixed(0) + '%<small>since last update</small>' : ''; }
+  function tileMvV(f) { if (f.br) { var t = f.br.top; return (t.d < 0 ? '▼ ' : '▲ ') + money(Math.abs(t.d)) + '<small>' + (t.p < 0 ? '−' : '+') + Math.abs(t.p).toFixed(0) + '% ' + f.wkLbl + '</small>'; } if (f.th && !f.mover) return '<small>thin · ' + f.th.n + ' sale' + (f.th.n === 1 ? '' : 's') + (f.th.win ? ' in ' + f.th.win + ' days' : '') + ' · without it ' + (Math.abs(f.th.without) < 0.05 ? 'flat' : pctTxt(f.th.without)) + '</small>'; return f.mover ? (f.mover.p < 0 ? '▼ ' : '▲ ') + Math.abs(f.mover.p).toFixed(0) + '%<small>since last update</small>' : ''; }
   /* BET-20261120-1 (CEO Desk Nov 20; Night Crew Nov 23): in a concentrated week (one card made up half the move or more) the
    * "moved the index most" tile gets one eBay button for that card. The generator passes opts.mvUrl(card) = the exact search
    * its own table row uses, with customid=index-mover-<page slug>; no opts.mvUrl or a broad/mixed week = no button. */
@@ -481,7 +509,7 @@
     if (!document.querySelector('.idx-chart[data-ticker]')) return;
     (window.schIdx = window.schIdx || function () { return window.__schIdxP || (window.__schIdxP = fetch('/data/indices.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { window.__schIdxP = null; throw e; })); })().then(mount).catch(function () {});
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { facts: facts, heldShare: heldShare, marksOf: marksOf, stripChip: stripChip, bakeParts: bakeParts, howWrap: howWrap, finishCost: finishCost, PR_CSS: css };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { facts: facts, heldShare: heldShare, thinShare: thinShare, marksOf: marksOf, stripChip: stripChip, bakeParts: bakeParts, howWrap: howWrap, finishCost: finishCost, PR_CSS: css };
   if (!HAS_DOM) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
