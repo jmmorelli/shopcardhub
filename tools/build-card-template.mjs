@@ -159,7 +159,7 @@ ${o.sib ? `<div class="cdp-sibw">${o.sib}</div>\n` : ""}
 ${footer}
 
 <script src="/js/grade-links.js?v=2" defer></script>
-<script src="/js/card-page.js?v=12" defer></script>
+<script src="/js/card-page.js?v=13" defer></script>
 <script src="/js/shop-spread.js?v=9" defer></script>
 <script src="/js/card-img.js?v=4" defer></script>
 <script src="/js/vault-track.js?v=6" defer></script>
@@ -229,9 +229,10 @@ function rankHtml(d, c, nm) {
   return `<p class="cdp-rank">${esc(nm)} ranks ${c.rank} of ${of} by weight in the <a href="${esc(d.page)}">${esc(d.name || d.ticker)}</a>${d.asOf ? ` (mark of ${md(d.asOf)})` : ""}.</p>`;
 }
 export function staticSlug(c) {
-  const p = String(c.path || "").split("/"); let nm = p[1] || "";
+  const p = String(c.path || "").split("/"); let nm = p[1] || "", st = p[0] || "";
   try { nm = decodeURIComponent(nm); } catch {}
-  return (nm + "-" + (p[0] || "").replace(/^pokemon-/, "")).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  try { st = decodeURIComponent(st); } catch {}   // Coverage Builder Dec 10 2026: "champion%27s-path" printed /card-…-champion-27s-path
+  return (nm + "-" + st.replace(/^pokemon-/, "")).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 let sold = null;
 try { sold = JSON.parse(fs.readFileSync(path.join(ROOT, "data/feed/sold-marks.json"), "utf8")); } catch { sold = null; }
