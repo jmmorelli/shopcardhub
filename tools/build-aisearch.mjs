@@ -639,6 +639,7 @@ function boxAnswer(slug, p) {
   const mark = bk.map(x => x.asOf).filter(Boolean).sort().at(-1);
   const top = bk.slice().sort((a, b) => b.price - a.price)[0];
   let h = '', t = '', stamp = s.read || src.read;
+  const readDay = stamp;
   if (ok) {
     const ratio = msrp ? s.median / msrp : null;
     const vs = ratio == null ? '' : ratio >= 1.05 ? `${ratio.toFixed(1)} times its ${px2(msrp)} release-day price` : ratio <= 0.95 ? `${Math.round((1 - ratio) * 100)}% under its ${px2(msrp)} release-day price` : `about its ${px2(msrp)} release-day price`;
@@ -671,7 +672,7 @@ ${c.more ? '  .aisb-more { margin:14px 0 0; font-size:14px; line-height:1.5; }\n
 </style>
 <div class="aisb-wrap" id="${esc(c.id)}">
   <div class="aisb" role="region" aria-label="${esc(c.productName)} sold price" data-prices-updated="${stamp}">
-    <div class="aisb-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(stamp)}</div>
+    <div class="aisb-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(readDay)}${stamp !== readDay ? ` &middot; card mark ${timeTag(stamp)}` : ''}</div>
     <h2>${esc(c.h2)}</h2>
     <p class="aisb-a">${h}</p>
     <a class="aisb-go" href="${c.ebay}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${esc(c.item)}',page:location.pathname})">${esc(c.button)}</a>${c.more ? `
@@ -698,6 +699,7 @@ function oneBoxAnswer(slug, p) {
   const top = bk.slice().sort((a, b) => b.price - a.price)[0];
   const mark = top && top.asOf;
   let h = '', t = '', stamp = typeof src.read === 'string' ? src.read : x.asOf;
+  const readDay = stamp;
   if (ok) {
     const win = x.from && x.from !== x.asOf;
     h = `A sealed ${esc(c.productName)} sold for a median <strong>${usd2(x.price)}</strong> on eBay across ${x.n} sales${win ? `, ${timeTag(x.from)} to ${timeTag(x.asOf)}` : ` on ${timeTag(x.asOf)}`}.`;
@@ -731,7 +733,7 @@ ${c.more ? '  .aisb-more { margin:14px 0 0; font-size:14px; line-height:1.5; }\n
 </style>
 <div class="aisb-wrap" id="${esc(c.id)}">
   <div class="aisb" role="region" aria-label="${esc(c.productName)} sold price" data-prices-updated="${stamp}">
-    <div class="aisb-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(stamp)}</div>
+    <div class="aisb-k">${esc(c.eyebrow)} &middot; eBay sold prices read ${timeTag(readDay)}${stamp !== readDay ? ` &middot; card mark ${timeTag(stamp)}` : ''}</div>
     <h2>${esc(c.h2)}</h2>
     <p class="aisb-a">${h}</p>
     <a class="aisb-go" href="${c.ebay}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{item:'${esc(c.item)}',page:location.pathname})">${esc(c.button)}</a>${c.more ? `
