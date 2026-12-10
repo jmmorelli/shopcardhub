@@ -3919,14 +3919,15 @@
     },
     {
       "id": "tuesday-2026-12-08-2",
-      "status": "awaiting-cos",
+      "status": "applied",
       "date": "2026-12-08",
       "area": "ledger",
       "by": "tuesday-board",
       "severity": "LOW",
       "tier": "P2",
       "goal": "G1",
-      "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 89.88, readLabel 'sold mark $89.88 (SportsCardsPro ungraded 30-day median, 13 sales Nov 8-Dec 8, mark of Dec 8 2026) at the Dec 8 board read (entry 90.00 -> 89.88, -0.1%, inside +/-10%)', readDate 2026-12-08, state open, grade null. No other bangers row changes: fischer-buy-2, gonzales-pass, florentino-buy and arquette-buy are final."
+      "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 89.88, readLabel 'sold mark $89.88 (SportsCardsPro ungraded 30-day median, 13 sales Nov 8-Dec 8, mark of Dec 8 2026) at the Dec 8 board read (entry 90.00 -> 89.88, -0.1%, inside +/-10%)', readDate 2026-12-08, state open, grade null. No other bangers row changes: fischer-buy-2, gonzales-pass, florentino-buy and arquette-buy are final.",
+      "decision": "Applied by the Ship Desk 2026-12-10 (365ff1e, CoS desk item D1): v-bb-holliday-watch read 89.88 / readLabel / readDate 2026-12-08; live calls.json shows 89.88."
     }
   ],
   "scoreboard": {
@@ -7653,6 +7654,21 @@
           "gates": "GATE PASS · prices 0/56 · site 0/3 · terminal 0/1 (base 56/3/1) · sweep RED 0 / AMBER 24 / GREEN 47",
           "liveVerified": "curl +90 s of /data/cards/g-trk.json: md99.psa9.m null, held.why v-verifier (see claude/agents/price-truth/LATEST.md)",
           "note": "Hold only; no mark, level, basket or methodology change."
+        },
+        {
+          "date": "2026-12-10",
+          "commits": [
+            "365ff1e",
+            "3fe5dc3",
+            "5968563",
+            "96c6b52",
+            "6b2cd1e",
+            "10ec160"
+          ],
+          "by": "Ship Desk (cloud, R48 c): CoS desk D1 Holliday calls.json read; CoS desk D2 Deal 7e87d6c (/delta-reign-vs-pitch-black re-read Dec 9, /pitch-black-vs-chaos-rising on Dec 7 marks); Coverage Builder Dec 10 (20 TRK cards, TRK re-read, 20 card pages, 19 sitemap rows); Cupertino run 39 (/watchlist empty state). Skipped D3 (already on main as Q-173 02a3de1). Held: CoS weekly nav/30th recipe (nav-drift FAIL on frozen best-hobby-boxes-2026.html).",
+          "gates": "GATE PASS · prices 0/55 · site 0/3 · terminal 0/1 (base 56/3/1) · terminal on price-data feed FAIL 0 / WARN 1 · sweep RED 0 / AMBER 24 / GREEN 48",
+          "liveVerified": "+90 s: calls.json 89.88 ✓; /delta-reign-vs-pitch-black 'Sold prices read Dec 9, 2026' ✓; /card-charizard-103-stormfront 200, card-search.json trk-sf103 = 1 ✓; /watchlist es-act ✓. Deep sweep /watchlist + 2 new card pages at 390/1440 (GA + eBay aborted): scrollWidth = viewport, CLS ≤ 0.001, 0 console errors. No revert.",
+          "rollback": "git revert 10ec160 6b2cd1e 96c6b52 5968563 3fe5dc3 365ff1e"
         }
       ]
     },
