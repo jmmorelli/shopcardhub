@@ -235,7 +235,7 @@
       (spread != null ? '<div class="cdp-spread">A PSA 10 sells for <b>' + (spread >= 100 ? (spread / 100 + 1).toFixed(spread >= 900 ? 0 : 1) + ' times</b> the raw price' : Math.abs(spread).toFixed(0) + '% ' + (spread >= 0 ? 'more' : 'less') + '</b> than raw') + (p62 ? ' · <a href="#cdp-tab-grades" data-tab="grades">' + esc(p62.short) + '&nbsp;›</a>' : '') + '</div>' : '') +
       '<div class="cdp-cta"><a class="cdp-ebay" id="cdp-ebay" data-cid="' + cid + '" target="_blank" rel="sponsored nofollow noopener"></a>' +
       '<a class="cdp-auc" id="cdp-auc" data-cid="' + cid + '" data-mode="auc" target="_blank" rel="sponsored nofollow noopener">Auctions ending soon</a>' +
-      '<button type="button" class="sch-track-card" data-name="' + esc(c.name) + ' #' + esc(c.num) + ' — ' + esc(d.set) + '" data-set="' + esc(d.set) + '" data-cat="pokemon" data-grade="Raw" data-price="' + (raw == null ? '' : raw) + '">★ Watch</button></div>' + nl.html + '</div></div>' +
+      '<button type="button" class="sch-track-card" data-name="' + esc(c.name) + ' #' + esc(c.num) + ' — ' + esc(d.set) + '" data-set="' + esc(d.set) + '" data-cat="pokemon" data-grade="Raw" data-price="' + (raw == null ? '' : raw) + '">★ Watch · see its move next visit</button></div>' + nl.html + '</div></div>' +
       '<div class="cdp-tabs" role="tablist" aria-label="Card sections">' + [['chart', 'Chart'], ['sales', 'Sales'], ['grades', 'Grades'], ['index', 'Index']].map(function (t, i) {
         return '<button type="button" role="tab" id="cdp-tab-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="' + (i === 0) + '" aria-controls="cdp-p-' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
