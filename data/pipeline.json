@@ -7669,6 +7669,16 @@
           "gates": "GATE PASS · prices 0/55 · site 0/3 · terminal 0/1 (base 56/3/1) · terminal on price-data feed FAIL 0 / WARN 1 · sweep RED 0 / AMBER 24 / GREEN 48",
           "liveVerified": "+90 s: calls.json 89.88 ✓; /delta-reign-vs-pitch-black 'Sold prices read Dec 9, 2026' ✓; /card-charizard-103-stormfront 200, card-search.json trk-sf103 = 1 ✓; /watchlist es-act ✓. Deep sweep /watchlist + 2 new card pages at 390/1440 (GA + eBay aborted): scrollWidth = viewport, CLS ≤ 0.001, 0 console errors. No revert.",
           "rollback": "git revert 10ec160 6b2cd1e 96c6b52 5968563 3fe5dc3 365ff1e"
+        },
+        {
+          "date": "2026-12-10",
+          "commits": [
+            "f174969"
+          ],
+          "by": "Price Truth Desk (cloud, R48): hold BS1E Charizard #4 raw $9,586.22 (ptHold Dec 10–17, verifier confirmed); build-index-feed skips ptHold/heldMove rows; sweep check 4 rates held strip cells GREEN.",
+          "gates": "GATE PASS · prices 0/55 · site 0/3 · terminal 0/1 · base 55/3/1 · sweep RED 0 / AMBER 22 / GREEN 50",
+          "liveVerified": "+95 s: /data/cards/bs1e.json bs1e-4 ptHold ✓; /index-feed.json no 9586 ✓; /pokemon-base-set-1st-edition-index 'raw mark being re-read', no $9,586 ✓; /pokemon-base-set-index, /indices, /llms.txt no $9,586 ✓; card-search bs1e-4 null+held ✓.",
+          "rollback": "git revert f174969"
         }
       ]
     },
