@@ -300,7 +300,7 @@ ${rowsHtml}
   const cardList = (dir) => { const rows = movers[dir]; const none = `Nothing moved ${dirWord(dir)} outside its usual range this week.`;
     if (!rows.length) return `<li class="empty">${none}</li>`;
     const thin = rows[0].thin;
-    return (thin ? `<li class="empty note">Nothing cleared the screen ${dirWord(dir)} this week. The biggest moves on cards with no price history yet — thin data, read with care:</li>\n` : "") + rows.map(cardLi).join("\n") +
+    return (thin ? `<li class="empty note">No card with a price history moved ${dirWord(dir)} outside its usual range this week. The biggest moves on cards with no price history yet — thin data, read with care:</li>\n` : "") + rows.map(cardLi).join("\n") +
       (!thin && rows.length < 3 ? `\n<li class="empty">Nothing else moved ${dirWord(dir)} outside its usual range.</li>` : ""); };
   // set rows: set · ticker + the two levels · the two dates (+ "usual range" when |z| < Z_MIN) · 12-month shape · %
   const setLi = (s) => `<li${s.usual ? ' class="usual"' : ""} title="${esc(s.pl.toFixed(2) + " on " + mdy(s.pd) + " → " + s.l.toFixed(2) + " on " + mdy(s.d) + " · z " + z1(s.z) + (s.own ? " (own history " + z1(s.zo) + " · vs the other sets " + z1(s.zx) + ")" : " (vs the other sets only — no monthly history yet)") + " · line: last 12 months")}">` +

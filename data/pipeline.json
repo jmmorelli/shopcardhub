@@ -7724,6 +7724,16 @@
           "gates": "GATE PASS · prices 0/50 · site 0/3 · terminal 0/1 (base 53/3/1 in pending.md) · terminal on price-data feed FAIL 0 / WARN 1 · sweep RED 0 / AMBER 24 / GREEN 86",
           "liveVerified": "+95 s: /pokemon-black-friday-2026 'P64: a quiet fade' = 1 ✓; raw pipeline.json iw-2026-12-10-2 = 1 ✓. Deep sweep /pokemon-black-friday-2026 at 390/1440 (GA + eBay aborted): scrollWidth = viewport, CLS 0, 0 console errors. No revert.",
           "rollback": "git revert 332112d 12d5d12"
+        },
+        {
+          "date": "2026-12-11",
+          "commits": [
+            "this commit (Task-key: site-sweep, 2026-12-11)"
+          ],
+          "by": "Site Sweep (scheduled, cloud, R48 a; Authority: Mo 2026-09-27)",
+          "gates": "GATE PASS · prices 0/50 · site 0/3 · terminal 0/1 · base 50/3/1 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (standing roman-anthony-sapphire)",
+          "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-11.md",
+          "note": "Home 'What moved this week' thin-data note (HOME:movers2, generated): 'Nothing cleared the screen up this week.' → 'No card with a price history moved up outside its usual range this week.' Changed in tools/lib/home-v2.mjs and re-baked with build-home.mjs (FEED_BASE = price-data worktree); index.html diff is that one line; home-v2.html preview re-derived."
         }
       ]
     },
