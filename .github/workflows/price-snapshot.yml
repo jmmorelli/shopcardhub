@@ -290,6 +290,10 @@ jobs:
             # (one date with the lead). Reads data/indices.json only; warn-only (a guard refusal keeps the previous bake).
             if node tools/build-pb-guide-marks.mjs > /dev/null; then git add pitch-black-set-guide.html
             else echo "::warning::build-pb-guide-marks refused - the PB guide keeps its previous bake"; git checkout -- pitch-black-set-guide.html 2>/dev/null || true; fi
+            # Q-175 (Build Loop, Dec 11 2026; Dec 12 key-page gate item 4): /pokemon-tcg-2026 table, set blocks, levels and
+            # stamp follow the AH26/CR26/PB26 marks. Reads data/indices.json only; warn-only (a guard refusal keeps the bake).
+            if node tools/build-tcg26-marks.mjs > /dev/null; then git add pokemon-tcg-2026.html
+            else echo "::warning::build-tcg26-marks refused - pokemon-tcg-2026 keeps its previous bake"; git checkout -- pokemon-tcg-2026.html 2>/dev/null || true; fi
             # Q-112 (Build Loop, Nov 30 2026; LEDGER O-148): the six Collector's Desks re-read their cells after the graded ladder
             # above, so no desk prints last week's PSA/TAG cells under this week's stamp. Reads repo marks only; warn-only.
             if node tools/build-collectors-desk.mjs > /dev/null; then git add best-charizard-cards.html best-lugia-cards.html best-gengar-cards.html best-mewtwo-cards.html best-umbreon-cards.html best-pikachu-cards.html
