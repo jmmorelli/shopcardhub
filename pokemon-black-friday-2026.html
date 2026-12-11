@@ -535,6 +535,9 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
   @media (max-width:600px) {
     html body .sp .sp-jump { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
     html body .sp .sp-jump::-webkit-scrollbar { display:none; }
+    /* P64: a quiet fade at the right edge says the row scrolls on; it sticks to the screen edge and is gone once the last chip is in view. */
+    html body .sp .sp-jump::after { content:""; flex:0 0 32px; margin-left:-32px; position:sticky; right:-16px; align-self:stretch; background:linear-gradient(to right,rgba(0,0,0,0),#000); pointer-events:none; }
+    html body .sp .sp-jump a:last-of-type { margin-right:40px; }
     html body .bf-cal { padding:20px; border-radius:12px; }
     html body .bf-cal h3 { font-size:17px; }
     html body .bf-cal li { grid-template-columns:84px minmax(0,1fr); gap:12px; }
