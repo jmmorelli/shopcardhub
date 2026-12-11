@@ -15,6 +15,13 @@ const IN = path.join(ROOT, 'data/grades-inputs.json');
 const OUT = path.join(ROOT, 'data/grades.json');
 const PAGE = path.join(ROOT, 'bowman-bangers.html');
 const CHECK = process.argv.includes('--check');
+// Prices (Price Truth, Dec 11 2026; BLOCKED desk row (c) / O-196 (1)): the Sep 24 hand-read px block went stale
+// (Value $144.63 beside a $125.00 board mark). Prices now come from the nightly sold feed, never typed:
+// data/feed/sold-history.json (daily 30-day median + n30 per card) at PRICE_DAY = the board's own "sold marks of"
+// stamp on bowman-bangers.html (so the grades and the board print the same mark), else the feed's latest day.
+// The Sep 24 inputs' med30 is the only point before the series starts (same basis: 30-day median of dated sales).
+const FEED_HIST = path.join(ROOT, 'data/feed/sold-history.json');
+const SOLD_PREFIX = 'sold:baseball-cards-2026-bowman-chrome-prospect-autograph/';
 
 export const MODEL = {
   version: 1,
@@ -87,6 +94,15 @@ function pathScore(p) {
 }
 
 function momentum(p) {
+  const q = p.feed;
+  if (q) {
+    // feed path: 1-month and ~3-month change in the 30-day sold median; a card under 3 sales in 30 days has no
+    // 30-day mark (the feed's own rule), so it is not graded on momentum
+    if (!q.now || q.now.n30 < 3 || !q.m1 || !q.m3) return { score: null, parts: { reason: `${q.now ? q.now.n30 : 0} sale${q.now && q.now.n30 === 1 ? '' : 's'} in the 30 days to ${fmtD(q.day)} — not graded` } };
+    const a = ln(q.now.p / q.m1.p), b = ln(q.now.p / q.m3.p);
+    const s = (0.5 * a + 0.25 * b) / 0.75;
+    return { score: clamp(50 + 150 * s), parts: { chg1m: r1((q.now.p / q.m1.p - 1) * 100), chg3m: r1((q.now.p / q.m3.p - 1) * 100), base3m: q.m3.d, day: q.day } };
+  }
   const m = p.px.m, now = m[m.length - 1];
   if (!p.px.n30 && daysSince(p.px.last) > 30) return { score: null, parts: { reason: 'no sale in 30 days — not graded' } };
   const m1 = ln(now / m[m.length - 2]), m3 = ln(now / m[m.length - 4]);
@@ -96,6 +112,7 @@ function momentum(p) {
 }
 
 function liquidity(p) {
+  if (p.feed) { const n = p.feed.now ? p.feed.now.n30 : 0; return { score: clamp(100 * ln(1 + n) / ln(31)), parts: { sales30: String(n), day: p.feed.day } }; }
   const n = p.px.n30;
   return { score: clamp(100 * ln(1 + n) / ln(31)), parts: { sales30: n + (p.px.n30cap ? '+' : ''), last: p.px.last } };
 }
@@ -108,6 +125,7 @@ function daysSince(d) { return (Date.parse(INPUT.asOf) - Date.parse(d)) / 864e5;
 // of price on fundamentals explained under 10% of the spread on Sep 24 — this market prices
 // narrative as much as tools — so a relative read is the honest one; the fit is published beside it.
 function valueAll(rows) {
+  rows = rows.filter(r => r.priceNow);
   const n = rows.length;
   const z = xs => { const m = xs.reduce((a, x) => a + x, 0) / n, sd = Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / (n - 1)); return xs.map(x => (x - m) / sd); };
   const zf = z(rows.map(r => r.fund)), zp = z(rows.map(r => ln(r.priceNow)));
@@ -120,24 +138,58 @@ function valueAll(rows) {
 }
 
 const INPUT = JSON.parse(fs.readFileSync(IN, 'utf8'));
+const HIST = (() => { try { return JSON.parse(fs.readFileSync(FEED_HIST, 'utf8')); } catch { return null; } })();
+const PRICE_DAY = (() => {
+  if (!HIST) return null;
+  const m = fs.readFileSync(PAGE, 'utf8').match(/data-prices-updated="(\d{4}-\d{2}-\d{2})">[^<]*sold marks of/);
+  if (m) return m[1];
+  let last = null; for (const v of Object.values(HIST)) for (const x of v.series || []) if (!last || x.d > last) last = x.d;
+  return last;
+})();
+const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+function feedFor(p) {
+  if (!HIST || !PRICE_DAY) return null;
+  const h = HIST[SOLD_PREFIX + p.slug + '-' + p.card.replace(/^#/, '').toLowerCase()];
+  if (!h) return null;
+  const pts = [...(p.px.med30 ? [{ d: INPUT.asOf, p: p.px.med30, n30: p.px.n30 }] : []), ...h.series.filter(x => x.p)].sort((a, b) => a.d < b.d ? -1 : 1);
+  const at = d => { let r = null; for (const x of pts) if (x.d <= d) r = x; return r; };
+  const now = at(PRICE_DAY);
+  if (!now || now.d < addDays(PRICE_DAY, -3)) return { day: PRICE_DAY, now: null };
+  return { day: PRICE_DAY, now, m1: at(addDays(PRICE_DAY, -30)), m3: at(addDays(PRICE_DAY, -90)) || pts[0] };
+}
+for (const p of INPUT.players) p.feed = feedFor(p);
 
+// grade history: keep earlier dated grades from the last data/grades.json, replace today's
+const PREV = (() => { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { return null; } })();
+function histFor(slug, asOf, hub) {
+  const old = ((PREV && PREV.players || []).find(x => x.slug === slug) || {}).history || [];
+  return [...old.filter(h => h.asOf !== asOf && h.asOf < asOf), { asOf, hub }];
+}
 export function build() {
   const rows = INPUT.players.map(p => {
     const f = { pedigree: pedigree(p), performance: performance(p), path: pathScore(p), momentum: momentum(p), liquidity: liquidity(p) };
     const fund = (f.pedigree.score + f.performance.score + f.path.score) / 3;
+    if (p.feed) {
+      const q = p.feed.now;
+      if (!q) return { p, f, fund, priceNow: null, priceBasis: null };
+      const basis = q.n30 >= 5 ? `median of ${q.n30} sales in the 30 days to ${fmtD(p.feed.day)}`
+        : q.n30 >= 3 ? `median of ${q.n30} sales in the 30 days to ${fmtD(p.feed.day)} — fewer than 5`
+        : `90-day median: ${q.n30} sale${q.n30 === 1 ? '' : 's'} in the 30 days to ${fmtD(p.feed.day)}`;
+      return { p, f, fund, priceNow: q.p, priceBasis: basis };
+    }
     const usable = p.px.n30 >= 5 && p.px.med30;
     return { p, f, fund, priceNow: usable ? p.px.med30 : p.px.m[p.px.m.length - 1], priceBasis: usable ? 'median of ' + p.px.n30 + (p.px.n30cap ? '+' : '') + ' sales, last 30 days' : 'SportsCardsPro ungraded value (fewer than 5 sales in 30 days)' };
   });
   const fit = valueAll(rows);
   const out = rows.map(({ p, f, fund, value }) => {
-    f.value = value;
+    f.value = value || { score: null, parts: { reason: 'no sold mark — not graded' } };
     let tot = 0, wsum = 0;
     for (const [k, w] of Object.entries(MODEL.weights)) if (f[k].score != null) { tot += w * f[k].score; wsum += w; }
     const hub = tot / wsum;
     const factors = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, { score: r1(v.score), grade: letter(v.score), ...v.parts }]));
-    return { slug: p.slug, name: p.name, card: p.card, org: p.org, pos: p.pos, age: p.age, hub: { score: r1(hub), grade: letter(hub) }, fundamentals: r1(fund), factors, statLine: p.statLine, pathNote: p.path.note, news: p.news, graduated: !!p.rank.graduated, history: [{ asOf: INPUT.asOf, hub: letter(hub) }] };
+    return { slug: p.slug, name: p.name, card: p.card, org: p.org, pos: p.pos, age: p.age, hub: { score: r1(hub), grade: letter(hub) }, fundamentals: r1(fund), factors, statLine: p.statLine, pathNote: p.path.note, news: p.news, graduated: !!p.rank.graduated, history: histFor(p.slug, PRICE_DAY || INPUT.asOf, letter(hub)) };
   }).sort((a, b) => b.hub.score - a.hub.score);
-  return { _comment: 'GENERATED by tools/build-grades.mjs from data/grades-inputs.json — do not hand-edit.', model: MODEL, asOf: INPUT.asOf, sources: INPUT.sources, valueFit: { r2: Math.round(fit.r2 * 100) / 100, slope: Math.round(fit.slope * 1000) / 1000, n: fit.n }, players: out };
+  return { _comment: 'GENERATED by tools/build-grades.mjs from data/grades-inputs.json + data/feed/sold-history.json — do not hand-edit.', model: MODEL, asOf: PRICE_DAY || INPUT.asOf, inputsAsOf: INPUT.asOf, sources: INPUT.sources, valueFit: { r2: Math.round(fit.r2 * 100) / 100, slope: Math.round(fit.slope * 1000) / 1000, n: fit.n }, players: out };
 }
 
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -145,13 +197,15 @@ const FACTORS = [
   ['pedigree', 'Pedigree', 'Draft capital and where the prospect lists have him today'],
   ['performance', 'Performance', '2026 production vs. the level, adjusted for age and sample size'],
   ['path', 'Path', 'ETA and who is ahead of him in the organization, less injury time'],
-  ['momentum', 'Momentum', 'The chart: 1- and 3-month change in the raw auto, plus the last two weeks of sales'],
+  ['momentum', 'Momentum', 'The chart: 1- and 3-month change in the raw auto\'s 30-day sold median'],
   ['value', 'Value', 'His fundamentals vs. his price, relative to the other nine names'],
   ['liquidity', 'Liquidity', 'Raw-auto sales in the last 30 days — can you actually sell it?'],
 ];
 const tier = g => !g ? 'na' : g[0] === 'A' ? 'a' : g[0] === 'B' ? 'b' : g[0] === 'C' ? 'c' : 'd';
 const chip = (g, big) => `<span class="gr-chip gr-${tier(g)}${big ? ' gr-big' : ''}">${g || '—'}</span>`;
 const money = n => '$' + Number(n).toFixed(2);
+const fmtD = s => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const fmtDY = s => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 function why(k, f) {
   switch (k) {
     case 'pedigree': return `prospect standing ${f.rank}/100 · acquisition capital ${f.capital}/100`;
@@ -159,9 +213,9 @@ function why(k, f) {
       ? `${f.level}: FIP ${f.FIP}, K–BB ${f.KBB}% · ${f.sample}`
       : `index ${f.index} (OPS vs level ${f.relOPS}, age ${f.ageAdj >= 0 ? '+' : ''}${f.ageAdj}, discipline ${f.discipline >= 0 ? '+' : ''}${f.discipline}) · ${f.sample}${f.shrink < 1 ? ', weighted ' + Math.round(f.shrink * 100) + '% for sample' : ''}`;
     case 'path': return `ETA ${f.eta} · ${f.block} path${f.healthAdj ? ' · health ' + f.healthAdj : ''}`;
-    case 'momentum': return f.reason ? f.reason : `1M ${f.chg1m >= 0 ? '+' : ''}${f.chg1m}% · 3M ${f.chg3m >= 0 ? '+' : ''}${f.chg3m}% · last 14 days vs 30 ${f.tape14v30 >= 0 ? '+' : ''}${f.tape14v30}%`;
-    case 'value': return `${money(f.price)} (${f.priceBasis}) · fundamentals z ${f.zFundamentals >= 0 ? '+' : ''}${f.zFundamentals} vs price z ${f.zPrice >= 0 ? '+' : ''}${f.zPrice}`;
-    case 'liquidity': return `${f.sales30} sales in 30 days · last sale ${f.last}`;
+    case 'momentum': return f.reason ? f.reason : f.day ? `1M ${f.chg1m >= 0 ? '+' : ''}${f.chg1m}% · ${f.base3m < addDays(f.day, -85) ? '3M' : 'since ' + fmtD(f.base3m)} ${f.chg3m >= 0 ? '+' : ''}${f.chg3m}% (30-day sold median)` : `1M ${f.chg1m >= 0 ? '+' : ''}${f.chg1m}% · 3M ${f.chg3m >= 0 ? '+' : ''}${f.chg3m}% · last 14 days vs 30 ${f.tape14v30 >= 0 ? '+' : ''}${f.tape14v30}%`;
+    case 'value': if (f.reason) return f.reason; return `${money(f.price)} (${f.priceBasis}) · fundamentals z ${f.zFundamentals >= 0 ? '+' : ''}${f.zFundamentals} vs price z ${f.zPrice >= 0 ? '+' : ''}${f.zPrice}`;
+    case 'liquidity': return f.day ? `${f.sales30} sale${f.sales30 === '1' ? '' : 's'} in the 30 days to ${fmtD(f.day)}` : `${f.sales30} sales in 30 days · last sale ${f.last}`;
   }
 }
 function render(G) {
@@ -179,7 +233,7 @@ function render(G) {
 ${FACTORS.map(([k, lab]) => `            <tr><th>${lab}</th><td>${chip(r.factors[k].grade)}</td><td class="gr-sc">${r.factors[k].score ?? '—'}</td><td class="gr-why">${esc(why(k, r.factors[k]))}</td></tr>`).join('\n')}
           </tbody></table>
           <p class="gr-note"><b>2026:</b> ${esc(r.statLine)}. <b>Path:</b> ${esc(r.pathNote)} <b>Note:</b> ${esc(r.news)}</p>
-          <p class="gr-note gr-dim">Card graded: ${esc(r.name)} 1st Bowman Chrome Auto ${esc(r.card)} (2026 Bowman), raw. Grades as of ${d}; 3- and 6-month grade history appears as the grades age.</p>
+          <p class="gr-note gr-dim">Card graded: ${esc(r.name)} 1st Bowman Chrome Auto ${esc(r.card)} (2026 Bowman), raw. Grades as of ${d}${G.inputsAsOf && G.inputsAsOf !== G.asOf ? `: prices are sold marks of ${d}; stats, ranks and notes as read ${fmtDY(G.inputsAsOf)}` : ''}; 3- and 6-month grade history appears as the grades age.</p>
         </div>
       </details>`).join('');
   const w = G.model.weights;

@@ -166,6 +166,10 @@ export const VERIFIER_HOLDS = [
   // Nov 1). Re-logged unchanged Dec 4-8 (🔴 by the 3-day rule); verifier Dec 9: needs_validation — PokeInvest PSA 9 median $2,800
   // (3 sales), PriceCharting Grade 9 (any grader) $5,994.47; the Nov 1 sale could not be read. Held until the next TRK read.
   { tk: "trk", key: "md99", grade: "psa9", read: "2026-12-04", why: "v-verifier", note: "Price Truth Dec 9 2026: verifier needs_validation; PokeInvest PSA 9 median $2,800 vs our $6,999.99 (n3)" },
+  // Extended to the Dec 10 TRK read (Price Truth Dec 11 2026): the new read prints $7,441.79 on 2 PSA 9 sales in 90 days (last
+  // $7,883.58 Nov 1) — the same unconfirmed rows. Verifier Dec 11: needs_validation again (PriceCharting Grade 9, any grader,
+  // $5,949; PokeInvest $2,800 on 3; no dated PSA 9 row readable). Held to the next TRK read after Dec 10.
+  { tk: "trk", key: "md99", grade: "psa9", read: "2026-12-10", why: "v-verifier", note: "Price Truth Dec 11 2026: verifier needs_validation; PC Grade 9 $5,949, PokeInvest $2,800 vs our $7,441.79 (n2/90d)" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];
