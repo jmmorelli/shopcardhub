@@ -7734,6 +7734,16 @@
           "gates": "GATE PASS · prices 0/50 · site 0/3 · terminal 0/1 · base 50/3/1 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (standing roman-anthony-sapphire)",
           "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-11.md",
           "note": "Home 'What moved this week' thin-data note (HOME:movers2, generated): 'Nothing cleared the screen up this week.' → 'No card with a price history moved up outside its usual range this week.' Changed in tools/lib/home-v2.mjs and re-baked with build-home.mjs (FEED_BASE = price-data worktree); index.html diff is that one line; home-v2.html preview re-derived."
+        },
+        {
+          "date": "2026-12-11",
+          "commits": [
+            "cf20223"
+          ],
+          "by": "Price Truth Desk (cloud, R48): Bangers Scouting Grades priced from the sold feed at the board's Dec 8 mark + Fischer G75 clauses cut (Dec 12 key-page gate row 1); display holds nd1e-108, tr00-5 raw; TRK md99 PSA 9 verifier hold extended.",
+          "gates": "GATE PASS · prices 0/49 · site 0/3 · terminal 0/1 · base 50/3/1 · sweep RED 0 / AMBER 21 / GREEN 88",
+          "liveVerified": "pending +90 s",
+          "rollback": "git revert cf20223"
         }
       ]
     },
