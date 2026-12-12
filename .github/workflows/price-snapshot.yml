@@ -294,6 +294,10 @@ jobs:
             # stamp follow the AH26/CR26/PB26 marks. Reads data/indices.json only; warn-only (a guard refusal keeps the bake).
             if node tools/build-tcg26-marks.mjs > /dev/null; then git add pokemon-tcg-2026.html
             else echo "::warning::build-tcg26-marks refused - pokemon-tcg-2026 keeps its previous bake"; git checkout -- pokemon-tcg-2026.html 2>/dev/null || true; fi
+            # Q-181 (Build Loop, Dec 11 2026; O-150): the sports pages' "Prices below: read <date> or earlier." line follows each
+            # page's own data-prices-updated stamp. Reads the pages only; writes only its LINE:READ:prices line; warn-only.
+            if node tools/build-sports-read-labels.mjs > /dev/null; then git add topps-series-2-2026.html best-football-cards-under-50.html fernando-mendoza-rookie-cards.html topps-flagship-football.html wnba-cards-2026.html topps-heritage-football-2026.html panini-obsidian-football-2026.html topps-chrome-formula-1-2026.html topps-allen-ginter-2026.html bowman-sapphire-2026.html topps-chrome-baseball-2026.html topps-cosmic-chrome-baseball-2026.html
+            else echo "::warning::build-sports-read-labels failed - the sports read lines keep their previous text"; fi
             # Q-112 (Build Loop, Nov 30 2026; LEDGER O-148): the six Collector's Desks re-read their cells after the graded ladder
             # above, so no desk prints last week's PSA/TAG cells under this week's stamp. Reads repo marks only; warn-only.
             if node tools/build-collectors-desk.mjs > /dev/null; then git add best-charizard-cards.html best-lugia-cards.html best-gengar-cards.html best-mewtwo-cards.html best-umbreon-cards.html best-pikachu-cards.html
