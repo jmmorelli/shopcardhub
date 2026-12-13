@@ -584,6 +584,24 @@ a.readout.hot em.dl{border-color:#1a1304;color:#1a1304}
 .gatebox label{font-size:13px;color:var(--muted);font-weight:500}
 .gatebox input{font:inherit;font-size:16px;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:100%}
 .gatebox .err{color:var(--bad);font-size:14px;min-height:1.4em}
+.gatebox{position:relative;overflow:hidden}
+.gatebox::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(-45deg,var(--accent) 0 8px,transparent 8px 16px);opacity:.55}
+.doorline{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:var(--bg2)}
+.doorline .lock{flex:none;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.doorline .lock .body{fill:var(--accent-soft)}.doorline .lock .key{fill:var(--accent);stroke:none}
+.doorline .lock .shackle{transform-box:fill-box;transform-origin:left bottom}
+.gatebox.working .doorline .lock .shackle{transform:translateY(-3px) rotate(-14deg)}
+.gatebox.working .doorline{border-color:var(--accent);color:var(--ink)}
+.gatebox.nope .doorline{border-color:var(--bad);color:var(--bad)}
+.gatebox.nope .doorline .lock{stroke:var(--bad)}
+.pwrow{position:relative}.pwrow input{padding-right:72px}
+.pwshow{position:absolute;right:4px;top:4px;bottom:4px;min-width:60px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pwshow:hover,.pwshow:focus-visible{color:var(--ink);background:var(--line)}
+@media (prefers-reduced-motion: no-preference){
+  .doorline .lock .shackle{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+  .gatebox.nope{animation:nope .32s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+}
 
 @media (prefers-reduced-motion: no-preference){
   .rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
@@ -721,10 +739,11 @@ details.fold>summary{min-height:44px}
         <h1>Control Room</h1>
       </div>
     </div>
+    <div class="doorline" id="doorline"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect class="body" x="5" y="11" width="14" height="10" rx="2.2"/><circle class="key" cx="12" cy="16" r="1.6"/></svg><span id="door-text" role="status">Locked. Everything inside is private.</span></div>
     <form id="login" autocomplete="on">
       <input type="text" name="username" value="mo" autocomplete="username" hidden>
       <label for="pw">Password</label>
-      <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+      <div class="pwrow"><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus><button class="pwshow" id="pw-show" type="button" aria-pressed="false" aria-controls="pw">Show</button></div>
       <div class="err" id="login-err" role="alert"></div>
       <button class="btn gold" id="login-btn" type="submit">Sign in</button>
     </form>
@@ -940,7 +959,7 @@ details.fold>summary{min-height:44px}
 
   <footer>
     <span id="foot">The Chief of Staff updates this page each time it reads and rules on agent reports. The page refreshes itself while open.</span>
-    <span id="design">Design updated Dec 8, 2026: the Site room has a loading dock where built fixes wait to go live.</span>
+    <span id="design">Design updated Dec 13, 2026: the sign-in door has a lock that reacts, a Show button for the password and a shake on a wrong one.</span>
     <span><button class="btn link" id="signout" type="button">Sign out</button></span>
   </footer>
 </div>
@@ -2247,6 +2266,24 @@ function show(){var day=r.classList.contains("day");l.textContent=day?"Day shift
 b.addEventListener("click",function(){window.crShift.set(r.classList.contains("day")?"dark":"light");show()});
 if(window.matchMedia){var m=matchMedia("(prefers-color-scheme: light)");if(m.addEventListener)m.addEventListener("change",function(){setTimeout(show,0)})}
 show()})();
+</script>
+<script>
+/* Sign-in door: the lock opens a crack while the password is being checked and the panel shakes on a wrong one.
+   Watches the existing form only; it never makes a request of its own. */
+(function(){
+  var box=document.querySelector(".gatebox"),btn=document.getElementById("login-btn"),err=document.getElementById("login-err"),txt=document.getElementById("door-text"),pw=document.getElementById("pw"),sh=document.getElementById("pw-show");
+  if(!box||!btn||!err||!txt||!MutationObserver)return;
+  var base=txt.textContent,t=null;
+  function sync(){
+    if(btn.disabled){box.classList.remove("nope");box.classList.add("working");txt.textContent="Checking the password…";return}
+    box.classList.remove("working");
+    if(err.textContent){box.classList.remove("nope");void box.offsetWidth;box.classList.add("nope");txt.textContent="Still locked.";clearTimeout(t);t=setTimeout(function(){box.classList.remove("nope")},2500)}
+    else{box.classList.remove("nope");txt.textContent=base}
+  }
+  new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:["disabled"]});
+  new MutationObserver(sync).observe(err,{childList:true,characterData:true,subtree:true});
+  if(sh&&pw)sh.addEventListener("click",function(){var show=pw.type==="password";pw.type=show?"text":"password";sh.textContent=show?"Hide":"Show";sh.setAttribute("aria-pressed",String(show));pw.focus()});
+})();
 </script>
 </body>
 </html>
