@@ -552,7 +552,8 @@ html = html.replace(/"dateModified": "[^"]*"/, `"dateModified": "${READ}"`);
     const title = `2026 Hobby Boxes by Sold Price: ${rows.length} Boxes From ${money(Math.min(...priced))} (${dShort(READ)} Read) | ShopCardHub`;
     const desc = `What each 2026 baseball, football and basketball hobby box has sold for: the median of its single-box eBay sales in the 30 days to ${dLong(READ)}, with the sale count and dates, price per hit, and who it fits. ${rows.length} boxes, cheapest first.`;
     html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
-    html = html.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(desc)}">`);
+    html = html.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(desc)}">`);    // og:title follows the same string minus the site suffix (IX-18, Q-180)
+    html = html.replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${esc(title.replace(/ \| ShopCardHub$/, ""))}">`);
   }
 }
 

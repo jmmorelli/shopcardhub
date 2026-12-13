@@ -65,6 +65,8 @@ for (const cfg of PAGES) {
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     out = out.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(h.title)}</title>`);
     out = out.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(h.desc)}">`);
+    // og:title follows the same string minus the site suffix (IX-18, Q-180)
+    out = out.replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${esc(h.title.replace(/ \| ShopCardHub$/, ""))}">`);
   }
   if (out !== html) { changed++; if (!CHECK) fs.writeFileSync(file, out); }
   console.log(`${out !== html ? (CHECK ? "would write" : "wrote") : "unchanged"}  ${cfg.page}  ${s.median != null ? money(s.median) + " n=" + s.n + " read " + s.read : "no price"}`);
