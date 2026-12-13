@@ -7754,6 +7754,19 @@
           "gates": "GATE PASS · prices 0/49 · site 0/3 · terminal 0/1 · base 49/3/1 · sweep RED 0 / AMBER 21 / GREEN 48",
           "liveVerified": "yes — /watchlist rgba(29,29,31,.88)=1, rgba(0,224,122,0.2)=0; deep sweep 1440+390: no sideways scroll, CLS 0, 0 console errors",
           "rollback": "git revert d1b806e"
+        },
+        {
+          "date": "2026-12-13",
+          "commits": [
+            "a7195c0",
+            "d23fdf7",
+            "12dac4c",
+            "bbb9a9e"
+          ],
+          "by": "Ship Desk (cloud, R48 c): mailbox cleared, 4 items. a7195c0 Control Room sign-in door (lock, Show button, shake; control-room/index.html). d23fdf7 Cupertino run 42 — McD hero opens like a product page (<style id=\"ds-mcd\">). 12dac4c CoS weekly Dec 9 recipe — Delta Reign menu line drops (new), 30th page past tense; BHB freeze over, BHB took the menu regen. bbb9a9e CoS desk Dec 11 copy-in (STATE + NEEDS-MO). Both patches sha256-checked.",
+          "gates": "GATE PASS · prices 0/47 · site 0/3 · terminal 0/1 · base 47/3/1 · terminal on price-data feed FAIL 0 / WARN 1 · sweep RED 0 / AMBER 21 / GREEN 48",
+          "liveVerified": "yes — control-room design line 1; home 'Nov 6 (new)' 0, BHB 0; 30th 'The last products landed December 4' 1; McD ds-mcd 1 + 'Cupertino run 42' 1; deep sweep 1440+390 on 4 pages: no sideways scroll, CLS ≤ 0.001, 0 console errors except the control-room's expected 401 behind the lock",
+          "rollback": "git revert <sha> per item"
         }
       ]
     },
