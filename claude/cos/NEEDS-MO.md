@@ -4,9 +4,17 @@ Everything else is decided and running. An item is on this list only if it physi
 without you — a sign-in, money, a credential, a human account, or a switch in an app only you can
 reach. If something here no longer needs you, say so and it comes off.
 
-*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z and Dec 11 ~01:40Z: the weekly and the desk wrote this Project copy only (pushes refused; the Ship Desk copied it in Dec 10); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
+*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z and Dec 13 ~00:40Z: the weekly and the desk wrote this Project copy only (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
 
 ---
+
+## 2026-12-12 — desk (Fri Dec 11 slot, ran Sat ~16:10 PT, checked live). Same one thing first; nothing new needs a decision
+
+- **Cloudflare Worker secrets are still not in.** The test copy of the site answers, but its price lookups fail with "missing EBAY_CLIENT_ID / EBAY_CERT_ID". Paste the secrets (Cloudflare → Workers & Pages → shopcardhub → Settings → Runtime variables and secrets, order in `claude/handoffs/cloudflare-step1-2026-12-10.md`), then tell the Chief "secrets are in."
+- **`Card Hub/NEW-KEYS-cloudflare-2026-12-10.txt` is still there.** Delete it once the keys are in your password manager.
+- **Monday Dec 14:** the eBay Partner Network export by custom ID (newest is still Nov 17). It's the only money read we have.
+- Still open, unchanged: the card-page yes/no (Dec 9 block) · the GitHub fix (refused a 15th time tonight) · YouTube A-04 · GA4 custom dimensions.
+- Heads-ups, nothing to do unless it's easy: **your Mac was asleep or offline on Friday**, so five Mac jobs skipped (the evening review, the X daily, Pull Check, the Grok copy, and this desk ran 23 hours late). Leaving the Mac awake with the Claude app open fixes it. The Claude app's work disk on the Mac is still full. The Grok bots have filed nothing for seven days; if nothing lands by Monday, those two jobs get switched off.
 
 ## 2026-12-11 — desk (Thu Dec 10 slot, ran ~17:15 PT, checked live). One thing is yours next; the rest is unchanged
 
