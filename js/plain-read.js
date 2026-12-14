@@ -141,7 +141,7 @@
      * "move" is the mark correcting, not the card moving (NDC1E Hitmontop #3 $30 → $67) */
     /* Price Truth Nov 20 2026: a mark on fewer than 3 sales (thin holo row, wn/n30 < 3) is never the "biggest move" — ND1E Shining
      * Kabutops #108 printed "▼ 53%" on two September sales when the 1st Edition title check thinned its rows. */
-    var movers = basket.filter(function (c) { return typeof c.prevPrice === 'number' && c.prevPrice > 0 && c.price >= 10 && !c.heldMove && !c.reread && !c.ptHold && !thinN(c); })
+    var movers = basket.filter(function (c) { return typeof c.prevPrice === 'number' && c.prevPrice > 0 && c.price >= 10 && !c.heldMove && !c.reread && !c.ptHold && !relN(c) && !thinN(c); })
       .map(function (c) { return { c: c, p: (c.price / c.prevPrice - 1) * 100 }; })
       .filter(function (m) { return Math.abs(m.p) >= 1; })
       .sort(function (a, b) { return Math.abs(b.p) - Math.abs(a.p); });
@@ -167,6 +167,9 @@
    * the heat word say "re-read" instead. Label only: the level, the cost and every figure are unchanged. Mirrored in
    * tools/lib/home-v2.mjs (heldShare) for the home rows. */
   function isHeldRow(c) { return !!(c && (c.ptHold || c.reread || c.heldMove)); }
+  /* Price Truth Dec 14 2026 (IW 2026-12-14 F2): a move-guard hold released at this mark (released.at === asOf) carries the
+   * move of the earlier held read, not this week's; never the "biggest move" or the breadth top (tools/lib/move-guard.mjs). */
+  function relN(c) { return !!(c && c.released && c.asOf && String(c.asOf).slice(0, 10) === c.released.at); }
   function thinN(c) { var nn = c.wn != null ? c.wn : c.n30; return typeof nn === 'number' && nn < 3; }
   /* O-49 / IW 2026-12-07 F2 (CoS ruling Dec 7 2026, "F2 is GO" Dec 9; display only; Price Truth Dec 10 2026): when one thin row
    * (fewer than 3 sales, not held) carries more than half of the latest mark's move, the read names that row, its sale count and
@@ -210,7 +213,7 @@
    * and the share. Counts and dollars only, no call. Concentrated: the top card is >= 50% of the summed |$ change|; broad: <= 25%
    * and one direction at least twice the other; else mixed. A card within 0.5% of its previous mark counts as unchanged. */
   function breadth(basket, baseDate) {
-    var cs = basket.filter(function (c) { return !c.heldMove && !c.reread && !c.ptHold; });
+    var cs = basket.filter(function (c) { return !c.heldMove && !c.reread && !c.ptHold && !relN(c); });
     if (cs.length < 5 || !cs.every(function (c) { return typeof c.prevPrice === 'number' && c.prevPrice > 0 && String(c.prevAsOf || '').slice(0, 10) === baseDate; })) return null;
     var tot = 0, up = 0, dn = 0, top = null;
     cs.forEach(function (c) {

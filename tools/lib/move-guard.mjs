@@ -116,23 +116,33 @@ export function guardMove({ prior, proposed, n, pc, unl, held, bv }) {
 // caller must then not call setMark). ctx: { root, idx, ticker, today, window, bv, log }.
 export function holdIfUnconfirmed(b, m, ctx) {
   const prior = typeof b.price === "number" && b.price > 0 && b.asOf ? b.price : null;
-  if (prior == null) { delete b.heldMove; return false; }
+  if (prior == null) { delete b.heldMove; delete b.released; return false; }
   const n = m.win && ctx.window && m.win !== ctx.window && m.wn != null ? m.wn : m.n;
   const pc = pcRef(ctx.root, ctx.ticker, b, ctx.today);
   const unl = unlimitedMark(ctx.idx, ctx.ticker, b);
   const g = guardMove({ prior, proposed: m.price, n, pc: pc ? pc.value : null, unl, held: b.heldMove, bv: ctx.bv });
   if (!g.hold) {
     if (g.confirmed && ctx.log) ctx.log(`  move guard: ${b.name} #${b.num} $${prior} → $${m.price} CONFIRMED (${g.confirmed})`);
+    // RELEASE TAG (Price Truth Dec 14 2026, IW 2026-12-14 F2): a hold released at this mark prints its whole move at once, but
+    // the market's move happened before the held read (BOW26/BB26 Daniel Pierce #CPA-DP: read $19.97 Dec 7, held at $9.26,
+    // released at $19.99 Dec 14 → "Biggest move this week ▲ 116%" on a flat week). Tag it for this one mark; readers keep it
+    // out of "biggest move", movers and breadth (isReleased). Price, level and weights untouched.
+    if (g.confirmed && b.heldMove && b.heldMove.proposed > 0) b.released = { at: ctx.today, since: b.heldMove.since, first: b.heldMove.proposed, prior };
+    else delete b.released;
     delete b.heldMove;
     return false;
   }
   const since = b.heldMove && b.heldMove.since ? b.heldMove.since : ctx.today;
+  delete b.released;
   b.prevPrice = prior; b.prevAsOf = b.asOf;
   b.asOf = ctx.today; b.n30 = m.n; b.carried = false;
   b.heldMove = { proposed: r2(m.price), prior, since, n, win: m.win, ...(pc ? { pc: pc.value, pcMonth: pc.month } : {}), ...(unl ? { unl } : {}), why: g.why.join("; ") };
   if (ctx.log) ctx.log(`  move guard: ${b.name} #${b.num} HELD at $${prior} (proposed $${m.price}, n ${n}${pc ? `, PriceCharting $${pc.value} ${pc.month}` : ""}) — ${g.why.join("; ")}`);
   return true;
 }
+
+// A released row (above) is live only at the mark it was released at; a later mark makes prevPrice the confirmed mark.
+export function isReleased(b) { return !!(b && b.released && b.asOf && String(b.asOf).slice(0, 10) === b.released.at); }
 
 // ---- RE-READ TAG (Price Truth, Nov 5 2026; IW iw-2026-11-05-2 class) ------------------------------------------------------
 // A confirmed move is not always a market move. When the PRIOR mark sat outside PC_BAND of PriceCharting's ungraded value and

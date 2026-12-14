@@ -2,7 +2,7 @@
 // move-guard.test.mjs — both-way tests for the move-confirmation guard (tools/lib/move-guard.mjs, Nov 3 2026).
 // Run: node tools/qa/move-guard.test.mjs   (exit 1 on any miss). Cases are the live shapes from Pokémon KB P14 / P40 / P41
 // plus the clean cases the guard must let through. Synthetic inputs — nothing here is published.
-import { guardMove, holdIfUnconfirmed, rereadOf, tagReread } from "../lib/move-guard.mjs";
+import { guardMove, holdIfUnconfirmed, rereadOf, tagReread, isReleased } from "../lib/move-guard.mjs";
 
 let fail = 0;
 const t = (name, got, want) => { const ok = got === want; if (!ok) fail++; console.log(`${ok ? "ok  " : "FAIL"} ${name}${ok ? "" : ` — got ${got}, want ${want}`}`); };
@@ -36,6 +36,13 @@ t("held row carries heldMove.proposed", row.heldMove && row.heldMove.proposed, 8
 t("held row is dated to this read", row.asOf, "2026-11-02");
 t("second read within 20% releases the hold", holdIfUnconfirmed(row, { price: 790, win: 90, n: 5 }, { ...ctx, today: "2026-11-05" }), false);
 t("released row drops heldMove", row.heldMove, undefined);
+// release tag (Price Truth Dec 14 2026, IW 2026-12-14 F2 — BOW26/BB26 Pierce #CPA-DP held $9.26 at a $19.97 read, released ▲ 116%)
+t("released row carries released.first (the held read)", row.released && row.released.first, 800);
+t("released row carries released.since", row.released && row.released.since, "2026-11-02");
+row.asOf = "2026-11-05"; row.price = 790; row.prevPrice = 372.5;   // the caller's setMark after a release
+t("isReleased at the release mark", isReleased(row), true);
+t("isReleased is false one mark later", isReleased({ ...row, asOf: "2026-11-09" }), false);
+t("an ordinary next mark clears the tag", holdIfUnconfirmed(row, { price: 805, win: 90, n: 6 }, { ...ctx, today: "2026-11-09" }) === false && row.released === undefined, true);
 
 // re-read tag (Price Truth, Nov 5 2026) — live shape NDC1E Hitmontop #3 $30 → $67, PriceCharting Oct $58.25 (repo data)
 const ROOT = new URL("../..", import.meta.url).pathname;

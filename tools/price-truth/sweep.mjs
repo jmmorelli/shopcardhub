@@ -351,10 +351,13 @@ for (const [tk, v] of Object.entries(IDX)) {
   if (!v || typeof v !== "object" || !Array.isArray(v.basket) || !v.page || v.status === "retired") continue;
   const f = v.page.replace(/^\//, "") + ".html"; if (!HTML.includes(f)) continue;
   const t = fs.readFileSync(path.join(ROOT, f), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  const m = /Biggest move since [A-Z][a-z]{2} \d{1,2} (.+?) #([\w-]+) [▲▼]/.exec(t); if (!m) continue;
+  // Dec 14 2026: also "Biggest move this week" (the regex read only "since <date>"), and a row released by the move guard at
+  // this mark (released.at === asOf; IW 2026-12-14 F2, BOW26/BB26 Pierce ▲ 116% on a flat week) is RED like a ptHold row.
+  const m = /Biggest move (?:this week|since [A-Z][a-z]{2} \d{1,2}):? (.+?) #([\w-]+) [▲▼]/.exec(t); if (!m) continue;
   const b = v.basket.find((x) => String(x.num) === m[2] && x.name === m[1].trim()); if (!b) continue;
   const nn = b.wn != null ? b.wn : b.n30;
-  if (b.ptHold || (typeof nn === "number" && nn < 3)) add(1, R, `${tk}#${b.num}`, `${tk} prints "Biggest move" on ${b.name} #${b.num} (${b.ptHold ? "ptHold" : "n" + nn})`, { page: v.page });
+  const rel = !!(b.released && String(b.asOf).slice(0, 10) === b.released.at);
+  if (b.ptHold || rel || (typeof nn === "number" && nn < 3)) add(1, R, `${tk}#${b.num}`, `${tk} prints "Biggest move" on ${b.name} #${b.num} (${b.ptHold ? "ptHold" : rel ? "released hold, read " + b.released.since : "n" + nn})`, { page: v.page });
 }
 
 // ---------------- 9 · static card shells behind the data (Price Truth Nov 14 2026) ----------------
