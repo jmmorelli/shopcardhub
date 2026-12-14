@@ -7767,6 +7767,16 @@
           "gates": "GATE PASS · prices 0/47 · site 0/3 · terminal 0/1 · base 47/3/1 · terminal on price-data feed FAIL 0 / WARN 1 · sweep RED 0 / AMBER 21 / GREEN 48",
           "liveVerified": "yes — control-room design line 1; home 'Nov 6 (new)' 0, BHB 0; 30th 'The last products landed December 4' 1; McD ds-mcd 1 + 'Cupertino run 42' 1; deep sweep 1440+390 on 4 pages: no sideways scroll, CLS ≤ 0.001, 0 console errors except the control-room's expected 401 behind the lock",
           "rollback": "git revert <sha> per item"
+        },
+        {
+          "date": "2026-12-14",
+          "commits": [
+            "e0859c8"
+          ],
+          "by": "Ship Desk (cloud, R48 c): mailbox cleared, 1 item. e0859c8 Cupertino run 43 (P70) — McD first screen holds one filled pill: the buy strip's pill under the hero goes neutral grey; hero pill stays cyan; phone dock keeps its cyan pill (<style id=\"ds-mcd\"> only). Patch sha256 8a405524 checked.",
+          "gates": "prices FAIL 0 / WARN 49 · site FAIL 0 / WARN 3 · terminal on price-data feed FAIL 0 / WARN 1 · base 49/3/1 · sweep RED 0 / AMBER 19 / GREEN 54",
+          "liveVerified": "yes — McD 'Run 43 (P70)' 1; 1440: hero pill rgb(0,204,245) y 558, strip pill rgb(42,42,44) y 646; 390: dock pill rgb(0,204,245) visible; deep sweep 1440+390: no sideways scroll, CLS 0, 0 console errors (GA + ebay.com aborted)",
+          "rollback": "git revert e0859c8"
         }
       ]
     },
