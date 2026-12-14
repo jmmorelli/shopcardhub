@@ -426,6 +426,9 @@ section{animation:wire-pulse 5s ease-in-out infinite;}
   html body section.hero h1 em { display:block; margin-top:8px; font:600 var(--ds-fs-tile)/1.17 var(--ds-font); letter-spacing:0; color:var(--text-dim); }
   html body section.hero .hero-sub { margin-top:24px; }
   html body section.hero .hero-meta { gap:4px 16px; margin-top:16px; }
+  /* Run 43 (P70): one filled pill on the first screen. The hero's pill is the page's one buy; the strip under it becomes the neutral pill. The phone dock (.bs-dock) keeps its accent pill (R11 on phones). */
+  html body .bstrip:not(.bs-dock) .bs-go { background:var(--ds-surface-3); color:var(--text-head) !important; }
+  html body .bstrip:not(.bs-dock) .bs-go:hover { background:#3a3a3c; }
 </style>
 </head>
 <body>
