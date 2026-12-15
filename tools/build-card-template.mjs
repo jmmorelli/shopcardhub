@@ -155,7 +155,7 @@ ${o.id ? navCard : nav}${o.lnav ? "\n" + o.lnav : ""}
 <main class="cdp" id="cdp" aria-live="polite"${o.id ? ` data-card-id="${o.id}"` : ""}>
 ${o.load || DEFAULT_LOAD}  <noscript><p class="cdp-miss"><a href="/indices">Set indices</a></p></noscript>
 </main>
-${o.sib ? `<div class="cdp-sibw">${o.sib}</div>\n` : ""}
+${o.guide ? `<p class="cdp-guide" style="max-width:1100px;margin:0 auto;padding:0 20px;font-family:var(--fm);font-size:13px">${o.guide}</p>\n` : ""}${o.sib ? `<div class="cdp-sibw">${o.sib}</div>\n` : ""}
 ${footer}
 
 <script src="/js/grade-links.js?v=2" defer></script>
@@ -264,6 +264,14 @@ const slugsSeen = new Map();
 const JOBS = [];   // BET-20261119-1: written after the loop, once every sibling page is known
 let nStatic = 0, nIndexed = 0;
 const UNLISTED = [];   // O-191 (CoS intake, Dec 9 2026): index,follow pages in neither sitemap file — printed for the Indexing Team, never auto-added
+// IX-20 (Indexing handoff Dec 14; QUEUE Q-196): a card that has a worth guide links it, one plain line under the card
+// block, outside <main> so js/card-page.js's render keeps it. Path and the guide's own title question only: no figure.
+const WORTH_GUIDE = {
+  "evs21-215": ["/moonbreon-worth", "How much is Moonbreon worth?"],
+  "sv151-199": ["/charizard-ex-worth", "How much is Charizard ex worth?"],
+  "ah26-284": ["/gengar-ex-worth", "How much is Gengar ex worth?"],
+  "pb26-116": ["/mega-darkrai-ex-worth", "How much is Mega Darkrai ex worth?"],
+};
 for (const tk of STATIC_TICKERS) {
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cards", tk + ".json"), "utf8"));
   const setShortOf = (c) => String(c.set || d.set).replace(/^Pokémon TCG /, "");   // c.set: TRK / GSTAR card files span sets (build-coverage-cards.mjs)
@@ -302,6 +310,7 @@ for (const tk of STATIC_TICKERS) {
       robots: indexable ? "index,follow" : "noindex,follow", path: `/card-${slug}`, ogTitle: `${esc(nm)} ${esc(setShort)} — Raw vs PSA 9 vs PSA 10`,
       id: esc(c.id), load, lnav: lnavOf(esc(c.id), esc(nm), load),
       ld: cardLd(d, c, nm, setShort, slug, desc),
+      guide: WORTH_GUIDE[c.id] ? `<a href="${WORTH_GUIDE[c.id][0]}" style="display:inline-flex;align-items:center;min-height:44px;color:var(--ac,#00ccf5)">Full worth guide: ${esc(WORTH_GUIDE[c.id][1])} ›</a>` : "",
     } });
     nStatic++; if (indexable) { nIndexed++; if (!SITEMAP.has(`/card-${slug}`)) UNLISTED.push(`/card-${slug}`); }
   }
