@@ -65,7 +65,7 @@ const CONFIG = [
       "Umbreon VMAX 215/203": ["EVS21", "215", "pokemon-evolving-skies/umbreon-vmax-215"],
       "Umbreon VMAX 214/203": ["EVS21", "214", null],
       "Umbreon VMAX 095/203": ["EVS21", "95", null] } },
-    title: (r) => `How Much Is Moonbreon Worth? ${m0(r.raw.m)} Raw${r.p10 ? `, ${m0(r.p10.m)} PSA 10` : ""} — Dated Sold Comps, ${mon(r.raw.d)}`,
+    title: (r) => `How Much Is Moonbreon Worth? ${m0(r.raw.m)} Raw${r.p10 ? `, ${m0(r.p10.m)} PSA 10` : ""}`, // IX-19 / Q-195: no " — Dated Sold Comps, <month>" suffix (Q-178 title)
     h1: (r) => `<em>${m0(r.raw.m)} raw</em>`,
     meta: (r) => `Moonbreon (Umbreon VMAX 215/203, Evolving Skies alt art) sold for a ${m2(r.raw.m)} median across ${r.raw.n} raw sales in the 30 days to ${day(r.raw.d)}${r.p10 ? `; PSA 10 ${m2(r.p10.m)} (${r.p10.n} dated sales)` : ""}${r.p9 ? `, PSA 9 ${m2(r.p9.m)} (${r.p9.n})` : ""}. Japanese, Korean and look-alike Umbreon VMAX cards priced from sold comps.` },
   // Q-091 (GAPS P91, KB run 45): the promo has no index; Coverage Builder marks it as tracked card trk-svp85 (raw: 90-day
