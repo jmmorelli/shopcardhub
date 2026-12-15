@@ -4,9 +4,17 @@ Everything else is decided and running. An item is on this list only if it physi
 without you — a sign-in, money, a credential, a human account, or a switch in an app only you can
 reach. If something here no longer needs you, say so and it comes off.
 
-*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z and Dec 13 ~00:40Z: the weekly and the desk wrote this Project copy only (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
+*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z, Dec 13 ~00:40Z and Dec 15 ~01:50Z: the weekly and the desk wrote this Project copy only (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
 
 ---
+
+## 2026-12-14 — desk (Mon slot, ran ~17:11 PT, checked live). Three things, in this order
+
+1. **The eBay Partner Network export by custom ID** (it was due today). Nothing newer than Nov 17 is in `Card Hub/epn/`. It's the only money number on the new 90-day scorecard.
+2. **Cloudflare Worker secrets** (Cloudflare → Workers & Pages → shopcardhub → Settings → Runtime variables and secrets; order in `claude/handoffs/cloudflare-step1-2026-12-10.md`). Then tell the Chief "secrets are in." Afterwards, delete `Card Hub/NEW-KEYS-cloudflare-2026-12-10.txt`; it's still there.
+3. **"go" on this week's 2 X posts** when the Monday batch asks (it wrote nothing today, no go).
+- Still open, unchanged: one attended chat with the repo `jmmorelli/shopcardhub` added to the scheduled tasks (refused a 16th time tonight; the price lane 5 Mondays running. The Ship Desk carries the pushes a day late meanwhile) · turn the Dungeon keeper back on and run it once in the desktop app · YouTube A-04 · GA4 custom dimensions.
+- Done tonight, nothing for you: the first four 6-month grades on the track record (1 right, 3 wrong) are written and ship Tuesday morning.
 
 ## 2026-12-12 — desk (Fri Dec 11 slot, ran Sat ~16:10 PT, checked live). Same one thing first; nothing new needs a decision
 
