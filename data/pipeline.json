@@ -7878,6 +7878,18 @@
           "gates": "GATE PASS · prices 0/49 · site 0/3 · terminal 0/1 · sweep RED 0 / AMBER 19 / GREEN 54",
           "liveVerified": "pending +90 s",
           "rollback": "git revert a6762ac"
+        },
+        {
+          "date": "2026-12-15",
+          "commits": [
+            "05e9388",
+            "7f1bb51",
+            "32266d5"
+          ],
+          "by": "Ship Desk (cloud, R48 c) from claude/night-crew/pending.md: Monday price lane Dec 14 (chase six re-marked + regen + /pitch-black-set-guide rolled, 05e9388; push refused 5th Monday) · CoS desk Dec 14 O-209 four June 12 Bangers 6-mo grades + track record/rail re-bake (7f1bb51) and STATE/NEEDS-MO docs (32266d5; push refused 16th). Patches checked against their sha256 (desk patch restored from project_read inline text; result blobs match the patch's index lines).",
+          "gates": "GATE PASS · prices 0/51 · site 0/3 · terminal 0/1 · base 51/3/1 · sweep RED 0 / AMBER 19 / GREEN 74",
+          "liveVerified": "+95 s: /pitch-black-index 51.89 (0 × 51.28) · /prismatic-evolutions-index 56.11 · /pitch-black-set-guide 'Dec 14, 2026 sold marks … $131.63' · /track-record Right/Wrong/Flat 1 / 3 / 0, 0 'grade due 2026-12-12' · / rail pill 'Track record 1–3'",
+          "rollback": "git revert 32266d5 7f1bb51 05e9388"
         }
       ]
     },
@@ -7911,7 +7923,7 @@
   "publish": {
     "date": "2026-12-14",
     "by": "monday price lane (charter 4.8)",
-    "status": "committed locally; cloud push refused (git proxy 403, task not authorized for jmmorelli/shopcardhub) → Ship Desk mailbox (R48 c)",
+    "status": "shipped by the Ship Desk 2026-12-15 (05e9388) after the cloud push was refused",
     "lane": [
       "data/indices.json",
       "6 chase index pages",
@@ -7928,7 +7940,7 @@
     "notPushed": [
       "data/calls.json (no change this week)"
     ],
-    "commit": null
+    "commit": "05e9388"
   },
   "decisions": [
     {
