@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="view-transition" content="same-origin">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>Watchlist — Track the Cards You’re Chasing, Free, No Account | ShopCardHub</title>
+  <title>My Portfolio — Track the Cards You Own and Watch, Free, No Account | ShopCardHub</title>
   <meta name="description" content="Star any card on a ShopCardHub set index or board and it lands here with its dated sold price, weekly re-mark and live listings. Free, no account; your list stays on your device.">
   <link rel="canonical" href="https://www.shopcardhub.com/watchlist">
   <meta name="robots" content="noindex,follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Watchlist — the cards you’re chasing, priced weekly">
+  <meta property="og:title" content="My Portfolio — the cards you own and watch, priced weekly">
   <meta property="og:description" content="★ a card on any set index and it lands here with its dated sold price and live listings. Free, no account, stays on your device.">
   <meta property="og:url" content="https://shopcardhub.com/watchlist">
   <meta property="og:site_name" content="ShopCardHub">
@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://www.shopcardhub.com/og/vault.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"ShopCardHub Watchlist","url":"https://shopcardhub.com/watchlist","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ShopCardHub","url":"https://shopcardhub.com"}}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"ShopCardHub My Portfolio","url":"https://shopcardhub.com/watchlist","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ShopCardHub","url":"https://shopcardhub.com"}}
   </script>
   <style>
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
@@ -1469,7 +1469,7 @@
   <div class="container vault-pending">
     <div class="vault-hero">
       <div class="vault-h1row">
-        <h1>Your <span class="accent">watchlist</span></h1>
+        <h1>My <span class="accent">Portfolio</span></h1>
         <div class="vault-eyebrow">Free · No account<span class="eb-long"> · Stays on your device</span><span id="feedPill" style="visibility:hidden"> · <b style="color:var(--green)">● live price engine on</b></span></div>
         <button type="button" class="mode-btn" id="modeBtn" onclick="toggleMode()" title="Show the full toolset: portfolios, imports, analytics, columns">Advanced view</button>
       </div>
@@ -1491,8 +1491,8 @@
 
     <div class="vault-toolbar" id="vaultToolbar">
       <div class="vtabs">
-        <button class="vtab active" id="tabWatch" onclick="setTab('watch')">Hunting <span class="cnt" id="cntWatch">0</span></button>
-        <button class="vtab" id="tabOwn" onclick="setTab('own')">My cards <span class="cnt" id="cntOwn">0</span></button>
+        <button class="vtab active" id="tabWatch" onclick="setTab('watch')">Watching <span class="cnt" id="cntWatch">0</span></button>
+        <button class="vtab" id="tabOwn" onclick="setTab('own')">Owned <span class="cnt" id="cntOwn">0</span></button>
       </div>
       <div class="tool-more" id="toolMore">
       <div class="vsearch"><input type="text" id="searchBox" placeholder="Search cards…" oninput="searchChanged()"></div>
@@ -1525,7 +1525,7 @@
       <button class="btn btn-primary tb-add" id="addBtn" onclick="openAdd()">+ Add card</button>
       <div class="tool-more" id="toolMore2">
       <button class="btn" onclick="closeSheet();openBulk()" title="Paste a whole list at once">⇪ Paste a list</button>
-      <button class="btn" onclick="closeSheet();shareVaultImg()" title="Make a shareable image of your vault">&#120143; Share</button>
+      <button class="btn" onclick="closeSheet();shareVaultImg()" title="Make a shareable image of your portfolio">&#120143; Share</button>
       </div>
       <button class="btn tb-sheet" id="sheetBtn" onclick="openSheet()" aria-haspopup="dialog">Sort &amp; columns ▾</button>
     </div>
@@ -1552,8 +1552,8 @@
     <!-- SIGNUP:END -->
 
     <details class="vault-how" id="vaultHow">
-      <summary>How the watchlist works</summary>
-      <p class="vault-sub">Track the cards you're hunting and the cards you own. Prices log themselves — the nightly engine covers tracked cards, and opening any other card auto-logs the live ask median (always labeled asks, never solds). The Vault builds your <strong>candle charts</strong>, flags cards that hit your <strong>buy zone</strong>, and runs the <strong>stats</strong> on every card. The chart doesn't lie: green candle means more buyers than sellers.</p>
+      <summary>How it works</summary>
+      <p class="vault-sub">Track the cards you're hunting and the cards you own. Prices log themselves — the nightly engine covers tracked cards, and opening any other card auto-logs the live ask median (always labeled asks, never solds). Your portfolio builds your <strong>candle charts</strong>, flags cards that hit your <strong>buy zone</strong>, and runs the <strong>stats</strong> on every card. The chart doesn't lie: green candle means more buyers than sellers.</p>
       <p class="vault-sub" style="font-size:12px;"><strong>Supply:</strong> engine-linked cards show <strong>supply</strong> — how many verified listings the engine counted last night, and how that count has moved over 30 days. Almost every card site shows you a price and never tells you how many are for sale. This is a count of what's listed, nothing more: <em>not</em> a price, <em>not</em> a sold figure, and <em>not</em> a buy signal. We're publishing the number because it's real and hard to get; we'll tell you what it predicts when we've measured it and graded it on <a href="/track-record">the Track Record</a>, not before.</p>
     </details>
 
@@ -1569,7 +1569,7 @@
       <span>Your watchlist lives in this browser only — nothing is uploaded anywhere. Back it up:</span>
       <span class="spacer"></span>
       <button class="btn btn-sm" onclick="exportData()">Export JSON</button>
-      <button class="btn btn-sm" id="importBtn" onclick="document.getElementById('importFile').click()" title="Watchlist JSON backup or a COMC inventory CSV">Import (JSON / COMC CSV)</button>
+      <button class="btn btn-sm" id="importBtn" onclick="document.getElementById('importFile').click()" title="Portfolio JSON backup or a COMC inventory CSV">Import (JSON / COMC CSV)</button>
       <input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" style="display:none" onchange="importData(event)">
       <button class="btn btn-sm btn-ghost" onclick="wipeAll()">Wipe everything</button>
     </div>
@@ -1618,7 +1618,7 @@
       <div class="f-row">
         <label>Add these as</label>
         <div class="seg" id="bulkSeg">
-          <button class="seg-btn active" data-s="watch" onclick="setBulkSeg('watch')">Hunting</button>
+          <button class="seg-btn active" data-s="watch" onclick="setBulkSeg('watch')">Watching</button>
           <button class="seg-btn" data-s="own" onclick="setBulkSeg('own')">I Own It</button>
         </div>
       </div>
@@ -1662,7 +1662,7 @@
         <div class="f-row">
           <label>Status</label>
           <div class="seg">
-            <button type="button" id="segWatch" class="on" onclick="setSeg('watch')">Hunting</button>
+            <button type="button" id="segWatch" class="on" onclick="setSeg('watch')">Watching</button>
             <button type="button" id="segOwn" onclick="setSeg('own')">I Own It</button>
           </div>
         </div>
@@ -1705,7 +1705,7 @@
       </div>
       <div class="modal-actions">
         <button class="btn" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-primary" id="modalSave" onclick="saveCard()">Add to Vault</button>
+        <button class="btn btn-primary" id="modalSave" onclick="saveCard()">Add to my portfolio</button>
       </div>
     </div>
   </div>
@@ -1827,7 +1827,7 @@ async function load() {
   // first run on IndexedDB (or no IndexedDB): take whatever localStorage has
   if (mirror && Array.isArray(mirror.cards) && !mirror.demo) {
     state = mirror;
-    if (mirror.slim) toast('Heads up: this vault was restored from a slim backup — older price history may be missing');
+    if (mirror.slim) toast('Heads up: this portfolio was restored from a slim backup — older price history may be missing');
     save();
     return;
   }
@@ -1872,7 +1872,7 @@ function seedDemo() {
 function clearDemo() {
   state = { demo: false, cards: [], lists: [] };
   save(); render();
-  toast('Vault cleared — it\'s all yours');
+  toast('Portfolio cleared — it\'s all yours');
   track('vault_clear_demo');
 }
 
@@ -1923,13 +1923,13 @@ function shareVault() {
   let text;
   if (own.length && cost > 0) {
     const pl = val - cost, pp = pl / cost * 100;
-    text = 'My card vault: ' + own.length + ' card' + (own.length === 1 ? '' : 's') +
+    text = 'My card portfolio: ' + own.length + ' card' + (own.length === 1 ? '' : 's') +
       ' \u00b7 $' + fmt$(val, 0) + ' \u00b7 ' + (pl >= 0 ? '+' : '\u2212') + Math.abs(pp).toFixed(1) + '% on cost.';
     if (top) text += ' Top mover: ' + xTrunc(top.name, 48) + ' ' + (topPl >= 0 ? '+$' : '\u2212$') + fmt$(Math.abs(topPl), 0) + '.';
-    text += ' Tracked free on the @shopcardhub Vault:';
+    text += ' Tracked free on the @shopcardhub portfolio:';
   } else if (watch.length) {
-    text = 'Hunting ' + watch.length + ' card' + (watch.length === 1 ? '' : 's') +
-      ' with buy-zone targets on the @shopcardhub Vault \u2014 free, no account:';
+    text = 'Watching ' + watch.length + ' card' + (watch.length === 1 ? '' : 's') +
+      ' with buy-zone targets on the @shopcardhub portfolio \u2014 free, no account:';
   } else { toast('Add some cards first'); return; }
   track('vault_share');
   xShare(text);
@@ -1943,14 +1943,14 @@ function shareCard(id) {
   if (c.status === 'own' && c.cost != null && lp != null && c.cost > 0) {
     const pp = (lp - c.cost) / c.cost * 100;
     text = xTrunc(c.name, 60) + ': in at $' + fmt$(c.cost, 0) + ', last $' + fmt$(lp, 0) +
-      ' (' + (pp >= 0 ? '+' : '\u2212') + Math.abs(pp).toFixed(1) + '%). Tracking it on the @shopcardhub Vault:';
+      ' (' + (pp >= 0 ? '+' : '\u2212') + Math.abs(pp).toFixed(1) + '%). Tracking it on the @shopcardhub portfolio:';
   } else if (c.status === 'watch' && c.target != null) {
-    text = 'Hunting ' + xTrunc(c.name, 60) + ' \u2014 target $' + fmt$(c.target, 0) +
-      (lp != null ? ', last $' + fmt$(lp, 0) : '') + '. Free buy-zone alerts on the @shopcardhub Vault:';
+    text = 'Watching ' + xTrunc(c.name, 60) + ' \u2014 target $' + fmt$(c.target, 0) +
+      (lp != null ? ', last $' + fmt$(lp, 0) : '') + '. Free buy-zone alerts on the @shopcardhub portfolio:';
   } else if (lp != null) {
-    text = xTrunc(c.name, 60) + ' \u2014 last logged $' + fmt$(lp, 0) + '. On my @shopcardhub Vault:';
+    text = xTrunc(c.name, 60) + ' \u2014 last logged $' + fmt$(lp, 0) + '. On my @shopcardhub portfolio:';
   } else {
-    text = xTrunc(c.name, 60) + ' \u2014 on my @shopcardhub Vault watchlist:';
+    text = xTrunc(c.name, 60) + ' \u2014 on my @shopcardhub portfolio:';
   }
   track('vault_share_card');
   xShare(text);
@@ -2095,7 +2095,7 @@ function renderKPIs() {
   const plPct = cost > 0 ? pl / cost : 0;
   const el = document.getElementById('kpiStrip');
   const html =
-    kpi('Hunting', watch.length, '', 'cards on your radar', '') +
+    kpi('Watching', watch.length, '', 'cards on your radar', '') +
     kpi('In Buy Zone', inZone, inZone > 0 ? 'zone' : '', inZone > 0 ? 'price ≤ your target ▸' : 'none at target yet', '') +
     kpi('Portfolio Value', val, '', own.length + ' card' + (own.length === 1 ? '' : 's') + ' · cost $' + fmt$(cost, 0), '$') +
     kpi('Unrealized P&L', Math.abs(pl), pl > 0 ? 'pos' : pl < 0 ? 'neg' : '', cost > 0 ? pct(plPct) + ' on cost' : 'add cost basis to track', pl >= 0 ? '+$' : '−$');
@@ -2407,7 +2407,7 @@ function cardRow(c) {
   if (c.prices.length > 8) logRows += '<tr><td colspan="4" style="color:var(--text-dim)">… ' + (c.prices.length - 8) + ' older</td></tr>';
 
   const moveBtn = c.status === 'watch'
-    ? '<button class="btn btn-sm" style="border-color:rgba(0,224,122,0.4);color:var(--green)" onclick="gotIt(\'' + c.id + '\')">✓ Got it — move to My Cards</button>'
+    ? '<button class="btn btn-sm" style="border-color:rgba(0,224,122,0.4);color:var(--green)" onclick="gotIt(\'' + c.id + '\')">✓ Got it — move to Owned</button>'
     : '';
 
   return '<div class="vcard' + (inZone ? ' in-zone' : '') + (isOpen ? ' open' : '') + '" id="vc-' + c.id + '">' +
@@ -2809,7 +2809,7 @@ function checkZoneAlerts() {
       const lp = last(c);
       try {
         const n = new Notification(xTrunc(c.name, 60) + ' hit your $' + fmt$(c.target, 0) + ' target', {
-          body: '$' + fmt$(lp, 0) + ' now' + (c.set ? ' · ' + xTrunc(c.set, 40) : '') + ' — tap to open it in the Vault',
+          body: '$' + fmt$(lp, 0) + ' now' + (c.set ? ' · ' + xTrunc(c.set, 40) : '') + ' — tap to open it in your portfolio',
           tag: 'sch-zone-' + c.id, icon: '/favicon.svg'
         });
         n.onclick = () => { try { window.focus(); } catch (e) {} openCard(c.id); try { n.close(); } catch (e) {} };
@@ -3016,7 +3016,7 @@ function gotIt(id) {
   c.status = 'own'; c.cost = cost; c.qty = c.qty || 1;
   c.buyDate = new Date().toISOString().slice(0,10);
   save(); setTab('own');
-  toast('Moved to My Cards — P&L tracking on');
+  toast('Moved to Owned — P&L tracking on');
   track('vault_got_it');
 }
 function delCard(id) {
@@ -3037,7 +3037,7 @@ function setSeg(s) {
 function openAdd() {
   editId = null;
   document.getElementById('modalTitle').textContent = 'Add a Card';
-  document.getElementById('modalSave').textContent = 'Add to Vault';
+  document.getElementById('modalSave').textContent = 'Add to my portfolio';
   ['fName','fSet','fGrade','fTarget','fCost','fFirstPrice'].forEach(i => document.getElementById(i).value = '');
   document.getElementById('fQty').value = 1;
   document.getElementById('fBuyDate').value = new Date().toISOString().slice(0,10);
@@ -3099,7 +3099,7 @@ function saveCard() {
     if (fp > 0) c.prices.push({ t: Date.now(), p: fp });
     state.cards.push(c);
     if (data.status !== tab) setTab(data.status);
-    toast('Added to the Vault');
+    toast('Added to your portfolio');
     track('vault_add_card', { cat: data.cat, status: data.status });
   }
   save(); closeModal(); render();
@@ -3238,7 +3238,7 @@ function saveBulk() {
   save();
   if (bulkSeg !== tab) setTab(bulkSeg);
   closeBulk(); render();
-  toast('Added ' + rows.length + ' card' + (rows.length === 1 ? '' : 's') + ' to the Vault');
+  toast('Added ' + rows.length + ' card' + (rows.length === 1 ? '' : 's') + ' to your portfolio');
   track('vault_bulk_add', { count: rows.length, status: bulkSeg });
 }
 
@@ -3250,7 +3250,7 @@ function exportData() {
   a.download = 'shopcardhub-vault-' + new Date().toISOString().slice(0,10) + '.json';
   a.click();
   URL.revokeObjectURL(a.href);
-  toast('Vault exported');
+  toast('Portfolio exported');
   track('vault_export');
 }
 function importData(ev) {
@@ -3267,7 +3267,7 @@ function importData(ev) {
       save(); render();
       toast(state.cards.length + ' cards imported');
       track('vault_import');
-    } catch (e) { toast('That file doesn\'t look like a Vault export or a COMC inventory CSV'); }
+    } catch (e) { toast('That file doesn\'t look like a portfolio export or a COMC inventory CSV'); }
   };
   r.readAsText(f);
   ev.target.value = '';
@@ -3361,7 +3361,7 @@ function comcImportInto(txt, fname, listId) {
 }
 function wipeAll() {
   if (idbOK) idbSet('state', null).catch(() => {});
-  if (!confirm('Wipe the entire Vault? This deletes every card and price log on this device. Export first if you want a backup.')) return;
+  if (!confirm('Wipe your entire portfolio? This deletes every card and price log on this device. Export first if you want a backup.')) return;
   state = { demo: false, cards: [], lists: [] };
   save(); render();
 }
@@ -3401,7 +3401,7 @@ function handleDeepLink() {
     setTab(dup.status);
     openSet.add(dup.id);
     render();
-    toast('Already in your Vault');
+    toast('Already in your portfolio');
     const el = document.getElementById('vc-' + dup.id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
@@ -4147,7 +4147,7 @@ document.addEventListener('click', e => { const m = document.getElementById('pfM
 <div class="modal-veil" id="imgVeil" onclick="if(event.target===this)closeImg()">
   <div class="modal">
     <h3 id="imgTitle">Share card</h3>
-    <img id="imgShot" class="shot" alt="Vault share card preview">
+    <img id="imgShot" class="shot" alt="Portfolio share card preview">
     <div class="img-actions">
       <button class="btn btn-primary" onclick="imgDownload()">&#8595; Save PNG</button>
       <button class="btn" id="imgCopyBtn" onclick="imgCopy()">Copy image</button>
@@ -4248,7 +4248,7 @@ document.addEventListener('click', e => { const m = document.getElementById('pfM
   function drawCard(c) {
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var ctx = cv.getContext('2d');
     var lp = last(c), q = c.qty || 1, own = c.status === 'own';
-    frame(ctx, own ? 'My Vault · Position' : 'My Vault · Hunting');
+    frame(ctx, own ? 'My Portfolio · Position' : 'My Portfolio · Watching');
     var x = 56, y = 140;
     var cw = chip(ctx, x, y - 22, own ? 'I OWN IT' : 'HUNTING', own ? C.green : C.gold);
     if (c.grade) chip(ctx, x + cw + 10, y - 22, c.grade, C.cyan);
@@ -4286,7 +4286,7 @@ document.addEventListener('click', e => { const m = document.getElementById('pfM
     var val = 0, cost = 0, rows = [];
     own.forEach(function (c) { var q = c.qty || 1, lp = last(c); if (lp != null) val += lp * q; if (c.cost != null) cost += c.cost * q; if (lp != null && c.cost != null && c.cost > 0) rows.push({ c:c, pl:(lp - c.cost) * q, pp:(lp - c.cost) / c.cost * 100 }); });
     rows.sort(function (a, b) { return Math.abs(b.pl) - Math.abs(a.pl); });
-    frame(ctx, 'My Vault');
+    frame(ctx, 'My Portfolio');
     var x = 56;
     chip(ctx, x, 118, own.length + ' OWNED', C.green); chip(ctx, x + 130, 118, watch.length + ' HUNTING', C.gold);
     ctx.font = '900 58px ' + FD; ctx.fillStyle = C.head; ctx.fillText('MY CARD VAULT', x, 220);
@@ -4337,9 +4337,9 @@ document.addEventListener('click', e => { const m = document.getElementById('pfM
     track('vault_share_card_img');
     fontsReady().then(function () {
       var lp = last(c), text;
-      if (c.status === 'own' && c.cost != null && lp != null && c.cost > 0) { var pp = (lp - c.cost) / c.cost * 100; text = xTrunc(c.name, 70) + ': in at ' + money(c.cost, 0) + ', now ' + money(lp, 0) + ' (' + signed(pp, true) + '). Holding. Tracked on my @shopcardhub Vault.'; }
+      if (c.status === 'own' && c.cost != null && lp != null && c.cost > 0) { var pp = (lp - c.cost) / c.cost * 100; text = xTrunc(c.name, 70) + ': in at ' + money(c.cost, 0) + ', now ' + money(lp, 0) + ' (' + signed(pp, true) + '). Holding. Tracked on my @shopcardhub portfolio.'; }
       else if (c.status === 'watch' && c.target != null) { text = 'Chasing ' + xTrunc(c.name, 70) + ' — my number is ' + money(c.target, 0) + (lp != null ? ', last ' + money(lp, 0) : '') + '. Not chasing above it.'; }
-      else text = xTrunc(c.name, 70) + ' — on my @shopcardhub Vault.';
+      else text = xTrunc(c.name, 70) + ' — on my @shopcardhub portfolio.';
       show(drawCard(c), 'Share this card', text, 'vault-' + slug(c.name) + '.png');
     });
   };
@@ -4350,8 +4350,8 @@ document.addEventListener('click', e => { const m = document.getElementById('pfM
     fontsReady().then(function () {
       var own = state.cards.filter(function (c) { return c.status === 'own' && !c.private; }), val = 0, cost = 0;
       own.forEach(function (c) { var q = c.qty || 1, lp = last(c); if (lp != null) val += lp * q; if (c.cost != null) cost += c.cost * q; });
-      var text = own.length && cost > 0 ? 'My card vault this week: ' + own.length + ' card' + (own.length === 1 ? '' : 's') + ' · ' + money(val, 0) + ' · ' + signed((val - cost) / cost * 100, true) + ' on cost. Long holds, no flipping.' : 'What I’m hunting right now, with the prices I’ll actually pay.';
-      show(drawVault(), 'Share your vault', text, 'my-vault-' + new Date().toISOString().slice(0, 10) + '.png');
+      var text = own.length && cost > 0 ? 'My card portfolio this week: ' + own.length + ' card' + (own.length === 1 ? '' : 's') + ' · ' + money(val, 0) + ' · ' + signed((val - cost) / cost * 100, true) + ' on cost. Long holds, no flipping.' : 'What I’m hunting right now, with the prices I’ll actually pay.';
+      show(drawVault(), 'Share your portfolio', text, 'my-vault-' + new Date().toISOString().slice(0, 10) + '.png');
     });
   };
   window.closeImg = function () { document.getElementById('imgVeil').classList.remove('show'); };
