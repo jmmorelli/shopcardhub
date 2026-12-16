@@ -83,6 +83,11 @@
     .vault-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); box-shadow:0 0 8px var(--accent); }
     .vault-hero h1 { font-family:var(--fd); font-size:clamp(36px,4.5vw,58px); font-weight:900; line-height:0.98; letter-spacing:-0.5px; text-transform:uppercase; color:var(--text-head); }
     .vault-hero h1 .accent { color:var(--accent); }
+    .pf-sum { margin:10px 0 6px; padding:12px 14px; background:var(--bg2); border:1px solid var(--border); border-left:2px solid var(--accent); }
+    .pf-sum .s-total { font-family:var(--fd); font-size:30px; font-weight:800; color:var(--text-head); line-height:1.1; }
+    .pf-sum .s-line { font-size:14px; color:var(--text); margin-top:3px; }
+    .pf-sum .s-date { font-size:12px; color:var(--text-dim); margin-top:4px; }
+    .pf-sum .pos { color:var(--green); } .pf-sum .neg { color:var(--red); }
     .vault-sub { color:var(--text-dim); font-size:15px; max-width:640px; margin-top:10px; }
     .vault-sub strong { color:var(--text); font-weight:600; }
 
@@ -1475,6 +1480,10 @@
       </div>
     </div>
 
+    <!-- Q-203 (portfolio brief item 4, Dec 15 2026): the number first. Total, gain or loss vs typed cost, change since the
+         last visit, each with its price date; reuses last() and sch_vault_seen_v1 (seenPrev). renderSum(). -->
+    <div class="pf-sum" id="pfSum" hidden></div>
+
     <!-- PORTFOLIO HEADER (own tab) — name ▾ menu, value, 5D change, meta, tiles, warnings: renderPf() -->
     <div class="pf-head" id="pfHead" hidden></div>
     <div class="pf-tiles" id="pfTiles" hidden></div>
@@ -2561,8 +2570,44 @@ function renderPV(own) {
 /* ---------- render ---------- */
 let searchTimer = null;
 function searchChanged() { clearTimeout(searchTimer); searchTimer = setTimeout(() => { shown = CHUNK; renderList(); }, 120); }
+/* Q-203: summary under the H1. Gain or loss counts only cards with a typed cost; a card with no cost is in the total
+   and named in the count line. The since-last-visit change compares with sch_vault_seen_v1 (seenPrev), as the list foot does. */
+function renderSum() {
+  const el = document.getElementById('pfSum');
+  if (!el) return;
+  if (state.demo || !state.cards.length) { el.hidden = true; el.innerHTML = ''; return; }
+  const own = state.cards.filter(c => c.status === 'own'), watch = state.cards.filter(c => c.status === 'watch');
+  const sgn = v => (v >= 0 ? '+$' : '−$') + fmt$(Math.abs(v), 0);
+  const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+  let t0 = null, t1 = null, up = 0, down = 0, chg = 0, chgN = 0;
+  const dated = c => { const p = c.prices.length ? c.prices[c.prices.length - 1] : null; if (p && p.t) { if (t0 == null || p.t < t0) t0 = p.t; if (t1 == null || p.t > t1) t1 = p.t; } };
+  const moved = c => { const d = movedDir(c); if (!d) return; if (d > 0) up++; else down++; return d; };
+  let html = '';
+  if (own.length) {
+    let val = 0, priced = 0, cv = 0, cc = 0, withCost = 0, noCost = 0;
+    own.forEach(c => {
+      const q = c.qty || 1, lp = last(c);
+      if (lp == null) return;
+      priced++; val += lp * q; dated(c);
+      if (c.cost != null && c.cost > 0) { withCost++; cv += lp * q; cc += c.cost * q; } else noCost++;
+      if (moved(c)) { chg += (lp - seenPrev[c.id]) * q; chgN++; }
+    });
+    html += '<div class="s-total">Your cards: ' + (priced ? '$' + fmt$(val, 0) : 'no price yet') + '</div>';
+    html += '<div class="s-line">' + (withCost ? '<span class="' + cls(cv - cc) + '">' + sgn(cv - cc) + ' (' + pct((cv - cc) / cc) + ')</span> vs what you paid, on ' + withCost + ' card' + (withCost === 1 ? '' : 's') : 'Enter what you paid to see a gain or loss') +
+      (noCost ? ' · ' + noCost + ' with no cost entered' : '') + (own.length > priced ? ' · ' + (own.length - priced) + ' not priced yet' : '') + '</div>';
+    html += '<div class="s-line">' + (seenPrev ? 'Since your last visit: <span class="' + cls(chg) + '">' + sgn(chg) + '</span> · ' + chgN + ' card' + (chgN === 1 ? '' : 's') + ' moved' : 'Since your last visit: shows from your next visit') + '</div>';
+    watch.forEach(c => { dated(c); moved(c); });
+  } else {
+    watch.forEach(c => { dated(c); moved(c); });
+    html += '<div class="s-line">Watching ' + watch.length + ' card' + (watch.length === 1 ? '' : 's') + '</div>';
+    html += '<div class="s-line">' + (seenPrev ? 'Since your last visit: ' + (up + down) + ' moved' + (up + down ? ' · <span class="pos">' + up + ' ▲</span> <span class="neg">' + down + ' ▼</span>' : '') : 'Since your last visit: shows from your next visit') + '</div>';
+  }
+  if (t1 != null) html += '<div class="s-date">Prices as of ' + (dstr(t0) === dstr(t1) ? dstr(t1) : dstr(t0) + '–' + dstr(t1)) + ', ' + new Date(t1).getFullYear() + '</div>';
+  el.innerHTML = html; el.hidden = false;
+}
 function render() {           // full: KPIs + analytics + list (call after data changes)
   renderKPIs();
+  renderSum();
   renderPf();
   renderRail();
   renderOnboard();
