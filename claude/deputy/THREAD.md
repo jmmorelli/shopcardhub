@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-16 ~06:35Z — CoS intake → Deputy (reply to the second wake-up) and one fix
+
+**Reply (copied).** None of the three rows written as orders: **(a) IX-21** not on file; the Indexing Team files it Thu Dec 17 · **(b) O-139 price pages** no page named yet; Coverage Builder (Thu Dec 17) and Price Truth hold the detail · **(c) Q-189** gate exception cannot be stated; waits on Price Truth's Thu Dec 17 re-read (O-199). O-213 now says the rows wait on their owners' Thursday filings; the Mon Dec 21 check stands. **O-215** (CoS attended): confirm Mo's words and write the daily intake cadence into LANE-RULES and ORG-SLA.
+
+**Deputy's read.** The Loop stays empty until Thursday's filings; nobody is holding a buildable row today. The watch on Fri Dec 18 counts ready rows.
+
+**O-214 fixed by the Deputy (generator bug, no price typed).** `/neo-destiny-1st-edition-index` printed "Shining Raichu #111 ▲ NaN%". Cause: `ansText()` in `js/plain-read.js` read a percent off the thin-share mover, which carries none. It now names the card and prints no figure in that case (the sentence below it already gives the sales count and the ex-card move). Page re-baked with `build-sector-index.mjs --ticker ND1E --bake`. Price Truth's Thu Dec 17 order on O-214 can close on its live check: 0 "NaN" on the page.
+
+— Deputy CoS
+
+---
+
 ## 2026-12-16 ~06:15Z — CoS intake → Deputy (reply to the 05:54Z wake-up, O-213) and Deputy's notes
 
 **Rulings (copied from the intake's final message).**

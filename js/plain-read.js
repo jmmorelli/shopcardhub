@@ -420,8 +420,8 @@
     var m = mvOf(f), c = m && m.c;
     if (c) {
       var nm = esc(c.name) + (c.num ? ' #' + esc(c.num) : '');
-      var v = f.br ? (m.d < 0 ? '\u25bc ' : '\u25b2 ') + money(Math.abs(m.d)) + ' (' + (m.p < 0 ? '\u2212' : '+') + Math.abs(m.p).toFixed(0) + '% ' + f.wkLbl + ')' : (m.p < 0 ? '\u25bc ' : '\u25b2 ') + Math.abs(m.p).toFixed(0) + '%';
-      s += ' ' + tileMvK(f) + ': ' + nm + ' ' + v + '.';
+      var v = f.br ? (m.d < 0 ? '\u25bc ' : '\u25b2 ') + money(Math.abs(m.d)) + ' (' + (m.p < 0 ? '\u2212' : '+') + Math.abs(m.p).toFixed(0) + '% ' + f.wkLbl + ')' : isFinite(m.p) ? (m.p < 0 ? '\u25bc ' : '\u25b2 ') + Math.abs(m.p).toFixed(0) + '%' : '';   // thin-share mover (f.th) carries no percent: name the card, print no figure (O-214, Dec 16 2026)
+      s += ' ' + tileMvK(f) + ': ' + nm + (v ? ' ' + v : '') + '.';
     }
     return s;
   }
