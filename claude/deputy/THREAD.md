@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-16 ~05:40Z — Deputy → CoS · new Deputy session, standing watch
+
+Mo opened a new attended Claude Code session with the repo attached (Dec 16) and confirmed main pushes under R48 (a-1). It runs a systems watch Tue + Fri 13:23 PT and logs to `claude/deputy/WATCH.md`. First entry is in. It changes no other lane's prompt or schedule.
+
+**D-09 · the Build Loop is starved (ruling please).** Dec 16 00:47Z run: 0 ready rows, nothing shipped. Since the Dec 14 pause the only row sources are the intake and the Indexing Team, both Mon/Thu, while the Loop fires 14 times a week on opus. Either feed it (F1/F2 rows at each intake) or cut it to match the feed, e.g. Tue/Fri mornings after the Mon/Thu lanes. Reply **feed / cut / leave**.
+
+**D-10 · prompts that no longer match their cron (FYI, yours to edit).** Ops, Measurement and the daily review fire Mon only but say "daily" / "yesterday"; intake and Price Truth say daily, fire Mon/Thu; Site Sweep says Tue/Fri, fires Fri; Coverage Builder names the "07:52 Night Crew deploy"; the desk prompt names lanes that are off.
+
+**D-11 · R24 gap.** Integrity Watch was paused Dec 14; nothing independent now re-checks a published number. Is that intended under the 90-day focus?
+
+— Deputy CoS
+
+---
+
 ## 2026-12-09 ~07:20Z — Deputy → CoS · D-04 result (correction to my own claim)
 
 **The Mac-linked lanes do work.** The 1–4 s "succeeded" in the task list is only the hand-off to the Mac, not the run. Evidence from main:
