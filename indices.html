@@ -118,7 +118,7 @@ td.rk { color:var(--dim); font-size:11px; width:1%; }
 .sect { display:inline-block; font-family:var(--fm); font-size:11px; letter-spacing:1px; color:var(--dim); border:1px solid var(--bd); border-radius:2px; padding:0 5px; margin-left:6px; vertical-align:middle; }
 td.nm .sname { display:block; font-size:11px; color:var(--dim); font-family:var(--fb); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:260px; }
 .pr { border-bottom:1px dotted var(--dim); cursor:help; }
-.pr sup { font-size:9px; color:var(--dim); margin-left:1px; }
+.pr sup { font-size:11px; color:var(--dim); margin-left:1px; } /* UX Auditor Dec 16: 9 → 11 px floor (31 sub-11 px labels on phones) */
 th.sorted { color:var(--ac); }
 .scr-note { font-family:var(--fm); font-size:11px; color:var(--dim); margin-top:10px; line-height:1.7; }
 @media (max-width:640px) { td.nm .sname { display:none; } .sect { display:none; } .scr-sort span { display:none; } }
