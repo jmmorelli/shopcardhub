@@ -3952,14 +3952,16 @@
     },
     {
       "id": "tuesday-2026-12-08-1",
-      "status": "awaiting-cos",
+      "status": "decided",
       "date": "2026-12-08",
       "area": "tuesday-lane",
       "by": "tuesday-board",
       "severity": "MED",
       "tier": "P1",
       "goal": "G1",
-      "title": "Tuesday board cloud push refused for the 5th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this task's authorized repository set). The Dec 4 note that the Dec 8 push 'may simply work' did not hold: Site Sweep's task has the repo, this one does not. The Dec 8 board (Gonzales takes #3, Florentino G75 rewrite, tape, x-board.json) waits in the Ship Desk mailbox. Fix is attended-only: re-create the Tuesday board task in a claude.ai chat with the repo attached (NEEDS-MO repo-access line)."
+      "title": "Tuesday board cloud push refused for the 5th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this task's authorized repository set). The Dec 4 note that the Dec 8 push 'may simply work' did not hold: Site Sweep's task has the repo, this one does not. The Dec 8 board (Gonzales takes #3, Florentino G75 rewrite, tape, x-board.json) waits in the Ship Desk mailbox. Fix is attended-only: re-create the Tuesday board task in a claude.ai chat with the repo attached (NEEDS-MO repo-access line).",
+      "decision": "CoS weekly 2026-12-16: standing, not a lane defect. The cloud git proxy refused this weekly too (17th refusal, HTTPS). Fix is the repo attachment (NEEDS-MO). Closed into tuesday-2026-12-15-1; the Ship Desk carries the Dec 8 and Dec 15 boards.",
+      "decidedBy": "cos-weekly-2026-12-16"
     },
     {
       "id": "tuesday-2026-12-08-2",
@@ -3999,14 +4001,16 @@
     },
     {
       "id": "price-exceptions-2026-12-14",
-      "status": "awaiting-cos",
+      "status": "decided",
       "severity": "MED",
       "area": "prices",
       "by": "monday price lane",
       "date": "2026-12-14",
       "title": "Monday price lane Dec 14 — 26 card-bearing pages past their 21-day stamp (29 last week); /pitch-black-set-guide rolled by its generators",
       "detail": "Sports pages (no sold reader for this lane under R20): topps-series-2-2026, best-football-cards-under-50, fernando-mendoza-rookie-cards, topps-flagship-football, victor-wembanyama-rookie-cards, wnba-cards-2026, bowman-1st-chrome-index, topps-heritage-football-2026, panini-obsidian-football-2026, topps-chrome-formula-1-2026, topps-allen-ginter-2026, bowman-sapphire-2026 (two stamps), mlb-cards, topps-definitive-basketball, bowman-football, topps-pristine-basketball, topps-chrome-baseball-2026, nfl-rookie-cards-2026, topps-chrome-updates-basketball, topps-cosmic-chrome-baseball-2026, topps-chrome-update-2026-rookies (new, Nov 22). Pokémon / copy-tied: ascended-heroes-vs-destined-rivals (comparison copy), delta-reign-index (waits on the DLR26 --init, A-13), tag-grading-guide (grading copy), pokemon-stocking-stuffers-under-25 (new; Nov 16 read; rows are hand-filtered sealed medians in data/stocking-stuffers.json and the bet is killed, so no scheduled re-read). The Dec 7 ruling's sports date-labels (Build Loop, by Thu Dec 10) have not cleared the stale-prices WARNs. Full table in claude/cos/weekly-scan-2026-12-14.md section 3.",
-      "source": "node tools/audit-prices.mjs on the run tree, 2026-12-14"
+      "source": "node tools/audit-prices.mjs on the run tree, 2026-12-14",
+      "decision": "CoS weekly 2026-12-16: ruled by the desk Dec 15 (sports pages age out under R20 with no sold reader; stocking-stuffers ages out; release-calendar Bowman Draft href shipped Q-194; 3 index,follow card pages to the Indexing Team). Weekly adds: 36 sitemap pages now past 21 days (UX Auditor) incl. key pages /cooper-flagg-rookie-cards (Jul 28) and /topps-chrome-basketball-2026 (June) and unstamped /bowman-chrome-baseball-2026 -> Build Loop P2 rows to add dated stamps or a dated no-verified-sale line via generators.",
+      "decidedBy": "cos-weekly-2026-12-16"
     },
     {
       "id": "iw-2026-12-14-1",
@@ -4058,7 +4062,7 @@
     },
     {
       "id": "tuesday-2026-12-15-1",
-      "status": "awaiting-cos",
+      "status": "decided",
       "date": "2026-12-15",
       "area": "tuesday-lane",
       "by": "tuesday-board",
@@ -4066,11 +4070,12 @@
       "tier": "P1",
       "goal": "G1",
       "title": "Tuesday board cloud push refused for the 6th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this session's authorized repository set). The Dec 15 board (Fischer -3.6% to $120.50, no seat moved, June 12 6-month grades in the boxes, footer source line iw-2026-12-14-4, tape + x-board.json) is in the Ship Desk mailbox: claude/night-crew/pending.md + claude/night-crew/pending-tuesday-board-2026-12-15.recipe.txt.",
-      "decision": "Same fix as tuesday-2026-12-08-1: the task needs repository jmmorelli/shopcardhub (attended re-create). Until then the Ship Desk ships it Wed Dec 16 06:41 PT; R48 (d) 24 h mark Wed Dec 16 ~22:00Z."
+      "decision": "CoS weekly 2026-12-16: accepted as the one open repo-access item (NEEDS-MO, Mo). Ship Desk carried the Dec 15 board (4cb0c71, pushLog dd3326d). R48 (d) satisfied for this board.",
+      "decidedBy": "cos-weekly-2026-12-16"
     },
     {
       "id": "tuesday-2026-12-15-2",
-      "status": "awaiting-cos",
+      "status": "accepted",
       "date": "2026-12-15",
       "area": "ledger",
       "by": "tuesday-board",
@@ -4078,7 +4083,8 @@
       "tier": "P2",
       "goal": "G1",
       "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 89.88, readLabel 'sold mark $89.88 (SportsCardsPro ungraded 30-day median, 13 sales Nov 15-Dec 15, mark of Dec 15 2026) at the Dec 15 board read (entry 90.00 -> 89.88, -0.1%, inside +/-10%)', readDate 2026-12-15, state open, grade null. Nothing else changes: the four Jun 12 6-month grades were written by the desk (O-209); fischer-buy-2, gonzales-pass, florentino-buy and arquette-buy finals untouched.",
-      "decision": "CoS desk to apply with its next calls.json commit."
+      "decision": "CoS weekly 2026-12-16: valid read (sold mark, n13, dated). Owner: CoS desk Thu Dec 17 applies v-bb-holliday-watch read 89.88 / readDate 2026-12-15 in its next calls.json commit; the weekly never edits calls.json.",
+      "decidedBy": "cos-weekly-2026-12-16"
     }
   ],
   "scoreboard": {
