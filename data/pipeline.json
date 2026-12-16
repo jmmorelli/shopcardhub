@@ -1,6 +1,6 @@
 {
   "_comment": "LIVE SYSTEM STATE for /card-dungeon (Phase 1, Aug 10 2026). Written by the scheduled runs (Monday shopcardhub-weekly-trend-scan + Tuesday bowman-bangers-tuesday-update + Thursday comc-trader) as part of their normal repo edits; deployed by Vercel like calls.json. The dungeon reads this client-side and renders REAL pipeline state alongside the sim. SCHEMA: agents{key:{label,role,lastRun,nextRun,actions[{ts,msg}]}} — keys are dm|seeker|curator|inspector|gengar|trader (first five map to sprites; trader added Aug 19, feed-only; append newest action LAST, keep ~12 max per agent). TRADER REDACTION RULE: trader actions must NEVER contain card names, prices, quantities, costs, or budget figures — counts, lanes, hit rates and lessons only; this file is public and the trader's book is not. items[{slug,title,stage,note,ts}] — stage enum: discovered (on the radar, no work yet) | proposed (new-page idea awaiting Mo) | scaffolded (draft stub exists) | built (page built locally, unpushed) | live (deployed) | skipped (with reason). Keep live to the ~8 most recent; prune stale discovered/proposed when resolved. proposals[{id,area,summary,status}] — status: awaiting-mo | approved | applied | declined. scoreboard mirrors data/calls.json rollup. Update 'generated' every write.",
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "generator": "shopcardhub-weekly-trend-scan (Monday 2026-10-12, STEP 3.9)",
   "agents": {
     "seeker": {
@@ -83,8 +83,8 @@
     "curator": {
       "label": "CURATOR",
       "role": "Page builder + Bangers board (Monday builds, Tuesday board update)",
-      "lastRun": "2026-12-08",
-      "nextRun": "2026-12-14",
+      "lastRun": "2026-12-15",
+      "nextRun": "2026-12-22",
       "actions": [
         {
           "ts": "2026-10-06",
@@ -137,6 +137,10 @@
         {
           "ts": "2026-12-08",
           "msg": "Tuesday board Dec 8: one seat moved. Gonzales +10.3% to $73.76 (top, 9 sales) takes #3 from Florentino -1.8% to $65.79 (bottom, 14 sales); Arquette +9.8% to $56.00 (7 sales); Fischer $125.00 on 19 sales, same figure as Nov 30 on a new window (Hold stands, $10.00 over $115); Holliday $89.88 on 13 sales, a fifth read under $95, Watch stands. Florentino verdict + change-our-mind reasons rewritten on the sold mark (PREBUILD Tue Dec 8, G75). BB26 64.11 Dec 7. board-history.json Dec 8 week prepended; no departures."
+        },
+        {
+          "ts": "2026-12-15",
+          "msg": "Tuesday board Dec 15: no seat moved. Fischer -3.6% to $120.50 (bottom, 15 sales; Hold stands, $5.50 over $115); Gonzales +0.3% to $74.00 (top, 13 sales); Florentino +0.3% to $66.00 (19 sales); Holliday $89.88 on 13 and Arquette $56.00 on 9, same figures as Dec 8 on new windows (Holliday under $95, Watch stands). June 12 Buys 6-month grades (O-209) written into the Fischer/Holliday/Arquette boxes and the tape column. Footer source line split into sold marks vs live asks (iw-2026-12-14-4). Scouting Grades re-priced to Dec 15 by build-grades.mjs. BB26 65.13 Dec 14. board-history.json Dec 15 week prepended; no departures."
         }
       ],
       "log": [
@@ -215,6 +219,10 @@
         {
           "ts": "2026-12-08",
           "msg": "Tuesday board read the nightly sold catalog (price-data sold-marks.json, day 2026-12-08, generated 20:42Z): 5 seats priced on 30-day medians of 7-19 dated SCP sales. Kim: 1 sale in 30 days ($50.00 Dec 6), 90-day median $73.00 on 3, no 30-day mark, still gated. Aloy $50.00 on 16 is the closest unseated card."
+        },
+        {
+          "ts": "2026-12-15",
+          "msg": "Tuesday board read the nightly sold catalog (price-data sold-marks.json, day 2026-12-15, generated 05:21Z): 5 seats priced on 30-day medians of 9-19 dated SCP sales. Kim: 1 sale in 30 days ($50.00 Dec 6), 90-day median $73.00 on 3, still gated. Aloy $50.00 on 15 is the closest unseated card."
         }
       ],
       "log": [
@@ -287,6 +295,10 @@
         {
           "ts": "2026-12-08",
           "msg": "Board tape og/x/board-latest.png + data/x-board.json regenerated (asOf 2026-12-08). calls.json not staged: v-bb-holliday-watch read $89.88 Dec 8 (-0.1%, ungraded) filed as tuesday-2026-12-08-2. Tuesday Tape paused (Mo, Nov 17). No X action."
+        },
+        {
+          "ts": "2026-12-15",
+          "msg": "Board tape og/x/board-latest.png + data/x-board.json regenerated (asOf 2026-12-15). calls.json not staged: v-bb-holliday-watch read $89.88 Dec 15 (-0.1%, ungraded) filed as tuesday-2026-12-15-2. Tuesday Tape paused (Mo, Nov 17). No X action. Cloud push refused (6th Tuesday): mailboxed for the Ship Desk."
         }
       ],
       "log": [
@@ -4042,7 +4054,31 @@
       "tier": "P2",
       "goal": "G2",
       "title": "LOW: /bowman-bangers footer (x2) says prices are 'sourced from eBay completed/sold listings and SportsCardsPro dated sales'; the marks are SportsCardsPro dated sales and the eBay figures are live asks.",
-      "decision": "CoS desk 2026-12-14 (Mon slot, fired 01:11Z Dec 15; Mon/Thu under RULING-2026-12-14): queued to the Tuesday board, Tue Dec 15 (it owns the footer date): 'Sold marks: SportsCardsPro dated sales, <date>. Asks: live eBay listings, labelled where shown.' Same class as iw-2026-10-26-2."
+      "decision": "CoS desk 2026-12-14 (Mon slot, fired 01:11Z Dec 15; Mon/Thu under RULING-2026-12-14): queued to the Tuesday board, Tue Dec 15 (it owns the footer date): 'Sold marks: SportsCardsPro dated sales, <date>. Asks: live eBay listings, labelled where shown.' Same class as iw-2026-10-26-2. | Tuesday board 2026-12-15: built in the Dec 15 board commit (disclosure + footer note now read \"Sold marks: SportsCardsPro dated sales, December 15, 2026. Asks: live eBay listings, labelled where shown.\"); ships with the Ship Desk mailbox item."
+    },
+    {
+      "id": "tuesday-2026-12-15-1",
+      "status": "awaiting-cos",
+      "date": "2026-12-15",
+      "area": "tuesday-lane",
+      "by": "tuesday-board",
+      "severity": "MED",
+      "tier": "P1",
+      "goal": "G1",
+      "title": "Tuesday board cloud push refused for the 6th Tuesday (git proxy 403: jmmorelli/shopcardhub is not in this session's authorized repository set). The Dec 15 board (Fischer -3.6% to $120.50, no seat moved, June 12 6-month grades in the boxes, footer source line iw-2026-12-14-4, tape + x-board.json) is in the Ship Desk mailbox: claude/night-crew/pending.md + claude/night-crew/pending-tuesday-board-2026-12-15.recipe.txt.",
+      "decision": "Same fix as tuesday-2026-12-08-1: the task needs repository jmmorelli/shopcardhub (attended re-create). Until then the Ship Desk ships it Wed Dec 16 06:41 PT; R48 (d) 24 h mark Wed Dec 16 ~22:00Z."
+    },
+    {
+      "id": "tuesday-2026-12-15-2",
+      "status": "awaiting-cos",
+      "date": "2026-12-15",
+      "area": "ledger",
+      "by": "tuesday-board",
+      "severity": "LOW",
+      "tier": "P2",
+      "goal": "G1",
+      "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 89.88, readLabel 'sold mark $89.88 (SportsCardsPro ungraded 30-day median, 13 sales Nov 15-Dec 15, mark of Dec 15 2026) at the Dec 15 board read (entry 90.00 -> 89.88, -0.1%, inside +/-10%)', readDate 2026-12-15, state open, grade null. Nothing else changes: the four Jun 12 6-month grades were written by the desk (O-209); fischer-buy-2, gonzales-pass, florentino-buy and arquette-buy finals untouched.",
+      "decision": "CoS desk to apply with its next calls.json commit."
     }
   ],
   "scoreboard": {
