@@ -6,12 +6,12 @@
   <meta name="view-transition" content="same-origin">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>My Portfolio — Track the Cards You Own and Watch, Free, No Account | ShopCardHub</title>
-  <meta name="description" content="Star any card on a ShopCardHub set index or board and it lands here with its dated sold price, weekly re-mark and live listings. Free, no account; your list stays on your device.">
+  <meta name="description" content="Look up a card, add it, and see what it’s worth each week. Free, no account, stays on your device.">
   <link rel="canonical" href="https://www.shopcardhub.com/watchlist">
   <meta name="robots" content="noindex,follow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="My Portfolio — the cards you own and watch, priced weekly">
-  <meta property="og:description" content="★ a card on any set index and it lands here with its dated sold price and live listings. Free, no account, stays on your device.">
+  <meta property="og:description" content="Look up a card, add it, and see what it’s worth each week. Free, no account, stays on your device.">
   <meta property="og:url" content="https://shopcardhub.com/watchlist">
   <meta property="og:site_name" content="ShopCardHub">
   <meta name="twitter:card" content="summary_large_image">
@@ -83,6 +83,21 @@
     .vault-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); box-shadow:0 0 8px var(--accent); }
     .vault-hero h1 { font-family:var(--fd); font-size:clamp(36px,4.5vw,58px); font-weight:900; line-height:0.98; letter-spacing:-0.5px; text-transform:uppercase; color:var(--text-head); }
     .vault-hero h1 .accent { color:var(--accent); }
+    .pf-look { margin:10px 0 8px; }
+    .pf-look[hidden] { display:none; }
+    .pf-look label { display:block; font-weight:700; color:var(--text-head); font-size:15px; margin-bottom:6px; }
+    .pf-look .pl-box { position:relative; }
+    .pf-look input { width:100%; font:inherit; font-size:16px; padding:11px 12px; background:var(--bg3); color:var(--text-head); border:1px solid var(--border2); border-radius:8px; }
+    .pf-look input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+    .pf-look .pl-res { margin-top:4px; background:var(--bg2); border:1px solid var(--border2); border-radius:8px; overflow:hidden; }
+    .pf-look .pl-res:empty { display:none; }
+    .pf-look .pl-res button { display:flex; justify-content:space-between; gap:10px; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--border); color:var(--text); font:inherit; font-size:14px; padding:10px 12px; cursor:pointer; }
+    .pf-look .pl-res button:last-child { border-bottom:0; }
+    .pf-look .pl-res button:hover, .pf-look .pl-res button:focus { background:var(--bg3); }
+    .pf-look .pl-res small { display:block; color:var(--text-dim); font-size:12px; }
+    .pf-look .pl-res b { white-space:nowrap; color:var(--text-head); }
+    .pf-look .pl-none { padding:10px 12px; font-size:13px; color:var(--text-dim); }
+    .pf-look .pl-alt { display:inline-block; margin-top:6px; font-size:13px; }
     .pf-sum { margin:10px 0 6px; padding:12px 14px; background:var(--bg2); border:1px solid var(--border); border-left:2px solid var(--accent); }
     .pf-sum .s-total { font-family:var(--fd); font-size:30px; font-weight:800; color:var(--text-head); line-height:1.1; }
     .pf-sum .s-line { font-size:14px; color:var(--text); margin-top:3px; }
@@ -1484,6 +1499,15 @@
          last visit, each with its price date; reuses last() and sch_vault_seen_v1 (seenPrev). renderSum(). -->
     <div class="pf-sum" id="pfSum" hidden></div>
 
+    <!-- Q-202 (portfolio brief item 2, Dec 15 2026): the empty state starts from lookup. Same data and matching rules as the
+         home box #h2-q (js/home-v2.js: /data/card-search.json + /data/search-aliases.json); picking a card opens the add form. -->
+    <div class="pf-look" id="pfLook" hidden>
+      <label for="pfQ">Look up a card you own.</label>
+      <div class="pl-box"><input type="search" id="pfQ" placeholder="Search a card, e.g. Moonbreon" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="pfQres"></div>
+      <div class="pl-res" id="pfQres" role="listbox"></div>
+      <a class="pl-alt" href="/indices">or pick from a set index ›</a>
+    </div>
+
     <!-- PORTFOLIO HEADER (own tab) — name ▾ menu, value, 5D change, meta, tiles, warnings: renderPf() -->
     <div class="pf-head" id="pfHead" hidden></div>
     <div class="pf-tiles" id="pfTiles" hidden></div>
@@ -1540,7 +1564,7 @@
     </div>
 
     <!-- The demo/empty state line, right above the list (Cupertino run 34, P25); shown and hidden with #onboard by renderOnboard() -->
-    <p class="ob-lead" id="obLead" hidden><span id="obTitle">Demo cards — here's how a watchlist fills up</span> <button class="ob-link" id="obFresh" onclick="clearDemo()">Start fresh</button></p>
+    <p class="ob-lead" id="obLead" hidden><span id="obTitle">Demo cards — here's how a portfolio fills up</span> <button class="ob-link" id="obFresh" onclick="clearDemo()">Start fresh</button></p>
     <div class="vlist" id="vlist"></div>
 
     <!-- "This portfolio on the tape" + Distribution (own tab): templated sentences from the numbers, no model -->
@@ -1549,9 +1573,9 @@
     <!-- Onboarding steps — visible only while the vault is demo or empty; they follow the list (Cupertino run 34, P25: the list comes first) -->
     <div id="onboard" class="onboard">
       <ol class="ob-steps">
-        <li class="ob-step" id="ob1" onclick="location.href='/indices'"><span class="ob-n"><span>1</span></span><div><b>Open a set index</b><small>every card in the set, priced from sold comps</small></div></li>
-        <li class="ob-step" id="ob2" onclick="location.href='/indices'"><span class="ob-n"><span>2</span></span><div><b>★ the cards you’re chasing</b><small>they land here with the weekly mark and live listings</small></div></li>
-        <li class="ob-step" id="ob3" onclick="openAdd()"><span class="ob-n"><span>3</span></span><div><b>Set a target price</b><small>the row lights up when a listing hits your buy zone</small></div></li>
+        <li class="ob-step" id="ob1" onclick="focusLook()"><span class="ob-n"><span>1</span></span><div><b>Look up a card</b><small>any card we price, by name or nickname</small></div></li>
+        <li class="ob-step" id="ob2" onclick="focusLook()"><span class="ob-n"><span>2</span></span><div><b>Add it to your portfolio</b><small>it lands here with its dated price and live listings</small></div></li>
+        <li class="ob-step" id="ob3"><span class="ob-n"><span>3</span></span><div><b>Come back for the next price</b><small>prices re-mark each week; we show what moved since your last visit</small></div></li>
       </ol>
     </div>
 
@@ -2138,15 +2162,16 @@ function renderOnboard() {
   const show = state.demo || !state.cards.length;
   ob.classList.toggle('show', show);
   document.getElementById('obLead').hidden = !show;
+  const look = document.getElementById('pfLook'); if (look) look.hidden = !show;
   if (!show) return;
   const real = !state.demo && state.cards.length > 0;
   let imported = real && state.cards.some(c => c.comc);
   try { if (localStorage.getItem('sch_vault_imported') === '1') imported = true; } catch (e) {}
   document.getElementById('ob1').classList.toggle('done', real);
-  document.getElementById('ob2').classList.toggle('done', real && state.cards.some(c => c.target != null));
-  document.getElementById('ob3').classList.toggle('done', imported);
+  document.getElementById('ob2').classList.toggle('done', real);
+  document.getElementById('ob3').classList.toggle('done', real && !!seenPrev);
   document.getElementById('obFresh').style.display = state.demo && state.cards.length ? '' : 'none';
-  document.getElementById('obTitle').textContent = state.demo && state.cards.length ? 'Demo cards — here\'s how a watchlist fills up' : 'Empty watchlist — three steps to a real one';
+  document.getElementById('obTitle').textContent = state.demo && state.cards.length ? 'Demo cards — here\'s how a portfolio fills up' : 'Empty portfolio — three steps to a real one';
 }
 
 /* ---------- allocation (portfolio tab) ---------- */
@@ -3428,6 +3453,49 @@ function migrateOld() {
   });
   if (added) save();   // old key left in place for the homepage preview fallback
 }
+
+/* ---------- Q-202: look up a card (same data and rules as the home box #h2-q in js/home-v2.js) ---------- */
+function focusLook() { const i = document.getElementById('pfQ'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }
+(function () {
+  const input = document.getElementById('pfQ'), res = document.getElementById('pfQres');
+  if (!input || !res) return;
+  let CARDS = null, ALIAS = {}, P = null, hitT = null; const hitSent = {};
+  const nk = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const load = () => P || (P = Promise.all([get('/data/card-search.json').catch(() => ({})), get('/data/search-aliases.json').catch(() => ({}))]).then(r => {
+    ALIAS = (r[1] && r[1].aliases) || {};
+    CARDS = (r[0].cards || []).map(c => ({ id: c[0], t: c[1], s: c[2], p: c[3], h: c[4] === 1, n: nk(c[1] + ' ' + c[2]) }));
+  }));
+  function aliasOf(q) { q = nk(q); if (q.length < 4) return null; const tk = q.split(' '); for (const k in ALIAS) { if (k === q || k.indexOf(q) === 0 || tk.indexOf(k) > -1) return ALIAS[k]; } return null; }
+  function aliasCards(q) { const a = aliasOf(q); if (!a || !CARDS) return []; return (a.ids || []).map(id => CARDS.find(c => c.id === id)).filter(c => c && c.p != null); }
+  function cards(q) { q = nk(q); if (!CARDS || q.length < 2) return []; const tk = q.split(' ');
+    return CARDS.filter(c => { if (c.p == null && !c.h) return false; for (let i = 0; i < tk.length; i++) if (c.n.indexOf(tk[i]) < 0) return false; return true; })
+      .sort((a, b) => { const na = a.p == null ? 1 : 0, nb = b.p == null ? 1 : 0, sa = nk(a.t).indexOf(tk[0]) === 0 ? 0 : 1, sb = nk(b.t).indexOf(tk[0]) === 0 ? 0 : 1; return na - nb || sa - sb || (b.p || 0) - (a.p || 0); }).slice(0, 7); }
+  let shown = [];
+  function render() {
+    const q = input.value.trim();
+    if (!q) { res.innerHTML = ''; shown = []; return; }
+    if (!CARDS) { res.innerHTML = '<div class="pl-none">Looking…</div>'; return; }
+    const ac = aliasCards(q); shown = ac.concat(cards(q).filter(x => ac.indexOf(x) < 0)).slice(0, 7);
+    if (!shown.length) { res.innerHTML = '<div class="pl-none">We don’t price that card yet. Add it by hand with + Add card, or <a href="/indices">pick from a set index ›</a></div>'; return; }
+    res.innerHTML = shown.map((x, i) => '<button type="button" role="option" data-i="' + i + '"><span>' + esc(x.t) + '<small>' + esc(x.s) + '</small></span>' + (x.p == null ? '<b><small>being re-read</small></b>' : '<b>$' + fmt$(x.p, 0) + '<small>raw</small></b>') + '</button>').join('');
+    clearTimeout(hitT); hitT = setTimeout(() => { const k = nk(q); if (!k || hitSent[k] || nk(input.value) !== k) return; hitSent[k] = 1; track('search_hit', { location: 'portfolio', results: shown.length, search_term: q.slice(0, 80) }); }, 1200);
+  }
+  function pick(x) {
+    const pk = /pok[eé]mon|pikachu|charizard|gengar|mewtwo|lugia|umbreon|eevee|darkrai|greninja|prismatic|ascended|\btcg\b/i.test(x.t + ' ' + x.s);
+    openAdd();
+    document.getElementById('fName').value = x.t;
+    document.getElementById('fSet').value = x.s || '';
+    document.getElementById('fCat').value = pk ? 'pokemon' : /bowman|topps|baseball/i.test(x.t + ' ' + x.s) ? 'baseball' : 'other';
+    setSeg('own');
+    track('portfolio_lookup_pick', { location: 'portfolio' });
+    input.value = ''; render();
+  }
+  res.addEventListener('click', e => { const b = e.target.closest ? e.target.closest('button[data-i]') : null; if (b && shown[+b.dataset.i]) pick(shown[+b.dataset.i]); });
+  input.addEventListener('focus', load);
+  input.addEventListener('input', () => { const v = input.value; render(); if (!CARDS) load().then(() => { if (input.value === v) render(); }); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && shown[0]) { e.preventDefault(); pick(shown[0]); } else if (e.key === 'Escape') { input.value = ''; render(); } });
+})();
 
 /* ---------- deep links from guide pages ----------
    /watchlist?add=Cooper+Flagg+Prizm+Silver+RC&set=2025-26+Panini+Prizm&cat=basketball&target=340&price=365
