@@ -166,7 +166,9 @@
    * more than half of the latest mark's dollar move, the week move is not narrated as a market move: the line, the sentence and
    * the heat word say "re-read" instead. Label only: the level, the cost and every figure are unchanged. Mirrored in
    * tools/lib/home-v2.mjs (heldShare) for the home rows. */
-  function isHeldRow(c) { return !!(c && (c.ptHold || c.reread || c.heldMove)); }
+  /* CoS review Dec 14 2026 (header (1), Price Truth ask run 40): a `released` row counts as held for the one mark that carries
+   * the tag (relN), so a release that carries most of the move reads "Being re-read", not a market move. Display only. */
+  function isHeldRow(c) { return !!(c && (c.ptHold || c.reread || c.heldMove || relN(c))); }
   /* Price Truth Dec 14 2026 (IW 2026-12-14 F2): a move-guard hold released at this mark (released.at === asOf) carries the
    * move of the earlier held read, not this week's; never the "biggest move" or the breadth top (tools/lib/move-guard.mjs). */
   function relN(c) { return !!(c && c.released && c.asOf && String(c.asOf).slice(0, 10) === c.released.at); }

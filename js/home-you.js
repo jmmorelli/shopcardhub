@@ -48,7 +48,7 @@
     var tot = 0, held = 0, n = 0;
     (basket || []).forEach(function (c) {
       if (!c || !(c.price > 0) || c.w === 0) return;
-      var h = !!(c.ptHold || c.reread || c.heldMove); if (h) n++;
+      var h = !!(c.ptHold || c.reread || c.heldMove || (c.released && c.asOf && String(c.asOf).slice(0, 10) === c.released.at)); if (h) n++;   // released rows count for their one mark (CoS Dec 14 (1), Price Truth Dec 17)
       if (!(c.prevPrice > 0)) return;
       var d = c.price - c.prevPrice; tot += d; if (h) held += d;
     });

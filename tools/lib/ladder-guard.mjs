@@ -170,6 +170,18 @@ export const VERIFIER_HOLDS = [
   // $7,883.58 Nov 1) — the same unconfirmed rows. Verifier Dec 11: needs_validation again (PriceCharting Grade 9, any grader,
   // $5,949; PokeInvest $2,800 on 3; no dated PSA 9 row readable). Held to the next TRK read after Dec 10.
   { tk: "trk", key: "md99", grade: "psa9", read: "2026-12-10", why: "v-verifier", note: "Price Truth Dec 11 2026: verifier needs_validation; PC Grade 9 $5,949, PokeInvest $2,800 vs our $7,441.79 (n2/90d)" },
+  // Price Truth Dec 17 2026 (verifier Dec 17). The Dec 17 TRK read (Coverage Builder, 5a4ce25) released three cells:
+  //  - md99 Leafeon LV.X PSA 9 $7,441.79 again on the same 2 sales (last Nov 1): re-logged since Dec 4 (🔴 by the 3-day rule);
+  //    verifier needs_validation (PC Grade 9 any grader $5,889, PokeInvest PSA 9 $2,800 on 3, no dated PSA 9 sale found).
+  //  - gyc2 Gym Challenge Blaine's Charizard (Unlimited) PSA 9 $3,575 (n4/30d): confirmed — Unlimited PSA 9 sales Nov 18-Dec 9
+  //    $1,300-$1,400 (PriceCharting); 1st Edition PSA 9 sold $2,650 Dec 14, so the median sits above the 1st Ed market. Root cause
+  //    (1st Edition slabs passing the graded title check) is open.
+  //  - arc97 Arceus Gengar LV.X PSA 9 $9,500 (n15/90d): confirmed — the 90-day median is October's spike ($9.5k-$14.2k); PSA 9
+  //    sold $3,550 Dec 11, $4,700 Dec 3, $3,850 Nov 12 (PriceCharting Grade 9 $3,688). Root cause (a 90-day median over a spike
+  //    the last sale sits at 0.37x of, just inside c-last's 0.33) is open.
+  { tk: "trk", key: "md99", grade: "psa9", read: "2026-12-17", why: "v-verifier", note: "Price Truth Dec 17 2026: verifier needs_validation; PC Grade 9 $5,889, PokeInvest $2,800 vs our $7,441.79 (n2/90d, last Nov 1)" },
+  { tk: "trk", key: "gyc2", grade: "psa9", read: "2026-12-17", why: "v-verifier", note: "Price Truth Dec 17 2026: Unlimited PSA 9 sold $1,300-$1,400 Nov 18-Dec 9 vs our $3,575 (1st Ed PSA 9 $2,650 Dec 14)" },
+  { tk: "trk", key: "arc97", grade: "psa9", read: "2026-12-17", why: "v-verifier", note: "Price Truth Dec 17 2026: PSA 9 sold $3,550-$4,700 Nov 12-Dec 11 vs our $9,500 (90d median of October spike)" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];

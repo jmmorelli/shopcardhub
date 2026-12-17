@@ -409,7 +409,7 @@ function bowmanConfigs() {
       // assert (iw-2026-09-30-2): the universe is exactly the checklist's first-flagged Chrome Prospect Autographs (97 of 104)
       universeCount: sep.firstAutos, universeCountWhy: "the September checklist's first-flagged CPAs (data/sets/2026-bowman-chrome-baseball.json)",
       sources: [{ slug: AUTOS, keep: (t, name, num) => autoSlot(t) && sept.auto(name, num) }],
-      subUniverse: { key: "BASE", name: "1st Bowman Chrome (base)", blurb: "September's 1st Bowman Chrome base cards (BCP-151 up), price-weighted, uncapped", sources: [{ slug: BASE, keep: (t, name, num) => baseSlot(t) && sept.base(name, num) }] },
+      subUniverse: { key: "BASE", name: "1st Bowman Chrome (base)", blurb: "September's 1st Bowman Chrome base cards (returning cards left out), price-weighted, uncapped", sources: [{ slug: BASE, keep: (t, name, num) => baseSlot(t) && sept.base(name, num) }] },
       note: "September's 2026 Bowman Chrome: only the autos our Sep 9 per-card audit tags as a player's first Bowman autograph are in (97 of 104; no published checklist marks 1sts on auto lines); returning autos (Kilby, Quintero, F. Arias, J. Gonzalez, Parker, Doyle, Peña) had their 1st Bowman autos in 2025 products and are excluded here, not double-counted. Release-week supply is heavy, so the first quarter of marks reads the drawdown every Bowman product prints before the class sorts itself.",
       // P0-E (Oct 23 2026): the set's checklist worksheet (tools/build-checklist-page.mjs) — a third tile in the tiles row links to it
       // v2.1 (Oct 24): setFile → the tile carries the sheet's slug + row count so the device can show "You have N of M" (plain-read clTiles)
@@ -417,7 +417,7 @@ function bowmanConfigs() {
     BOW26: { ...common, name: "2026 1st Bowman Chrome Auto Index", set: "2026 Bowman and Bowman Chrome", page: "/bowman-1st-chrome-index",
       entryWindowFrom: "2026-09-09",   // release-window entry runs from the cohort's LATEST release (Chrome, Sep 9); move to Draft's street date when BD26 joins
       sources: [{ slug: AUTOS, keep: (t, name, num) => autoSlot(t) && (may.auto(name, num) || sept.auto(name, num)) }],
-      subUniverse: { key: "BASE", name: "1st Bowman Chrome (base), all releases", blurb: "every 2026 1st Bowman Chrome base card, price-weighted, uncapped", sources: [{ slug: BASE, keep: (t, name, num) => baseSlot(t) && (may.base(name, num) || sept.base(name, num)) }] },
+      subUniverse: { key: "BASE", name: "1st Bowman Chrome (base), all releases", blurb: "the 2026 1st Bowman Chrome base cards that clear the screen, price-weighted, uncapped", sources: [{ slug: BASE, keep: (t, name, num) => baseSlot(t) && (may.base(name, num) || sept.base(name, num)) }] },
       note: "The year cohort: every 1st Bowman Chrome Auto issued across the 2026 Bowman releases — May's Bowman and September's Bowman Chrome now, Bowman Draft (Dec–Jan) when its console lists (it enters the first Monday after street, a logged divisor adjustment, level unchanged). BB26 and BCB26 are the same cards by release. Bowman is a spec market held for years; the cohort line is the position, the release line is the entry. BOW27 starts with May 2027." },
   };
 }
