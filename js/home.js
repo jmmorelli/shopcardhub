@@ -197,7 +197,9 @@
      (remark-indices.mjs). Live tickers only. build-home.mjs writes these phrases into the home copy and metas. */
   function cadence(indices) {
     var ix = indices || {};
-    var live = Object.keys(ix).filter(function (k) { var v = ix[k]; return v && typeof v === 'object' && v.status === 'live'; });
+    /* Q-206 (d): class tickers (BOWyy) live on /bowman-classes, not the home board, so they are left out here too:
+       "N of the M" and the box's "All M sets" (tools/lib/home-v2.mjs liveN) count the same live set indices */
+    var live = Object.keys(ix).filter(function (k) { var v = ix[k]; return v && typeof v === 'object' && v.status === 'live' && v.model !== 'class'; });
     var twice = live.filter(function (k) { return ix[k].model === 'sector'; });
     var bow = twice.filter(function (k) { return /bowman/i.test(ix[k].set || ix[k].name || ''); });
     var n = live.length, t = twice.length, groups = [];
@@ -395,7 +397,7 @@
   }
   function sigCell(c) {
     var conf = c.conf != null && c.conf > 0;
-    return '<span class="sig ' + (c.gated ? 'none' : c.sig) + '"' + (c.gate ? ' title="' + esc(c.gate) + '"' : '') + '>' + (c.gated ? 'HOLD' : esc(c.sig)) + '</span>' + (c.gated && c.raw !== 'HOLD' ? '<span class="sub">raw ' + esc(c.raw) + '</span>' : conf ? '' : '<span class="sub">no call</span>');
+    return '<span class="sig ' + (c.gated ? 'none' : c.sig) + '"' + (c.gate ? ' title="' + esc(c.gate) + '"' : '') + '>' + (c.gated ? 'HOLD' : esc(c.sig)) + '</span>' + (c.gated && c.raw !== 'HOLD' ? ' <span class="sub">raw ' + esc(c.raw) + '</span>' : conf ? '' : ' <span class="sub">no call</span>');  /* Q-206 (b): a space before the sub-label so text readers get "HOLD raw SELL", not "HOLDraw SELL" */
   }
   function rangeCell(lo, hi, v) {
     if (lo == null || hi == null) return '—';
@@ -420,10 +422,11 @@
         '<td>' + rangeCell(c.q1, c.q3, c.last) + '</td>' +
         '<td>' + rangeCell(c.lo30, c.hi30, c.last) + '</td>' +
         '<td class="' + cls(c.roc) + '">' + pct(c.roc, 1) + '</td>' +
-        '<td class="' + (c.z != null && Math.abs(c.z) >= 2 ? cls(c.z) : '') + '">' + num(c.z, 2) + '</td>' +
-        '<td>' + (c.sd != null && c.nret ? num(c.sd, 2) + '%' : '—') + '</td>' +
-        '<td class="' + (c.skew > 1 ? 'up' : c.skew < -1 ? 'dn' : '') + '">' + num(c.skew, 2) + '</td>' +
-        '<td class="' + (c.kurt > 3 ? 'dn' : '') + '">' + num(c.kurt, 2) + '</td>' +
+        /* Q-206 (portfolio brief item 7): z, σ/day, Skew, Kurt carry class m — hidden until "Show the math" is ticked (index.html #scr-math) */
+        '<td class="m ' + (c.z != null && Math.abs(c.z) >= 2 ? cls(c.z) : '') + '">' + num(c.z, 2) + '</td>' +
+        '<td class="m">' + (c.sd != null && c.nret ? num(c.sd, 2) + '%' : '—') + '</td>' +
+        '<td class="m ' + (c.skew > 1 ? 'up' : c.skew < -1 ? 'dn' : '') + '">' + num(c.skew, 2) + '</td>' +
+        '<td class="m ' + (c.kurt > 3 ? 'dn' : '') + '">' + num(c.kurt, 2) + '</td>' +
         '<td>' + sigCell(c) + '</td>' +
         '<td>' + (c.conf != null && c.conf > 0 ? num(c.conf, 2) : '—') + '</td></tr>';
     }).join('');
