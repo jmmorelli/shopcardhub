@@ -62,6 +62,9 @@ function rawMark(html, ed, xt = null) {
   const q = (f) => { const i = (ps.length - 1) * f, a = Math.floor(i); return ps[a] + (ps[Math.min(a + 1, ps.length - 1)] - ps[a]) * (i - a); };
   return { m: r2(medianOf(ps)), n: rows.length, lo: r2(q(0.25)), hi: r2(q(0.75)), last: { d: last.date, p: r2(last.price) } };
 }
+// img: a pokemontcg.io id ("swsh4/188") → its official scan; a full card-img.js key ("name:…" / "src:…") passes through for
+// cards pokemontcg.io does not carry (Perfect Order, Ancient Mew; Coverage Builder Dec 17 2026) — card-images.json places those.
+const imgOf = (c) => (/^(name|src|ebay):/.test(c.img) ? c.img : "src:https://images.pokemontcg.io/" + c.img + ".png");
 const gOut = (lad) => ({ psa9: lad.psa9, psa10: lad.psa10, tag10: lad.tag10 });
 
 // tools/lib/ladder-guard.mjs on every cell (the index tickers' guard), plus one rule for cards with no index behind them:
@@ -85,7 +88,7 @@ async function buildTrk() {
     try {
       const html = await get("https://www.pricecharting.com/game/" + c.pcPath);
       const raw = rawMark(html, c.ed, xtOf(c)), lad = ladderFromHtml(html, c.ed === "1st" ? "1st" : false, { num: String(c.num).replace(/^0+/, ""), xt: xtOf(c) }), hist = histFromHtml(html, "2021-01");
-      card = { id: "trk-" + c.key, key: c.key, num: c.num, name: c.name, set: c.set, path: c.pcPath, raw: raw.m, n30: null, wn: raw.n, win: WIN, lo: raw.lo, hi: raw.hi, rawAsOf: TODAY, w: null, q: c.q, img: "src:https://images.pokemontcg.io/" + c.img + ".png", ...(raw.m == null ? { nv: true } : {}) };
+      card = { id: "trk-" + c.key, key: c.key, num: c.num, name: c.name, set: c.set, path: c.pcPath, raw: raw.m, n30: null, wn: raw.n, win: WIN, lo: raw.lo, hi: raw.hi, rawAsOf: TODAY, w: null, q: c.q, img: imgOf(c), ...(raw.m == null ? { nv: true } : {}) };
       g[c.key] = { ...gOut(lad), asOf: TODAY }; gp[c.key] = c.pcPath;
       if (hist && hist.length) h[c.key] = hist;
       console.log(`  ${(c.name + " #" + c.num).padEnd(34)} ${c.set.padEnd(26)} raw ${raw.m == null ? "no mark" : "$" + raw.m} (n${raw.n}/${WIN}d${raw.lo != null ? ` $${raw.lo}–$${raw.hi}` : ""}) · psa9 ${lad.psa9 && lad.psa9.m} · psa10 ${lad.psa10 && lad.psa10.m} · hist ${hist ? hist.length : 0}`);
