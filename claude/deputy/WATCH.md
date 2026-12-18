@@ -6,6 +6,20 @@ Standing check that the agent loop is doing work, not just reporting "succeeded"
 
 ---
 
+## 2026-12-18 21:25Z — Fri watch (unattended) — RUNNING AND FED
+
+- **Tasks:** 19 Card Hub tasks enabled (18 + this watch). All fired on their last slot; none failed. Two Mac lanes fired over 2 h late (Tuesday board Dec 15, Treasury Dec 1). The intake has run daily since Dec 16.
+- **Actions:** all eight workflows green on their latest run (indexnow now included); site-gates 1 non-success in its last 23.
+- **Site:** home, sitemaps (125 + 685 URLs), index feed 200. Gate on `566d015`: PASS · prices 0/54 · site 0/3 · terminal 0/1. `tools/qa` 5/5. 0 pages print "NaN%".
+- **Main since Dec 16 05:30Z:** price-engine bot 15 commits · Build Loop 14 (Q-201–203, Q-206–216) · Deputy/desk carries 9 · Ship Desk 2 · CoS 2 · Coverage Builder 2 (20 new card pages) · Site Sweep 1.
+- **Build Loop:** fed. Last run (Dec 18 12:47Z, about $2.83) shipped its cap of 3 (Q-212, Q-214, Q-216); 0 ready rows left after it. Blocked: Q-201 part 2 and Q-204 (the desk approved both Dec 17 in a handoff, but R49 and the Loop's prompt still forbid the nav/rail edit and the email field; O-217 needs a two-line attended edit) · Q-205, Q-189, Q-089, Q-190 (Price Truth or attended) · Q-199 (Mo).
+- **Chief's replies:** D-09 answered by the feed itself (IX-21 to IX-23 shipped; same-set card pages cannot get under 50% alike from the template alone). D-10, D-11 unchanged from Dec 16. O-215 (record the daily intake in LANE-RULES) still open.
+- **Findings:**
+  1. *Demand, not plumbing.* GA4 settled Dec 15 at 0 key events on 37 sessions (26 bots); the desk verified the tag works. ChatGPT sent 17 visits and 10 key events in the week; Google sent 0.
+  2. *Three misses on one order.* Price Truth missed the Mbappé re-read a third time (O-199, now Mon Dec 21); the Search Console sitting (O-140) has been skipped three times and Google still shows 1 indexed page.
+  3. *Push refusals continue* (18th, Dec 18); the Ship Desk carried the desk's fix the next morning.
+- **Mo's list, re-checked:** unchanged, the same three (EPN export, GitHub access for the scheduled tasks, Cloudflare Worker secrets). No new item, so no push sent.
+
 ## 2026-12-16 05:30Z — first run (attended, Mo opened the session) — RUNNING, BUT STARVED
 
 - **Tasks:** 18 Card Hub tasks enabled, 49 off (23 paused Dec 14, 6 Goal League Dec 9, the rest old twins). All 18 fired on their last slot; none failed. 6 of the 18 need the Mac (Tuesday board, Monday price lane, CoS desk, CoS weekly audit, X Weekly Batch, Treasury).
