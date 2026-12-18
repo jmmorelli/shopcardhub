@@ -67,6 +67,7 @@ const CSS = `
 .cdp-method{font-size:11px;line-height:1.7;color:var(--text-dim);margin-top:24px;max-width:820px}
 .cdp-method b{color:var(--text)}
 .cdp-miss{padding:40px 0;font-family:var(--fm);color:var(--text-dim)}
+.cdp-scmp{margin:14px 0}.cdp-scmp h2{font-family:var(--fd);font-size:18px;font-weight:900;text-transform:uppercase;color:var(--text-head);margin:0 0 6px}.cdp-scmp ul{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.7}.cdp-scmp li b{color:var(--text-head)}.cdp-scmp p{font-size:11px;margin:6px 0 0}
 /* Night Crew Oct 1: the chart box is drawn at its final height while its data loads (B19, no shift) */
 /* v2 card page (PIVOT P0-A, Night Crew Oct 21): quote header + one eBay button + tabs */
 .cdp-top{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-areas:"photo info" "photo q";column-gap:28px;row-gap:0;align-items:start;align-content:start}
@@ -211,17 +212,48 @@ const money = (n) => n == null ? "" : "$" + Number(n).toLocaleString("en-US", n 
 const TODAY = new Date().toISOString().slice(0, 10);
 const gFiles = new Map();
 const gOf = (tk) => { if (!gFiles.has(tk)) { let g = null; try { g = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cards", `g-${tk}.json`), "utf8")); } catch {} gFiles.set(tk, g); } return gFiles.get(tk); };
-function ladderHtml(tk, c) {
-  const g = gOf(tk), x = g && g.cards && g.cards[c.key];
-  if (!x) return "";
-  const read = String(x.asOf || g.day || "").slice(0, 10);
-  if (!read || (Date.parse(TODAY) - Date.parse(read)) / 864e5 > 21) return "";
-  const cells = [["psa9", "PSA 9"], ["psa10", "PSA 10"], ["tag10", "TAG 10"]].map(([k, lbl]) => {
-    const e = x[k];
-    if (!e || e.held || e.m == null || !(e.n >= 3)) return "";
-    return `${lbl} <b>${money(e.m)}</b> (median of ${e.n} dated sales, ${e.basis === "30d" ? 30 : 90} days)`;
-  }).filter(Boolean);
-  return cells.length ? `<p class="cdp-lad">Graded: ${cells.join(" · ")} · read ${md(read)}.</p>` : "";
+// Q-213 (Build Loop, Dec 18 2026; Indexing handoff Dec 17 IX-21): the served HTML carries the "Raw, PSA or TAG?" compare the
+// title and meta description promise, built at regen time by the rules js/card-page.js render() uses (same strings: value,
+// multiple of raw, the Grades tab's "Median of n dated sales, d days · read <date>", words where there is no dated mark), plus the chart's one-line raw summary
+// from h-<tk>.json. No eBay link (the eBay count stays the stub's one), no figure typed: every number is a data/cards value.
+// js/card-page.js replaces #cdp-load on render. No </div> inside: stubRawLink() reads #cdp-load up to its first </div>.
+const hFiles = new Map();
+const hOf = (tk) => { if (!hFiles.has(tk)) { let h = null; try { h = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cards", `h-${tk}.json`), "utf8")); } catch {} hFiles.set(tk, h); } return hFiles.get(tk); };
+const mdShort = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? `${MON[+m[2] - 1]} ${+m[3]}` : ""; };
+function cmpHtml(tk, d, c) {
+  const gd = gOf(tk), g = gd && gd.cards ? (gd.cards[c.key || c.num] || null) : null;
+  const raw = c.ptHold ? null : c.raw, scr = c.screened && c.why === "screen", chase = d.kind === "chase";
+  const gRead = (g && g.asOf) || (gd && gd.day) || null;
+  const gOld = !!gRead && (Date.parse(TODAY) - Date.parse(String(gRead).slice(0, 10))) / 864e5 > 21;
+  const G = [{ k: "raw", lbl: "Raw", m: scr ? null : raw }];
+  for (const [k, lbl] of [["psa9", "PSA 9"], ["psa10", "PSA 10"], ["tag10", "TAG 10"]]) {
+    const x = g ? g[k] : null, e = { k, lbl, m: null, one: null, n: x && x.n, days: x && x.basis === "30d" ? 30 : 90, x };
+    if (x && !x.held && gOld && (x.m != null || x.last)) e.reread = true;
+    else if (x && x.m && x.n >= 3) e.m = x.m;
+    else if (x && x.last) e.one = x.last;
+    G.push(e);
+  }
+  const li = G.map((e) => {
+    let v, cap = "";
+    if (e.m != null) { v = money(e.m); cap = e.k === "raw" ? (chase ? "PriceCharting’s ungraded value" + (c.rawAsOf ? ", read " + mdShort(c.rawAsOf) : "") : `Median of ${c.wn != null ? c.wn : c.n30} raw sales, ${c.win || d.window || 30} days`) : `Median of ${e.n} dated sales, ${e.days} days · read ${mdShort(gRead)}`; }
+    else if (e.one) { v = money(e.one.p); cap = "1 sale, " + md(e.one.d); }
+    else v = e.k === "raw" ? (c.ptHold ? "Being re-read" : scr ? "Not priced" : c.nv ? "No verified sale yet" : "Too few sales") : e.reread || (e.x && e.x.held && /^(d-stale|v-)/.test(e.x.held.why)) ? "Being re-read" : e.x && e.x.held ? "No verified sale" : !g ? "Not read yet" : "No recent sale";
+    const r = e.k !== "raw" && e.m && raw ? e.m / raw : null;
+    return `<li><b>${e.lbl}</b> ${v}${r ? ` · ${r.toFixed(r >= 10 ? 0 : r < 2 ? 2 : 1)}× raw` : ""}${cap ? ` · ${esc(cap)}` : ""}</li>`;
+  }).join("");
+  return `<section class="cdp-scmp" aria-labelledby="cdp-scmp-h"><h2 id="cdp-scmp-h">Raw, PSA or TAG?</h2><ul>${li}</ul><p>Each grade is priced from its own sales and its own count.</p>${histHtml(tk, c)}</section>`;
+}
+// the chart legend's default line (raw series, "All" range): last monthly estimate, its month, the move since the first month
+function histHtml(tk, c) {
+  if (c.ptHold) return "";
+  const h = hOf(tk), rows = h && h.cards ? h.cards[c.key || c.num] : null;
+  if (!rows || rows.length < 3) return "";
+  const pts = rows.filter((r) => r[1]);
+  if (pts.length < 3) return "";
+  const last = pts[pts.length - 1], first = pts[0];
+  const c1 = first !== last ? (last[1] / first[1] - 1) * 100 : null;
+  const mo = (r) => `${MON[+r[0].slice(5, 7) - 1]} ${r[0].slice(0, 4)}`;
+  return `<p class="cdp-hist">Monthly estimate <b>${money(last[1])}</b> (${mo(last)})${c1 == null ? "" : ` ${c1 >= 0 ? "+" : ""}${c1.toFixed(0)}% since ${mo(first)}`} · PriceCharting’s ungraded series.</p>`;
 }
 function rankHtml(d, c, nm) {
   if (d.kind === "tracked" || d.kind === "board" || c.rank == null || !d.page) return "";
@@ -302,7 +334,7 @@ for (const tk of STATIC_TICKERS) {
     // reads #cdp-load up to its first </div>, so the eBay link and the local-nav pill copy are untouched.
     const load = `  ${cardCrumbHtml(d, esc(nm))}
   <div class="cdp-photo cdp-stub" aria-hidden="true"><span class="sch-cimg"></span></div>
-  <div class="cdp-miss" id="cdp-load"><h1>${esc(nm)}</h1><p class="cdp-set"><a href="${esc(d.page)}">${esc(setShort)}</a> · #${esc(c.num)}${c.rarity ? " · " + esc(c.rarity) : ""}</p><p>Raw ${rawShown != null ? `<b>${money(rawShown)}</b> · ` : ""}${esc(basis)}.</p>${ladderHtml(tk, c)}${rankHtml(d, c, nm)}<p><a href="${esc(ebaySearchUrl({ q: `${c.q || nm} ${rawNot(d.ticker)}${edNot(d)}${RAW_EXTRA[d.ticker] || ""}`, customid: "card-" + c.id, sacat: SACAT_TCG, av: c.raw >= 200 }))}" target="_blank" rel="sponsored nofollow noopener">Raw copies on eBay →</a></p></div>
+  <div class="cdp-miss" id="cdp-load"><h1>${esc(nm)}</h1><p class="cdp-set"><a href="${esc(d.page)}">${esc(setShort)}</a> · #${esc(c.num)}${c.rarity ? " · " + esc(c.rarity) : ""}</p><p>Raw ${rawShown != null ? `<b>${money(rawShown)}</b> · ` : ""}${esc(basis)}.</p>${cmpHtml(tk, d, c)}${rankHtml(d, c, nm)}<p><a href="${esc(ebaySearchUrl({ q: `${c.q || nm} ${rawNot(d.ticker)}${edNot(d)}${RAW_EXTRA[d.ticker] || ""}`, customid: "card-" + c.id, sacat: SACAT_TCG, av: c.raw >= 200 }))}" target="_blank" rel="sponsored nofollow noopener">Raw copies on eBay →</a></p></div>
 `;
     const desc = `${nm} ${setShort} price${rawShown != null ? `: raw ${money(rawShown)} (${d.kind === "chase" ? "PriceCharting ungraded" : "median of raw sales"}, ${md(c.rawAsOf)})` : ""}, beside dated PSA 9, PSA 10 and TAG 10 sales and an eBay link for each grade.`;
     JOBS.push({ tk, d, c, slug, file, o: {
