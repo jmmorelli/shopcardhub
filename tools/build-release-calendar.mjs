@@ -60,6 +60,10 @@ const week = items.filter((r) => { const n = days(TODAY, r.date); return n >= 0 
 const month = items.filter((r) => { const n = days(TODAY, r.date); return n > 7 && n <= 30; });
 const later = items.filter((r) => days(TODAY, r.date) > 30);
 const past = items.filter((r) => { const n = days(TODAY, r.date); return n < 0 && n >= -30; }).reverse();
+// Q-216 (CoS desk Dec 17, weekly Q-RC1): the stamp is the newest "read YYYY-MM-DD" date found in the rows'
+// own source fields, computed here, never the fixed asOf typed into the file.
+const readDates = (data.items || []).flatMap((r) => [...String(r.source || "").matchAll(/read (\d{4}-\d{2}-\d{2})/g)].map((m) => m[1]));
+const newestRead = readDates.sort().pop();
 const src = Object.entries(data.sources || {}).map(([k, v]) => `<b>${esc(k)}</b> — ${esc(v)}`).join("<br>");
 // An empty section at the TOP of the page is written as one plain line, not as a section with its own
 // heading. Nov 19 2026: a week with nothing dated pushed the first "Sealed on eBay" button two headings
@@ -75,7 +79,7 @@ const parts = [
   // Nov 20 2026 (O-58 item 2, IW 11-19 finding 1): the "Later" heading is built from the rows' years, so a January
   // 2027 row is filed under "In 2027", never under "Later in 2026".
   ...laterParts,
-  ["Just released", "last 30 days — the singles are printing, the sealed asks are settling", past, "No release in the last 30 days."],
+  ["Just released", "last 30 days", past, "No release in the last 30 days."],
 ];
 const firstFull = parts.findIndex((p) => p[2].length);
 const secs = parts.map((p, i) => (firstFull > -1 && i < firstFull)
@@ -84,7 +88,7 @@ const secs = parts.map((p, i) => (firstFull > -1 && i < firstFull)
 const block = `${START}
 ${secs.join("\n")}
 <p class="rc-src">"Sealed on eBay" is a live eBay search; "At Fanatics" (Topps and Bowman rows) is a fanatics.com search. ShopCardHub earns an affiliate commission on qualifying purchases from either. No Fanatics price or stock is shown here.</p>
-<p class="rc-src"><b>Sources</b> (as of ${esc(data.asOf || TODAY)}; page baked ${esc(TODAY)}):<br>${src}</p>
+<p class="rc-src"><b>Sources</b> (${newestRead ? `newest source read ${esc(newestRead)}` : `as of ${esc(TODAY)}`}; page baked ${esc(TODAY)}):<br>${src}</p>
 ${END}`;
 const a = html.indexOf(START), b = html.indexOf(END);
 if (a === -1 || b === -1) throw new Error("release-calendar.html: RELEASES markers missing");
