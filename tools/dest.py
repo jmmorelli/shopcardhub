@@ -1,8 +1,33 @@
 # -*- coding: utf-8 -*-
 # Destination strip: sends SEO pages (player / set / guide) to the two destinations — the Vault and Bowman Bangers.
 # Idempotent (DEST:START/END markers). Run from the repo root: python3 dest.py [--dry]
+#   --retext: rewrite only the tile words inside existing DEST blocks, in place (no move, no add, no CSS change).
+#   Site Sweep 2026-12-18: the blocks were placed by later lanes (chart-first, Conversion Hunter), so a full re-run
+#   would move them and re-add removed ones; use --retext for copy changes.
 import io, os, re, sys, glob
 DRY = '--dry' in sys.argv
+RETEXT = '--retext' in sys.argv
+# old tile words -> current words (applied inside DEST blocks only by --retext)
+RETEXT_MAP = [
+  (u'<span class="dt-k">Your Vault</span>', u'<span class="dt-k">Your watchlist</span>'),
+  (u'>Open your Vault</span>', u'>Open your watchlist</span>'),
+  (u'it lands in your free Vault with live prices and P/L. No account.', u'it lands in your free watchlist with live prices and its gain or loss. No account.'),
+  (u'it lands in your free Vault with nightly prices and P/L. No account.', u'it lands in your free watchlist with live prices and its gain or loss. No account.'),
+]
+if RETEXT:
+    n = 0
+    for f in sorted(glob.glob('*.html')):
+        s = io.open(f, encoding='utf-8').read()
+        def fix(m):
+            b = m.group(0)
+            for a, c in RETEXT_MAP: b = b.replace(a, c)
+            return b
+        t = re.sub(r'<!-- DEST:START.*?<!-- DEST:END -->', fix, s, flags=re.S)
+        if t != s:
+            n += 1
+            if not DRY: io.open(f, 'w', encoding='utf-8').write(t)
+    print('retext:', n, 'pages', 'DRY' if DRY else '')
+    sys.exit(0)
 SKIP = {'index.html','watchlist.html','bowman-bangers.html','pitch-black-index.html','chaos-rising-index.html','ascended-heroes-index.html','set-index-preview.html','indices.html','prismatic-evolutions-index.html','destined-rivals-index.html','track-record.html','about.html','privacy.html','affiliate-disclosure.html',
         'card-dungeon.html','research.html','blog.html',
         # Conversion Hunter Patch 1 (ca386cb, Oct 30 2026): DEST strip removed on these five (0 dest_strip events / 28 d)
@@ -28,7 +53,7 @@ STRIP = u'''
 <div class="dest-strip">
   <a class="dest-tile" href="/watchlist" onclick="if(typeof gtag==='function')gtag('event','dest_strip',{dest:'vault',page:location.pathname})">
     <span class="dt-ico">&#9733;</span>
-    <span><span class="dt-k">Your Vault</span><span class="dt-t" style="display:block;">Track any card on this page</span><span class="dt-s" style="display:block;">Tap &#9733; Track next to a card &mdash; it lands in your free Vault with nightly prices and P/L. No account.</span></span>
+    <span><span class="dt-k">Your watchlist</span><span class="dt-t" style="display:block;">Track any card on this page</span><span class="dt-s" style="display:block;">Tap &#9733; Track next to a card &mdash; it lands in your free watchlist with live prices and its gain or loss. No account.</span></span>
     <span class="dt-arrow">&rarr;</span>
   </a>
   <a class="dest-tile bangers" href="/bowman-bangers" onclick="if(typeof gtag==='function')gtag('event','dest_strip',{dest:'bangers',page:location.pathname})">
@@ -39,8 +64,8 @@ STRIP = u'''
 </div>
 <!-- DEST:END -->
 '''
-NOTRACK = u'Tap &#9733; Track next to a card &mdash; it lands in your free Vault with nightly prices and P/L. No account.'
-NOTRACK_ALT = u'Your free watchlist + portfolio with nightly prices and P/L. No account, nothing leaves your browser.'
+NOTRACK = u'Tap &#9733; Track next to a card &mdash; it lands in your free watchlist with live prices and its gain or loss. No account.'
+NOTRACK_ALT = u'Your free watchlist with live prices. No account &mdash; your list stays on your device.'
 
 # Pokémon pages: the second destination is the SET INDEX, not Bowman Bangers (Mo, Aug 24 2026 —
 # Bangers is a baseball-niche destination; Pokémon pages route to their own set's live index).
@@ -73,7 +98,7 @@ for f in sorted(glob.glob('*.html')):
     if f in POKE_PAGES:
         strip = re.sub(r'<a class="dest-tile bangers".*?</a>', poke_tile(f), strip, flags=re.S)
     if 'sch-track-card' not in s and 'data-checklist' not in s:  # no Track buttons (static or checklist) — don't tell people to tap one
-        strip = strip.replace(NOTRACK, NOTRACK_ALT).replace('Track any card on this page', 'Open your Vault')
+        strip = strip.replace(NOTRACK, NOTRACK_ALT).replace('Track any card on this page', 'Open your watchlist')
     s = s[:j] + strip + s[j:]
     if not DRY: io.open(f, 'w', encoding='utf-8').write(s)
     done += 1

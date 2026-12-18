@@ -7975,6 +7975,16 @@
           "gates": "GATE PASS · prices 0/54 · site 0/3 · terminal 0/1 · base 54/3/1 · sweep RED 0 / AMBER 21 / GREEN 107",
           "liveVerified": "2026-12-18 ~14:2xZ curl /track-record: 'mark of Dec 15 2026) at the Dec 15 board read' 1, 'mark of Dec 8 2026) at the Dec 8 board read' 0",
           "rollback": "git revert b3bbb2d"
+        },
+        {
+          "date": "2026-12-18",
+          "commits": [
+            "this commit (Task-key: site-sweep, 2026-12-18)"
+          ],
+          "by": "Site Sweep (scheduled, cloud, R48 a; Authority: Mo 2026-09-27)",
+          "gates": "GATE PASS · prices 0/54 · site 0/3 · terminal 0/1 · base 54/3/1 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (standing roman-anthony-sapphire)",
+          "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-18.md",
+          "note": "DEST strip tile words on the 30 pages that carry it (incl. GA4 top-10 /lionel-messi-cards and /topps-chrome-basketball-2026): 'Your Vault' → 'Your watchlist', 'Open your Vault' → 'Open your watchlist', '…lands in your free Vault with live prices and P/L' → '…lands in your free watchlist with live prices and its gain or loss'. Generator tools/dest.py: text constants updated + new --retext mode (rewrites words inside existing DEST blocks only; a full re-run would move the blocks and re-add removed ones). No figure, link or CSS changed."
         }
       ]
     },
