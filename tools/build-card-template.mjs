@@ -364,4 +364,12 @@ for (const j of JOBS) {
 }
 // O-191 (stderr, before the summary: callers read the summary as the last stdout line): sitemap owner is this list (the Commissioner is paused). The Indexing Team reads it Mon/Thu and files a row when it is not empty.
 console.warn(UNLISTED.length ? `UNLISTED: ${UNLISTED.length} index,follow card page(s) in neither sitemap file — Indexing Team to list (sitemap-cards.xml, additions only):\n  ${UNLISTED.join("\n  ")}` : "UNLISTED: 0 (every index,follow card page is in a sitemap file)");
+// Q-215 (Build Loop, Dec 18 2026; Indexing handoff Dec 17 IX-23): --list-unlisted appends each index,follow card page that is in
+// neither sitemap file to sitemap-cards.xml (additions only: the robots rule above decides, nothing is removed). Opt-in, so the
+// mark workflows (which commit card pages only) never leave a dirty sitemap behind; wiring it into them is a workflow edit.
+if (process.argv.includes("--list-unlisted") && !DRY && UNLISTED.length) {
+  const f = path.join(ROOT, "sitemap-cards.xml"), t = fs.readFileSync(f, "utf8");
+  const rows = UNLISTED.filter((u) => !t.includes(`<loc>${SITE}${u}</loc>`)).map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`).join("");
+  if (rows) { fs.writeFileSync(f, t.replace(/<\/urlset>\s*$/, rows + "</urlset>\n")); console.warn(`sitemap-cards.xml: +${UNLISTED.length} card URL(s) listed`); }
+}
 console.log(`${DRY ? "would write" : "wrote"} ${nStatic} static card pages (${nIndexed} index,follow at >= ${GATE_N90} raw sales / 90 d and raw >= $${GATE_RAW}) across ${STATIC_TICKERS.length} tickers`);
