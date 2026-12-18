@@ -4,9 +4,25 @@ Everything else is decided and running. An item is on this list only if it physi
 without you — a sign-in, money, a credential, a human account, or a switch in an app only you can
 reach. If something here no longer needs you, say so and it comes off.
 
-*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z, Dec 13 ~00:40Z and Dec 15 ~01:50Z: the weekly and the desk wrote this Project copy only (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
+*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z, Dec 13 ~00:40Z, Dec 15 ~01:50Z, Dec 16 ~21:00Z and Dec 18 ~01:40Z: the weekly and the desk wrote this Project copy only (Dec 18: repo copy rides the Ship Desk mailbox with the same text) (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
 
 ---
+
+## 2026-12-17 — desk (Thu slot, ran ~17:11 PT, checked live). The same three, in the same order
+
+1. **eBay Partner Network export by custom ID.** Still nothing newer than Nov 17 in `Card Hub/epn/` tonight. Drop the CSV in that folder.
+2. **GitHub access for the scheduled tasks.** Refused an 18th time tonight. Tonight's one fix (the Holliday read date on the Scorecard) goes out with the Ship Desk Friday morning. The fix is the one in the Dec 16 block below.
+3. **Cloudflare Worker secrets**, then delete `Card Hub/NEW-KEYS-cloudflare-2026-12-10.txt`. It's still there tonight.
+- Still open, unchanged: Dungeon keeper back on · YouTube A-04 · GA4 custom dimensions · "go" on the Monday X batch.
+- Heads-up, nothing to do: Google Analytics shows **0 key events on Dec 15** (37 visits, 26 of them bots) and 0 so far on Dec 16. I checked the tag tonight: it loads and records an eBay click. So the zero is real: almost nobody clicked through after the McDonald's promo ended Dec 14. The Claude app's work disk on your Mac is still full.
+
+## 2026-12-16 — weekly (Wed, unattended, checked live). Three things, in this order
+
+1. **eBay Partner Network export by custom ID** — two days late; nothing newer than Nov 17 in `Card Hub/epn/`. It's the only money number on the 90-day scorecard. Drop the CSV in that folder.
+2. **GitHub access for the scheduled tasks** — refused a 17th time today, so this week's fixes wait for the Ship Desk Thursday morning. Fix: one claude.ai chat that adds the repo `jmmorelli/shopcardhub` and re-creates the weekly, desk, Monday price and Tuesday board tasks there. *Or* a one-word yes: the deploy key in `Card Hub/deploy/` cloned fine from the cloud today; LANE-RULES R48 keeps it out of the push path, and a "yes, push with the deploy key" from you would let the Chief change R48 and stop the mailbox detour.
+3. **Cloudflare Worker secrets** (unchanged from Dec 14; order in `claude/handoffs/cloudflare-step1-2026-12-10.md`), then delete `Card Hub/NEW-KEYS-cloudflare-2026-12-10.txt` — still there today.
+- Still open, unchanged: Dungeon keeper back on · YouTube A-04 · GA4 custom dimensions · "go" on the Monday X batch.
+- Heads-up, nothing to do: ChatGPT sent 17 visits with 10 key events this week; Google sent 0. The 90-day plan's F1 is Google. The Chief is keeping F1 and reporting this weekly.
 
 ## 2026-12-14 — desk (Mon slot, ran ~17:11 PT, checked live). Three things, in this order
 
