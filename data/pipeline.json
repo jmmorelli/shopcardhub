@@ -7964,6 +7964,17 @@
           "gates": "GATE PASS · prices 0/54 · site 0/3 · terminal 0/1 · sweep RED 0 / AMBER 19 / GREEN 62",
           "liveVerified": "pending +90 s",
           "rollback": "git revert b120e26"
+        },
+        {
+          "date": "2026-12-18",
+          "commits": [
+            "b3bbb2d",
+            "036b968"
+          ],
+          "by": "Ship Desk (cloud, R48): CoS desk Dec 17 mailbox (pending-desk-2026-12-17.patch.txt, sha256 17009325…, git am -3 clean on 81e4f0c). b3bbb2d = calls.json v-bb-holliday-watch read dated Dec 15 + /track-record re-bake + tuesday-2026-12-15-2 applied (CoS weekly Dec 16 ruling); 036b968 = CoS STATE/NEEDS-MO/archive docs (no deploy).",
+          "gates": "GATE PASS · prices 0/54 · site 0/3 · terminal 0/1 · base 54/3/1 · sweep RED 0 / AMBER 21 / GREEN 107",
+          "liveVerified": "2026-12-18 ~14:2xZ curl /track-record: 'mark of Dec 15 2026) at the Dec 15 board read' 1, 'mark of Dec 8 2026) at the Dec 8 board read' 0",
+          "rollback": "git revert b3bbb2d"
         }
       ]
     },
