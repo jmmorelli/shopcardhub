@@ -102,7 +102,8 @@
 .h2-rel li:last-child { border-bottom:0; }
 .h2-rel .dt { font:600 15px/1.2 var(--ds-font); color:var(--text-head); white-space:nowrap; }
 .h2-rel .lb { min-width:0; }
-.h2-rel .lb a, .h2-rel .lb span.n { display:block; color:var(--text-head); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.3; }
+.h2-rel .lb a, .h2-rel .lb span.n { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; color:var(--text-head); font-weight:600; white-space:normal; overflow:hidden; line-height:1.3; }
+/* Build Loop Q-217 (Site Sweep U-F36, Dec 18): two lines, so "— Mega boxes" is not cut off a long release name */
 .h2-rel .lb a:hover { color:var(--accent); }
 .h2-rel .lb small { display:block; font:400 12px/1.33 var(--ds-font); color:var(--text-dim); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .h2-rel .kd, .h2-rel .kd.pk { font:400 12px/1 var(--ds-font); text-transform:none; color:var(--text-dim); background:var(--ds-surface-3); border:0; padding:6px 0; border-radius:980px; white-space:nowrap; text-align:center; width:96px; overflow:hidden; text-overflow:ellipsis; }
