@@ -182,6 +182,10 @@ export const VERIFIER_HOLDS = [
   { tk: "trk", key: "md99", grade: "psa9", read: "2026-12-17", why: "v-verifier", note: "Price Truth Dec 17 2026: verifier needs_validation; PC Grade 9 $5,889, PokeInvest $2,800 vs our $7,441.79 (n2/90d, last Nov 1)" },
   { tk: "trk", key: "gyc2", grade: "psa9", read: "2026-12-17", why: "v-verifier", note: "Price Truth Dec 17 2026: Unlimited PSA 9 sold $1,300-$1,400 Nov 18-Dec 9 vs our $3,575 (1st Ed PSA 9 $2,650 Dec 14)" },
   { tk: "trk", key: "arc97", grade: "psa9", read: "2026-12-17", why: "v-verifier", note: "Price Truth Dec 17 2026: PSA 9 sold $3,550-$4,700 Nov 12-Dec 11 vs our $9,500 (90d median of October spike)" },
+  // Price Truth Dec 21 2026 (sweep [3b], verifier Dec 21): BS1E Chansey #3 PSA 9 $3,260 on 3 sales in 90 days was a c-last hold at
+  // the Dec 7 read and printed from the Dec 14 read. Verifier needs_validation: the basket carries a German PSA 9 ($549.54 Nov 8)
+  // next to English PSA 9s of $3,260 (Dec 6) and $5,699 (Oct 9); without it two sales remain (median $4,479.50). Held to the next read.
+  { tk: "bs1e", key: "3", grade: "psa9", read: "2026-12-13", why: "v-verifier", note: "Price Truth Dec 21 2026: verifier needs_validation; German PSA 9 $549.54 in a 3-sale basket (English $3,260 / $5,699)" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];

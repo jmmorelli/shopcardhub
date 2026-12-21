@@ -236,7 +236,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     // guards (tools/lib/ladder-guard.mjs) on every row before it is written; PriceCharting's PSA 10 history = this read's, else the file's
     const hPrev = ((rd(`data/cards/h-${tk.toLowerCase()}.json`) || {}).cards) || {}, hNow = { ...hPrev };
     for (const [k, v] of Object.entries(hist)) if (k.startsWith(tk + ":")) hNow[k.slice(tk.length + 1)] = v;
-    const heldNow = guardTicker(mine, rawsOf(tk), hNow); printHeld(tk, heldNow);
+    const heldNow = guardTicker(mine, rawsOf(tk), hNow);
+    // (v) the Price Truth verifier list applies to the read itself (Price Truth Dec 21 2026): VERIFIER_HOLDS entries name the last
+    // read they cover (`read`), so an entry extended past the next Monday (NG00 #17 PSA 9, to the Dec 28 read) must hold that read's
+    // fresh row too. Until now only `--guard` and the coverage builder applied it, so the Mon Dec 7 and Dec 14 reads printed
+    // NG00 Typhlosion #17 PSA 9 at $3,973.29 (29x raw, 2.7x PriceCharting Grade 9) for two weeks behind a hold that read "to Dec 28".
+    heldNow.push(...verifierHoldTicker(tk, mine, MISSING && prevDoc && prevDoc.day ? prevDoc.day : TODAY));
+    printHeld(tk, heldNow);
     const nHeld = Object.values(mine).reduce((s, c) => s + ["psa9", "psa10", "tag10"].filter((k) => c && c[k] && c[k].held).length, 0);
     fs.mkdirSync(path.dirname(f), { recursive: true });
     // `day` is the ticker's last FULL read; a --missing run adds rows (each with its own asOf) without claiming one

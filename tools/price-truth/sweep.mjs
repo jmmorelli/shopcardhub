@@ -398,18 +398,85 @@ for (const [tk, v] of Object.entries(IDX)) {
   if (Math.abs(live - shown) > 0.2) add(10, A, tk + "-ex", `${tk}: EX line prints ${shown}% of the index vs ${live.toFixed(1)}% on the live basket`, { page: v.page });
 }
 
+// ---------------- 11 · [3b] graded cells a fresh read released, and PSA 9 far above PriceCharting Grade 9 ----------------
+// Price Truth run 41 (Dec 17 2026), ruled YES by the CoS desk (desk rows Dec 17, LEDGER O-218 close): the Dec 17 TRK read lifted
+// three verifier / c-last holds (Blaine's Charizard PSA 9 $3,575, Gengar LV.X PSA 9 $9,500, Leafeon LV.X PSA 9 $7,441.79) and
+// they printed until the next Price Truth run, because [3] sees only inversions and n<3.
+//   (i)  a cell held in the g-file's previous READ (the newest earlier version in git whose `day` differs) and printed now.
+//        RED when that hold was a human / verifier hold (v-*, cb-*) or c-last: someone showed the figure wrong; AMBER otherwise.
+//   (ii) a printed PSA 9 median above 2.5x PriceCharting's Grade 9 (h-<tk>.json, fresh within 62 days). Grade 9 mixes graders,
+//        so a PSA 9 above it is normal; 2.5x is not. RED when the newest PSA 9 sale is also under 0.6x the median (the median
+//        sits over a spike the market has left: Gengar LV.X $9,500 vs Grade 9 $3,688, last sale $3,550); AMBER otherwise.
+// Reads git history only (no network); without a git checkout (i) is skipped and says so.
+// Rows the verifier REJECTED (the printed figure is backed by dated PSA sales of the right card), each for the read it judged
+// (`read` = the cell's asOf); a fresh read is checked again. Verifier Dec 17 + Dec 21 2026 (Price Truth runs 41, 42).
+const B3_REVIEWED = {
+  "trk-col-sl10-psa9": { read: "2026-12-17", why: "verifier Dec 17: PSA 9 sold $36k-$75k Oct 5-Nov 18, median ~$56k; falling, watch" },
+  "bssl-95-psa9": { read: "2026-12-13", why: "verifier Dec 21: the 3 PSA 9 sales in 90 d are $133.27 / $60 / $19.99; PC Grade 9 mixes graders" },
+  "sv151-136-psa9": { read: "2026-12-13", why: "verifier Dec 21: PSA 9 $100 (11-20), $115 (11-25), $39 (11-27), regular card; earlier PSA 9 $9-18, watch" },
+  "gstar-doublecrisis-15-psa9": { read: "2026-12-17", why: "verifier Dec 21: English PSA 9 $8,100 / $7,600 / $4,650 / $3,700 Oct 1-Nov 25; the ~$1k rows are the Portuguese print" },
+  "tr00-11-psa9": { read: "2026-12-13", why: "verifier Dec 21: PSA 9 $223.50 / $232.50 / $380 / $389.99 Sep 21-Oct 15, median $306.25" },
+  "trk-wp24-psa10": { read: "2026-12-17", why: "verifier Dec 21: original PSA 10 sold $28,954 / $30,200 / $30,000 Sep 30-Nov 27 (basket carries one $215 Celebrations slab)" },
+  "trk-twm214-psa9": { read: "2026-12-17", why: "verifier Dec 21: PSA 9 sold $177-$259 Dec 12-20; PSA 9 near raw is normal for this SIR" },
+};
+const b3ok = (id, lab, asOf) => { const r = B3_REVIEWED[`${id}-${lab}`]; return !!(r && r.read === String(asOf || "").slice(0, 10)); };
+let b3Prior = 0, b3NoGit = false, b3Reviewed = 0;
+{
+  const { execFileSync } = await import("node:child_process");
+  const { pcOf } = await import(path.join(ROOT, "tools/lib/ladder-guard.mjs"));
+  const git = (...a) => execFileSync("git", ["-C", ROOT, ...a], { encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
+  const strong = (why) => /^(v-|cb-)/.test(String(why || "")) || why === "c-last";
+  for (const [tk, Gf] of Object.entries(G_)) {
+    const C = CARDS[tk]; if (!C || !Gf.cards) continue;
+    const cm = new Map(C.cards.map((x) => [String(x.key ?? x.num), x]));
+    // (i) previous read
+    let prev = null;
+    if (!b3NoGit) {
+      try {
+        const shas = git("log", "--format=%H", "-n", "12", "--", `data/cards/g-${tk}.json`).split("\n").filter(Boolean);
+        for (const s of shas) { const P = JSON.parse(git("show", `${s}:data/cards/g-${tk}.json`)); if (P.day && P.day !== Gf.day) { prev = P; break; } }
+      } catch (e) { if (!fs.existsSync(path.join(ROOT, ".git"))) b3NoGit = true; }
+    }
+    if (prev && prev.cards) b3Prior++;
+    for (const [k, g] of Object.entries(Gf.cards)) {
+      const c = cm.get(String(k)); if (!c) continue;
+      const id = c.id || `${tk}-${k}`, nm = `${tk.toUpperCase()} ${c.name || k} #${c.num || k}`;
+      const pg = prev && prev.cards && prev.cards[k];
+      for (const lab of ["psa9", "psa10", "tag10"]) {
+        const now = g[lab], was = pg && pg[lab];
+        if (!now || now.held || !was || !was.held) continue;
+        const shown = figOf(now); if (shown == null || (now.n || 0) < 3) continue;   // prints only at n >= 3
+        if (b3ok(id, lab, g.asOf || Gf.day)) { b3Reviewed++; continue; }
+        add(11, strong(was.held.why) ? R : A, `${id}-${lab}-rel`, `${nm} ${lab.replace("psa", "PSA ").replace("tag", "TAG ")} $${shown} (n${now.n}/${now.basis}) printed; held "${was.held.why}" at the ${prev.day} read`, { page: C.page });
+      }
+      // (ii) PSA 9 vs PriceCharting Grade 9
+      const p9 = g.psa9, v9 = figOf(p9);
+      if (v9 != null && (p9.n || 0) >= 3) {
+        const hr = H[tk] && ((H[tk].cards && H[tk].cards[k]) || H[tk][k]);
+        const pc = pcOf(hr, g.asOf || Gf.day);
+        if (pc && pc.g9 > 0 && v9 > 2.5 * pc.g9 && b3ok(id, "psa9", g.asOf || Gf.day)) b3Reviewed++;
+        else if (pc && pc.g9 > 0 && v9 > 2.5 * pc.g9) {
+          const lp = p9.last && p9.last.p, falling = Number.isFinite(lp) && lp < 0.6 * v9;
+          add(11, falling ? R : A, `${id}-psa9-g9`, `${nm} PSA 9 $${v9} (n${p9.n}/${p9.basis}) = ${(v9 / pc.g9).toFixed(1)}x PC Grade 9 $${pc.g9}${Number.isFinite(lp) ? `; last sale $${lp} ${p9.last.d}` : ""}`, { page: C.page });
+        }
+      }
+    }
+  }
+}
+
 // ---------------- report ----------------
-const NAMES = { 1: "one-card moves", 2: "1st Ed vs Unlimited", 3: "graded inversions / n<3", 4: "thin marks as recent sales", 5: "shop-price residuals", 6: "raw vs TCG/PC >2x", 7: "placeholders", 9: "static card shells", 8: "deals/auctions >40% under", 10: "printed weight vs live basket" };
+const NAMES = { 1: "one-card moves", 2: "1st Ed vs Unlimited", 3: "graded inversions / n<3", 4: "thin marks as recent sales", 5: "shop-price residuals", 6: "raw vs TCG/PC >2x", 7: "placeholders", 9: "static card shells", 8: "deals/auctions >40% under", 10: "printed weight vs live basket", 11: "[3b] graded released since prior read / PSA 9 > 2.5x PC Grade 9" };
 const cnt = (sev, ch) => findings.filter((f) => f.sev === sev && (ch == null || f.check === ch)).length;
 const red = cnt(R), amber = cnt(A), green = cnt(G);
 if (!QUIET) {
   console.log(`PRICE TRUTH sweep · ${ROOT} · indices.updated ${IDX.updated || "?"}`);
   console.log(`scope: ${Object.keys(CARDS).length} card files · ${gradedCells} graded cells (${n2Stored} stored on n<3) · ${tcgMarks} TCG marks · ${pairsCompared} edition pairs · ${HTML.length} html`);
-  for (let ch = 1; ch <= 10; ch++) {
+  for (let ch = 1; ch <= 11; ch++) {
     const fs_ = findings.filter((f) => f.check === ch);
     console.log(`\n[${ch}] ${NAMES[ch]}: RED ${cnt(R, ch)} · AMBER ${cnt(A, ch)} · GREEN ${cnt(G, ch)}`);
     for (const sev of [R, A]) for (const f of fs_.filter((f) => f.sev === sev).slice(0, TOP)) console.log(`  ${sev === R ? "🔴" : "🟡"} ${f.msg}${f.page ? "  " + f.page : ""}`);
   }
+  console.log(`\n[3b] prior reads compared: ${b3Prior} g-files${b3NoGit ? " (no git: (i) skipped)" : ""} · verifier-reviewed rows skipped: ${b3Reviewed}`);
   console.log(`\nLIVE WRONG-MONEY SIGNALS (RED): ${red} · AMBER ${amber} · GREEN ${green}`);
 }
 if (OUT) fs.writeFileSync(OUT, JSON.stringify({ root: ROOT, updated: IDX.updated, red, amber, green, findings }, null, 1));
