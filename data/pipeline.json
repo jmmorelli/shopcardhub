@@ -7985,6 +7985,16 @@
           "gates": "GATE PASS · prices 0/54 · site 0/3 · terminal 0/1 · base 54/3/1 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 1 (standing roman-anthony-sapphire)",
           "liveVerified": "pending at commit time; see Project claude/cos/site-sweep-2026-12-18.md",
           "note": "DEST strip tile words on the 30 pages that carry it (incl. GA4 top-10 /lionel-messi-cards and /topps-chrome-basketball-2026): 'Your Vault' → 'Your watchlist', 'Open your Vault' → 'Open your watchlist', '…lands in your free Vault with live prices and P/L' → '…lands in your free watchlist with live prices and its gain or loss'. Generator tools/dest.py: text constants updated + new --retext mode (rewrites words inside existing DEST blocks only; a full re-run would move the blocks and re-add removed ones). No figure, link or CSS changed."
+        },
+        {
+          "date": "2026-12-21",
+          "commits": [
+            "924827c8"
+          ],
+          "by": "Price Truth Desk (scheduled, cloud, R48 a; Authority: CoS (Price Truth Desk charter))",
+          "gates": "GATE PASS · prices 0/57 · site 0/3 · terminal 0/2 · base 57/3/2 · sweep RED 0",
+          "liveVerified": "NOT verifiable: www.shopcardhub.com answers HTTP 402 DEPLOYMENT_DISABLED (Vercel, LEDGER O-221) at push time; verified on main (raw.githubusercontent) instead. Live check owed when O-221 clears: /data/cards/g-ng00.json key 17 psa9 held v-verifier; /card-typhlosion-17-neo-genesis reads PSA 9 Being re-read.",
+          "note": "build-card-ladder writeG applies VERIFIER_HOLDS on the read (NG00 #17 PSA 9 $3,973.29 printed Dec 7-21 behind a hold to Dec 28); BS1E #3 PSA 9 held v-verifier; sweep check [11]/[3b]. Rollback: git revert 924827c8."
         }
       ]
     },
