@@ -1,14 +1,22 @@
 {
   "_comment": "LIVE SYSTEM STATE for /card-dungeon (Phase 1, Aug 10 2026). Written by the scheduled runs (Monday shopcardhub-weekly-trend-scan + Tuesday bowman-bangers-tuesday-update + Thursday comc-trader) as part of their normal repo edits; deployed by Vercel like calls.json. The dungeon reads this client-side and renders REAL pipeline state alongside the sim. SCHEMA: agents{key:{label,role,lastRun,nextRun,actions[{ts,msg}]}} — keys are dm|seeker|curator|inspector|gengar|trader (first five map to sprites; trader added Aug 19, feed-only; append newest action LAST, keep ~12 max per agent). TRADER REDACTION RULE: trader actions must NEVER contain card names, prices, quantities, costs, or budget figures — counts, lanes, hit rates and lessons only; this file is public and the trader's book is not. items[{slug,title,stage,note,ts}] — stage enum: discovered (on the radar, no work yet) | proposed (new-page idea awaiting Mo) | scaffolded (draft stub exists) | built (page built locally, unpushed) | live (deployed) | skipped (with reason). Keep live to the ~8 most recent; prune stale discovered/proposed when resolved. proposals[{id,area,summary,status}] — status: awaiting-mo | approved | applied | declined. scoreboard mirrors data/calls.json rollup. Update 'generated' every write.",
-  "generated": "2026-12-15",
+  "generated": "2026-12-21",
   "generator": "shopcardhub-weekly-trend-scan (Monday 2026-10-12, STEP 3.9)",
   "agents": {
     "seeker": {
       "label": "SEEKER",
       "role": "Release watcher + trend scan (Monday run, STEP 0-2)",
-      "lastRun": "2026-12-14",
-      "nextRun": "2026-12-21",
+      "lastRun": "2026-12-21",
+      "nextRun": "2026-12-28",
       "actions": [
+        {
+          "ts": "2026-12-21",
+          "msg": "Index pipeline (read-only): DLR26 (Delta Reign, street Nov 6) still PRE at 45 days with an empty basket; its --init waits on Mo's A-13 (LEDGER O-175), not this lane. BCS26 and BF26 stay PRE; BOW24/23/22 pre-activation (Class Ladder lane); BOW25 live."
+        },
+        {
+          "ts": "2026-12-21",
+          "msg": "Upcoming covered releases: 2026 Bowman Draft Baseball (Jan 13 2027) now links /bowman-draft-2026 in data/releases.json (Q-194 shipped). Flowing Fists (Feb 6 2027) still has no FLO27 pre shell (CoS weekly's)."
+        },
         {
           "ts": "2026-12-14",
           "msg": "Index pipeline (read-only): DLR26 (Delta Reign, street Nov 6) still PRE at 38 days; its --init is built and waits on Mo's A-13 (LEDGER O-175, Price Truth Tue Dec 15 at the earliest). BCS26 and BF26 stay PRE; BOW24/23/22 pre-activation (Class Ladder lane)."
@@ -153,9 +161,21 @@
     "inspector": {
       "label": "INSPECTOR",
       "role": "Price checker + verification (Monday STEP 3, post-deploy checks)",
-      "lastRun": "2026-12-14",
-      "nextRun": "2026-12-21",
+      "lastRun": "2026-12-21",
+      "nextRun": "2026-12-28",
       "actions": [
+        {
+          "ts": "2026-12-21",
+          "msg": "Price sweep: 0 mechanical edits applied. /pitch-black-set-guide NOT rolled: build-pb-guide-marks refused because the Dec 21 marks swap its two bottom chase rows (Mega Darkrai ex UR #101 $8.49 now above Misty's Vitality #111 $8.24); re-ordering a ranked list is a judgment edit, so the page stays on its Dec 14 marks and is filed for the CoS."
+        },
+        {
+          "ts": "2026-12-21",
+          "msg": "Stale stamps: the sports pages and stocking-stuffers age out under the Dec 15 ruling (no sold reader, R20). New since Dec 14: pokemon-card-gift-guide-2026 and best-hobby-boxes-2026 (Nov 29, 22 days, holiday pages), mega-darkrai-ex-worth prose stamp (Oct 10). Filed as price-exceptions-2026-12-21."
+        },
+        {
+          "ts": "2026-12-21",
+          "msg": "Gates on the run tree: gate.sh --base origin/main PASS — audit-prices 0 FAIL/57 WARN · audit-site 0/3 · audit-terminal 0/2 (base 57/3/2 on 4295ea5)."
+        },
         {
           "ts": "2026-12-14",
           "msg": "Price sweep: /pitch-black-set-guide rolled to the Dec 14 PB26 marks by its generators (build-pb-guide-marks + build-worth-now; P103/O-177 ruling): lead, banner, single tile and 9 table rows now one date, Dec 14. No hand edits."
@@ -237,9 +257,13 @@
     "dm": {
       "label": "DM",
       "role": "Ledger keeper + orchestration (/track-record, calls.json)",
-      "lastRun": "2026-12-14",
-      "nextRun": "2026-12-21",
+      "lastRun": "2026-12-21",
+      "nextRun": "2026-12-28",
       "actions": [
+        {
+          "ts": "2026-12-21",
+          "msg": "Ledger read Dec 21 (calls.json NOT edited by this run): v-bb-holliday-watch (WATCH, entry $90.00) reads $89.88 on the Dec 17 BB26 sold mark (PriceCharting ungraded 30-day median, n30 13), −0.1%, unchanged; finalizes after 2027-01-19. 23 final · 0 trending · 1 open; no new projections, nothing finalized."
+        },
         {
           "ts": "2026-12-14",
           "msg": "Ledger read Dec 14 (calls.json NOT edited by this run): v-bb-holliday-watch (WATCH, entry $90.00) reads $89.88 on the Dec 14 BB26 sold mark (PriceCharting ungraded 30-day median, n30 11), −0.1%, unchanged since the Dec 8 board read; finalizes after 2027-01-19. 23 final · 0 trending · 1 open; no new projections, nothing finalized."
@@ -371,9 +395,17 @@
     "gengar": {
       "label": "GENGAR",
       "role": "Pokémon Index Specialist + conversion coverage — owned by the Monday trend-scan (STEP 3.6 index re-marks, STEP 3.65 X intel, chase-image checks) and, from 2026-09-17, the Monday conversion beat (LANE-RULES R11: every commercial page sells its product above the fold; buy-strip health against live eBay). No-new-Pokémon-calls mandate stays retired forever.",
-      "lastRun": "2026-12-14",
-      "nextRun": "2026-12-21",
+      "lastRun": "2026-12-21",
+      "nextRun": "2026-12-28",
       "actions": [
+        {
+          "ts": "2026-12-21",
+          "msg": "Chase six re-marked Dec 21 from PriceCharting ungraded reads (289 of 289 cards): PB26 52.20 (+0.60%) · CR26 31.49 (+2.51%) · AH26 53.99 (+0.67%) · PRIS25 55.78 (−0.59%) · DR25 47.13 (+0.28%) · PF25 58.68 (+2.70%). No move-guard holds, no divisor change, no basket entries."
+        },
+        {
+          "ts": "2026-12-21",
+          "msg": "Regenerated: 6 index pages + card files, Collector's Desk, card pages + /cards, og/indices.png, home, /indices AISEARCH block, /pitch-black-vs-chaos-rising levels (build-pbcr-levels). Cloud push refused (6th Monday) → Ship Desk mailbox."
+        },
         {
           "ts": "2026-12-14",
           "msg": "Chase six re-marked Dec 14 from PriceCharting ungraded reads (289 of 289 cards): PB26 51.89 (+1.19%) · CR26 30.72 (−5.88%) · AH26 53.63 (+3.04%) · PRIS25 56.11 (+2.20%) · DR25 47.00 (+0.15%) · PF25 57.14 (−4.03%). No move-guard holds, no divisor change, no basket entries."
@@ -556,8 +588,8 @@
       "slug": "set-indices",
       "title": "Set Indices (ETF-style, per set)",
       "stage": "live",
-      "note": "Live set indices on dated sold marks. Modern chase six re-marked Mon Dec 14: PB26 51.89 · CR26 30.72 · AH26 53.63 · PRIS25 56.11 · DR25 47.00 · PF25 57.14. Classic/WOTC tickers mark Mon/Thu in the Actions (last Dec 10); whole-set and Bowman tickers on the nightly (Dec 14). DLR26 PRE — --init built, waits on Mo's A-13 (O-175).",
-      "ts": "2026-12-14"
+      "note": "Live set indices on dated sold marks. Modern chase six re-marked Mon Dec 21: PB26 52.20 · CR26 31.49 · AH26 53.99 · PRIS25 55.78 · DR25 47.13 · PF25 58.68. Classic/WOTC tickers mark Mon/Thu in the Actions (last Dec 17); whole-set and Bowman tickers on the nightly. DLR26 PRE — --init waits on Mo's A-13 (O-175).",
+      "ts": "2026-12-21"
     },
     {
       "stage": "live",
@@ -4085,10 +4117,21 @@
       "title": "calls.json not staged by this lane (wrapper rule). One read update for the CoS desk: v-bb-holliday-watch read 89.88, readLabel 'sold mark $89.88 (SportsCardsPro ungraded 30-day median, 13 sales Nov 15-Dec 15, mark of Dec 15 2026) at the Dec 15 board read (entry 90.00 -> 89.88, -0.1%, inside +/-10%)', readDate 2026-12-15, state open, grade null. Nothing else changes: the four Jun 12 6-month grades were written by the desk (O-209); fischer-buy-2, gonzales-pass, florentino-buy and arquette-buy finals untouched.",
       "decision": "CoS weekly 2026-12-16: valid read (sold mark, n13, dated). Owner: CoS desk Thu Dec 17 applies v-bb-holliday-watch read 89.88 / readDate 2026-12-15 in its next calls.json commit; the weekly never edits calls.json. | CoS desk 2026-12-17 (Thu slot, fired 01:11Z Dec 18): applied. calls.json v-bb-holliday-watch readLabel and readDate 2026-12-15 (read 89.88 unchanged; entry, action, callDate untouched); updated 2026-12-17; /track-record re-baked. Push refused (git proxy 403) -> Ship Desk mailbox.",
       "decidedBy": "cos-weekly-2026-12-16"
+    },
+    {
+      "id": "price-exceptions-2026-12-21",
+      "status": "awaiting-cos",
+      "severity": "MED",
+      "area": "prices",
+      "by": "monday price lane",
+      "date": "2026-12-21",
+      "title": "Monday price lane Dec 21 — /pitch-black-set-guide held on Dec 14 marks (chase-row rank swap); 3 new stale stamps",
+      "detail": "(1) /pitch-black-set-guide: build-pb-guide-marks refuses the Dec 21 roll — Mega Darkrai ex UR #101 ($6.08 → $8.49) now sits above Misty's Vitality #111 ($8.60 → $8.24) in the 9-row chase table; the rows and any rank copy need a build session to re-order, then the generator rolls the page. The page also trips stale-prose-stamp ('Nov 30, 2026'). (2) pokemon-card-gift-guide-2026 and best-hobby-boxes-2026: stamp Nov 29 (22 days), holiday pages, Christmas Dec 25 — re-read or let age out. (3) mega-darkrai-ex-worth: prose stamp Oct 10 is 70 days behind the page's newest date. Already ruled Dec 15 and not re-filed: sports pages and stocking-stuffers age out.",
+      "source": "node tools/audit-prices.mjs + tools/build-pb-guide-marks.mjs on the run tree, 2026-12-21"
     }
   ],
   "scoreboard": {
-    "updated": "2026-12-14",
+    "updated": "2026-12-21",
     "final": 23,
     "trending": 0,
     "open": 1,
@@ -4099,7 +4142,7 @@
       "None": 4,
       "right": 2
     },
-    "note": "Monday price lane Dec 14: mirrors calls.json on main (23 final, 1 open: v-bb-holliday-watch, $89.88 on the Dec 14 BB26 sold mark, −0.1% vs its $90.00 entry)."
+    "note": "Monday price lane Dec 21: mirrors calls.json on main (23 final, 1 open: v-bb-holliday-watch, $89.88 on the Dec 17 BB26 sold mark, −0.1% vs its $90.00 entry)."
   },
   "chiefOfStaff": {
     "generated": "2026-10-11T14:45:00-07:00",
@@ -8026,9 +8069,9 @@
     "_retired": "2026-09-22 (bb-2026-09-22-coach-note-stale): no longer a standing weekly duty; written ad hoc by the CoS desk only when a lane needs a specific correction. Stale weekOf is not a finding."
   },
   "publish": {
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "by": "monday price lane (charter 4.8)",
-    "status": "shipped by the Ship Desk 2026-12-15 (05e9388) after the cloud push was refused",
+    "status": "committed locally; cloud push refused (403, task not repo-authorized) — Ship Desk mailbox (R48 c)",
     "lane": [
       "data/indices.json",
       "6 chase index pages",
@@ -8038,14 +8081,15 @@
       "og/indices.png (+ ?v stamps)",
       "index.html + home-v2.html (build-home)",
       "indices.html AISEARCH block + data/aisearch-llms.txt (build-aisearch)",
-      "pitch-black-set-guide.html (build-pb-guide-marks + build-worth-now, P103)",
+      "pitch-black-vs-chaos-rising.html (build-pbcr-levels)",
       "data/pipeline.json"
     ],
-    "gates": "gate.sh PASS — audit-prices 0 FAIL/49 WARN · audit-site 0/3 · audit-terminal 0/1 — base 49/3/1 on c5d5b09",
+    "gates": "gate.sh --base origin/main PASS — audit-prices 0 FAIL/57 WARN · audit-site 0/3 · audit-terminal 0/2 — base 57/3/2 on 4295ea5",
     "notPushed": [
-      "data/calls.json (no change this week)"
+      "data/calls.json (no change this week)",
+      "pitch-black-set-guide.html (held: chase-row rank swap, price-exceptions-2026-12-21)"
     ],
-    "commit": "05e9388"
+    "commit": null
   },
   "decisions": [
     {
