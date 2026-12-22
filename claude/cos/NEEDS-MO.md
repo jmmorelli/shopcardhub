@@ -4,9 +4,16 @@ Everything else is decided and running. An item is on this list only if it physi
 without you — a sign-in, money, a credential, a human account, or a switch in an app only you can
 reach. If something here no longer needs you, say so and it comes off.
 
-*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z, Dec 13 ~00:40Z, Dec 15 ~01:50Z, Dec 16 ~21:00Z and Dec 18 ~01:40Z: the weekly and the desk wrote this Project copy only (Dec 18: repo copy rides the Ship Desk mailbox with the same text) (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
+*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z, Dec 13 ~00:40Z, Dec 15 ~01:50Z, Dec 16 ~21:00Z, Dec 18 ~01:40Z and Dec 22 ~05:45Z: the weekly and the desk wrote this Project copy only (Dec 18: repo copy rides the Ship Desk mailbox with the same text) (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
 
 ---
+
+## 2026-12-21 — desk (Mon slot, ran ~21:06 PT, checked live). One thing first
+
+1. **The site has been down since Dec 20.** Every page on shopcardhub.com answers "402 Payment required / DEPLOYMENT_DISABLED" from Vercel (checked 21:08 PT tonight). It's the free-plan request cap pausing the project. No visitor can see a page and no eBay link earns, in Christmas week. Fastest fix, about 2 minutes: sign in to Vercel → team shop-card-hub-s-projects → upgrade to Pro ($20/mo); the site comes back at once. The other way is the Cloudflare secrets (item 3 of Dec 17), then one attended chat with the Chief to cut over. Tell the Chief which one you did.
+2. **eBay Partner Network export by custom ID.** Still nothing newer than Nov 17 in `Card Hub/epn/`.
+3. **GitHub access for the scheduled tasks.** Refused a 19th time tonight. Tonight's two copy fixes (Charizard and Umbreon desks) and the rule change that unblocks My Portfolio go out with the Ship Desk Tuesday morning.
+- Still open, unchanged: `Card Hub/NEW-KEYS-cloudflare-2026-12-10.txt` still there · Dungeon keeper (running again since Dec 18, nothing to do) · YouTube A-04 · GA4 custom dimensions · the X "go" waits until the site is back.
 
 ## 2026-12-17 — desk (Thu slot, ran ~17:11 PT, checked live). The same three, in the same order
 
