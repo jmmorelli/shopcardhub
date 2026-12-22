@@ -8038,6 +8038,18 @@
           "gates": "GATE PASS · prices 0/57 · site 0/3 · terminal 0/2 · base 57/3/2 · sweep RED 0",
           "liveVerified": "NOT verifiable: www.shopcardhub.com answers HTTP 402 DEPLOYMENT_DISABLED (Vercel, LEDGER O-221) at push time; verified on main (raw.githubusercontent) instead. Live check owed when O-221 clears: /data/cards/g-ng00.json key 17 psa9 held v-verifier; /card-typhlosion-17-neo-genesis reads PSA 9 Being re-read.",
           "note": "build-card-ladder writeG applies VERIFIER_HOLDS on the read (NG00 #17 PSA 9 $3,973.29 printed Dec 7-21 behind a hold to Dec 28); BS1E #3 PSA 9 held v-verifier; sweep check [11]/[3b]. Rollback: git revert 924827c8."
+        },
+        {
+          "date": "2026-12-22",
+          "commits": [
+            "03772f3",
+            "e9c9ea7",
+            "647ac4a",
+            "04b9c03"
+          ],
+          "by": "Ship Desk (scheduled, cloud, R48 c) from claude/night-crew/pending.md: §2 CoS desk Dec 21 (03772f3 P111+P109 Charizard/Umbreon desk copy fixes · e9c9ea7 LANE-RULES R49 (i)(j) · 647ac4a STATE/NEEDS-MO docs) + §1 Monday price lane Dec 21 replay (04b9c03, 187 files; chase six re-marked)",
+          "gates": "GATE PASS · prices 0/58 · site 0/3 · terminal 0/2 · base 58/3/2 · feed terminal (price-data) FAIL 0 / WARN 2 · price-truth sweep RED 0 / AMBER 29 / GREEN 130",
+          "liveVerified": "2026-12-22 on shopcardhub.shopcardhub.workers.dev (R49 j; www still HTTP 402): /pitch-black-index 52.20 + data-prices-updated=2026-12-21 · /phantasmal-flames-index 58.68 · /best-charizard-cards old phrase 0 / new 2 · /best-umbreon-cards cut phrases 0 · deep sweep 390+1440 both desks: no overflow, 0 console errors"
         }
       ]
     },
@@ -8071,7 +8083,7 @@
   "publish": {
     "date": "2026-12-21",
     "by": "monday price lane (charter 4.8)",
-    "status": "committed locally; cloud push refused (403, task not repo-authorized) — Ship Desk mailbox (R48 c)",
+    "status": "shipped by the Ship Desk 2026-12-22 (04b9c03) after the cloud push was refused",
     "lane": [
       "data/indices.json",
       "6 chase index pages",
@@ -8089,7 +8101,7 @@
       "data/calls.json (no change this week)",
       "pitch-black-set-guide.html (held: chase-row rank swap, price-exceptions-2026-12-21)"
     ],
-    "commit": null
+    "commit": "04b9c03"
   },
   "decisions": [
     {
