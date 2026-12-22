@@ -16488,28 +16488,28 @@
   },
   {
    "day": "2026-12-19",
-   "generatedAt": "2026-12-21T18:20:32.611Z",
-   "sessions28": 1428,
+   "generatedAt": "2026-12-22T16:18:12.259Z",
+   "sessions28": 1374,
    "keyEvents28": 48,
-   "blendedKeyEventRate28": 2.1,
-   "blendedKeyEventRate7": 0.97,
-   "sessions7": 207,
-   "keyEvents7": 3,
-   "organicKeyEventRate28": 12.07,
+   "blendedKeyEventRate28": 2.18,
+   "blendedKeyEventRate7": 0.6,
+   "sessions7": 167,
+   "keyEvents7": 1,
+   "organicKeyEventRate28": 12.73,
    "organicKeyEventRate7": 0,
-   "organicSessions28": 58,
-   "directSessions28": 1272,
+   "organicSessions28": 55,
+   "directSessions28": 1226,
    "directAvgSessionDurationSec28": 5,
-   "returningUsers28": 11,
-   "returningShare28": 0.78,
+   "returningUsers28": 10,
+   "returningShare28": 0.73,
    "returningShare7": 0,
-   "clicks7": 3,
+   "clicks7": 1,
    "buystripClicks7": 1,
    "buyboxClicks7": 0,
    "trackCardFromPage7": 0,
    "newsletterSignup7": 0,
    "signupSubmit7": 0,
-   "signupView7": 4,
+   "signupView7": 3,
    "searchHits7": 0,
    "searchMisses7": 0,
    "searchMissTerms28": [
@@ -16553,73 +16553,73 @@
    "topCountry7": "Singapore",
    "nonUSTopCountry7": {
     "country": "Singapore",
-    "activeUsers": 84,
-    "sessions": 84,
+    "activeUsers": 70,
+    "sessions": 70,
     "keyEvents": 0,
-    "averageSessionDuration": 0.09089655952380953
+    "averageSessionDuration": 0.09929729999999999
    },
    "bots": {
     "rule": "avg session < 2s over >= 10 sessions, OR 0 key events + avg < 10s over >= 30 sessions; 7d, by country",
     "suspects": [
      {
       "country": "Singapore",
-      "sessions": 84,
+      "sessions": 70,
       "keyEvents": 0,
-      "avgSessionSec": 0.091
+      "avgSessionSec": 0.099
      },
      {
       "country": "China",
-      "sessions": 24,
+      "sessions": 20,
       "keyEvents": 0,
-      "avgSessionSec": 0.748
+      "avgSessionSec": 0.647
      }
     ],
-    "botSessions7": 108,
-    "botShare7": 50.7,
-    "cleanSessions7": 105,
-    "cleanKeyEvents7": 3,
-    "cleanKeyEventsPerSession7": 2.86,
-    "rawKeyEventsPerSession7": 1.41
+    "botSessions7": 90,
+    "botShare7": 52.02,
+    "cleanSessions7": 83,
+    "cleanKeyEvents7": 1,
+    "cleanKeyEventsPerSession7": 1.2,
+    "rawKeyEventsPerSession7": 0.58
    },
    "retentionSplit28": {
     "surfaces": {
-     "views": 331,
+     "views": 327,
      "returningViews": 10,
      "keyEvents": 3,
-     "landings": 317,
+     "landings": 313,
      "returningLandings": 7,
-     "views7": 63,
-     "engagementSec7": 386,
-     "returningViewShare": 3.02,
-     "returningLandingShare": 2.21,
-     "engagementSecPerView7": 6.1,
-     "keyEventsPer100Views": 0.91
+     "views7": 55,
+     "engagementSec7": 364,
+     "returningViewShare": 3.06,
+     "returningLandingShare": 2.24,
+     "engagementSecPerView7": 6.6,
+     "keyEventsPer100Views": 0.92
     },
     "guides": {
-     "views": 1211,
+     "views": 1100,
      "returningViews": 11,
      "keyEvents": 45,
-     "landings": 1112,
-     "returningLandings": 8,
-     "views7": 149,
-     "engagementSec7": 82,
-     "returningViewShare": 0.91,
-     "returningLandingShare": 0.72,
+     "landings": 1063,
+     "returningLandings": 7,
+     "views7": 116,
+     "engagementSec7": 66,
+     "returningViewShare": 1,
+     "returningLandingShare": 0.66,
      "engagementSecPerView7": 0.6,
-     "keyEventsPer100Views": 3.72
+     "keyEventsPer100Views": 4.09
     },
     "rule": "surfaces = / · /indices · *-index · /watchlist · /bowman-bangers; guides = every other path; 28d unless noted"
    },
-   "activeUsers7": 205,
-   "activeUsers28": 1409,
+   "activeUsers7": 165,
+   "activeUsers28": 1357,
    "returningUsers7": 0,
    "cardPageClicks7": 0,
-   "cardPageViews7": 10,
+   "cardPageViews7": 8,
    "cardPageClicksByEvent7": {},
    "cardLanding7": {
-    "sessions": 23,
+    "sessions": 20,
     "keyEvents": 0,
-    "botSessions": 21,
+    "botSessions": 18,
     "cleanSessions": 2,
     "cleanKeyEvents": 0,
     "cleanCountries": [
@@ -16633,7 +16633,7 @@
     "rule": "landingPage matches /card* (7d, landingCountry7 top 500); bot = country flagged by summary.bots (countries7)"
    },
    "cardViews7Clean": 2,
-   "cardViews7Bot": 21,
+   "cardViews7Bot": 18,
    "cardViews7CleanExCN": 2,
    "cardViews7CleanExCNRule": "cardViews7Clean minus pageCountry7 rows with country \"China\"",
    "cardViews7Rule": "screenPageViews on pagePath matching /card* (7d, pageCountry7 top 500) minus countries flagged by summary.bots (countries7)",
@@ -16663,10 +16663,6 @@
      }
     ],
     "ebayClicksByLanding7": [
-     {
-      "page": "/pokemon-winter-releases",
-      "n": 2
-     },
      {
       "page": "/topps-chrome-basketball-2026",
       "n": 2
@@ -16715,12 +16711,12 @@
      }
     ],
     "aiByLanding": {
-     "sessions28": 83,
+     "sessions28": 79,
      "keyEvents28": 29,
      "bySource28": [
       {
        "source": "chatgpt.com",
-       "sessions": 79
+       "sessions": 75
       },
       {
        "source": "l.meta.ai",
@@ -16734,11 +16730,11 @@
      "byLanding28": [
       {
        "page": "/mcdonalds-pokemon-cards-2026",
-       "sessions": 38,
-       "engagedSessions": 19,
+       "sessions": 34,
+       "engagedSessions": 17,
        "keyEvents": 18,
        "sources": {
-        "chatgpt.com": 38
+        "chatgpt.com": 34
        }
       },
       {
