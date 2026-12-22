@@ -6,6 +6,21 @@ Standing check that the agent loop is doing work, not just reporting "succeeded"
 
 ---
 
+## 2026-12-22 21:26Z — Tue watch (unattended) — SITE DOWN, day 3
+
+- **Site:** `/`, both sitemaps, the index feed and the apex all answer **HTTP 402, `x-vercel-error: DEPLOYMENT_DISABLED`** (checked 21:26Z). Down since about Dec 20 (O-221). Mo pushed once by this watch.
+- **Actions:** **auctions red** (10 of its last 17 runs failed, latest failure 19:57Z) and **price-snapshot red** (3 of 5, latest 15:51Z): both call `/api/*` on www and get the 402. ga4-snapshot, class-ladder, classic-marks, price-audit, site-gates green.
+- **Tasks:** 20 Card Hub tasks enabled (Dungeon keeper back on since Dec 18). All fired on their last slot; none failed. CoS desk and the daily review fired about 4 h late on Dec 21 (Mac came back 05:06Z).
+- **Repo:** gate on `31e5e1e`: PASS · prices 0/58 · site 0/3 · terminal 0/2 (base rose 54 → 58 and terminal 1 → 2 since Dec 18). `tools/qa` 5/5.
+- **Main since Dec 18 21:25Z:** price-engine bot 10 · Ship Desk carries 5 · CoS desk 3 · Build Loop 1 (Q-217). The Monday price sweep (175 pages) and the R49 (i)(j) exceptions for Q-201 part 2 and Q-204 landed Dec 22 by the Ship Desk; the Monday ladder read was lost to the outage.
+- **Build Loop:** Dec 22 12:47Z run shipped nothing (about $1.58): no row can pass a live check while www is 402. 0 ready rows, second watch running, but the cause is the outage, not the feed. It still fires twice a day.
+- **Intake:** could not read or publish the control room (`/api/room` 402); Mo's answers there unread since Dec 19. The Cloudflare test copy answers 200 but its `/api/room` returns 503 "store not configured".
+- **Findings:**
+  1. *Everything public is off.* No page, no eBay link, no price API, in Christmas week. Two exits, both Mo's: Vercel plan, or the Cloudflare Worker secrets plus an attended cutover.
+  2. *Runs that cannot ship still run.* Build Loop (14 a week) and any lane with a www live check spend their runs confirming the 402. A pause until the site answers 200 is the CoS's or Mo's call.
+  3. *Key at cutover.* The intake's prompt carries the control-room key; if the cutover changes it, the prompt needs the new one before the next 09:22 run.
+- **Mo's list:** **gained an item**: site down (Dec 21 desk block, item 1). EPN export and GitHub access (19th refusal) unchanged.
+
 ## 2026-12-18 21:25Z — Fri watch (unattended) — RUNNING AND FED
 
 - **Tasks:** 19 Card Hub tasks enabled (18 + this watch). All fired on their last slot; none failed. Two Mac lanes fired over 2 h late (Tuesday board Dec 15, Treasury Dec 1). The intake has run daily since Dec 16.
