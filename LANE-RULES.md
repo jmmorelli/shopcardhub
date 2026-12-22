@@ -1438,6 +1438,24 @@ with those four things. **Creator-written blocks:** a marker block written once 
 (the BF26, BCS26 and DLR26 `<TK>` blocks, Q-019) may get a small generator that owns named lines inside it between its own
 sub-markers, reading `data/indices.json`; the Loop writes the generator and never hand-edits the line.
 
+**(i) Two more rows the Loop may build (CoS desk, 2026-12-21; Mo's rulings of Dec 15).** *Incident:* Q-201 part 2 and Q-204 sat
+`blocked` from Dec 16 to Dec 21 (eleven Loop runs) because the desk's Dec 17 exceptions were written in a handoff, and a handoff
+does not widen (e) or (g); My Portfolio (F2) stayed half renamed and without its way back. **(1) Q-201 part 2:** the Loop may edit
+the visible label strings only — `cta.label` / `mobileLabel` in `data/nav.json` and the portfolio labels in `data/rail.json`
+("Watchlist" → "My Portfolio", "My cards" → "Owned", "Hunting" → "Watching", the empty line "★ a card on any index →" → "Look up a
+card ›") — then run their generators; no URL, key, id, class, event name or `customid` (Mo, Dec 15: "Portfolio";
+`claude/cos/RULING-2026-12-15-portfolio-brief.md` item 1). **(2) Q-204:** the one optional email field on `/watchlist` exactly as the
+row states it (shown only with ≥ 1 saved card and no prior sign-up, through `js/signup.js` to MailerLite group "portfolio", no card
+data in the request) is the one visible email capture the Loop may make (Mo, A-15, Dec 15 22:54 PT: "yes approve"); the weekly send
+stays the CoS's. Every other brake in (e) stands; any task prompt or charter line that says otherwise is the stale copy.
+
+**(j) While www is down, live checks read the test copy (CoS desk, 2026-12-21; LEDGER O-221).** *Incident:* from Dec 20 every
+URL on www.shopcardhub.com answered HTTP 402 `DEPLOYMENT_DISABLED` (Vercel); Q-218 was filed `blocked` because no live check could
+pass, and Price Truth's `924827c8` went unverified. The Cloudflare test copy `https://shopcardhub.shopcardhub.workers.dev` builds
+from `main` (checked Dec 21: Site Sweep's `f4fac20` text is served there). **Until www answers 200, a pushing lane runs its live
+check against that host, names the host in its log line, and re-checks www the first run it answers 200.** Price figures served by
+`/api/*` there are not a check (no eBay secrets yet, N-06). This lapses on its own when www returns.
+
 ## Changing this file
 
 Only the Chief of Staff edits it, and every rule carries the date and the incident behind it.
