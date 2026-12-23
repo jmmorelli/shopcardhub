@@ -345,7 +345,7 @@ function renderCard(c) {
   const last = f.latest && f.latest.last != null ? f.latest.last : null;
   const day = (latest && latest.day) || new Date().toISOString().slice(0, 10);
   const title = `${c.label} — Price Chart & Verified Live Listings | ShopCardHub`;
-  const desc = `Nightly price chart for ${c.label}${last != null ? ` (engine mark ${fmt$(last)} as of ${day})` : ""}: verified live eBay listings for this exact card, the auction bid watch, and a ★ Track button for your Vault.`;
+  const desc = `Nightly price chart for ${c.label}${last != null ? ` (engine mark ${fmt$(last)} as of ${day})` : ""}: verified live eBay listings for this exact card, the auction bid watch, and a ★ Track button for your portfolio.`;
   const ld = { "@context": "https://schema.org", "@type": "WebPage", name: c.label + " — price chart", url: canon, description: desc, isPartOf: { "@type": "WebSite", name: "ShopCardHub", url: "https://www.shopcardhub.com" } };
   // Fallback title token for the client-side filter (only used if /api/comps card mode is unavailable):
   // the longest real word of the card name, never a rarity/prefix token.
@@ -616,7 +616,7 @@ ${nav}
   <div class="cp-crumbs"><a href="/">Home</a> <span>/</span> <span>Card Charts</span></div>
   <div class="cp-eyebrow">Card charts${latest && latest.day ? ` · marks as of ${esc(hubDay(latest.day))}` : ""}</div>
   <h1 class="cp-title">Every tracked card,<br>one page each</h1>
-  <p class="sub" style="font-size:14px; color:var(--text-dim); line-height:1.6; max-width:600px; margin:10px 0 6px;">The engine marks each of these cards from verified eBay asks. Open a card for its price line, the last bids seen at auction (a floor, not sale prices), and the live listings that pass the exact-card filter. ★ Track any of them into your <a href="/watchlist">Vault</a>. Set-level context lives on the <a href="/indices">Set Indices</a>.</p>
+  <p class="sub" style="font-size:14px; color:var(--text-dim); line-height:1.6; max-width:600px; margin:10px 0 6px;">The engine marks each of these cards from verified eBay asks. Open a card for its price line, the last bids seen at auction (a floor, not sale prices), and the live listings that pass the exact-card filter. ★ Track any of them into your <a href="/watchlist">portfolio</a>. Set-level context lives on the <a href="/indices">Set Indices</a>.</p>
 ${rows}
   <p class="cp-note" style="margin-top:26px;">Marks as of <span data-day>${esc(day)}</span>. Asks, not solds, until hammers accumulate. ShopCardHub earns a commission on eBay purchases made through links on these pages.</p>
 </main>

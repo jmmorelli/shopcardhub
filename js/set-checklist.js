@@ -45,7 +45,7 @@
       : '<div class="schk-tabs">' + groups.map(function (g, i) { return '<button data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(g.title) + ' · ' + (g.cards || []).length + '</button>'; }).join('') + '</div>';
     host.innerHTML =
       '<div class="schk-bar"><input type="search" placeholder="Search player or team' + (many ? ' (searches every section)' : '') + '…" aria-label="Search the checklist">' + chooser + '</div>' +
-      '<div class="schk-meta">' + (data.note ? esc(data.note) + ' ' : '') + 'Checklist as published ' + esc(data.asof) + ' · ' + esc(data.source) + '.' + (data.firstNote ? ' <b>1st Bowman:</b> ' + esc(data.firstNote) : '') + ' Tap <b>★ Track</b> to put a card in your free Vault — it lands as Hunting with the set name filled in.</div>' +
+      '<div class="schk-meta">' + (data.note ? esc(data.note) + ' ' : '') + 'Checklist as published ' + esc(data.asof) + ' · ' + esc(data.source) + '.' + (data.firstNote ? ' <b>1st Bowman:</b> ' + esc(data.firstNote) : '') + ' Tap <b>★ Track</b> to put a card in your free portfolio — it lands as Watching with the set name filled in.</div>' +
       '<div class="schk-wrap"><table><thead><tr><th>#</th><th>Player</th><th>Team</th><th></th></tr></thead><tbody></tbody></table></div>' +
       '<div class="schk-foot"></div>';
     var input = host.querySelector('input'), tbody = host.querySelector('tbody'), foot = host.querySelector('.schk-foot');
