@@ -4,9 +4,17 @@ Everything else is decided and running. An item is on this list only if it physi
 without you — a sign-in, money, a credential, a human account, or a switch in an app only you can
 reach. If something here no longer needs you, say so and it comes off.
 
-*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z, Dec 13 ~00:40Z, Dec 15 ~01:50Z, Dec 16 ~21:00Z, Dec 18 ~01:40Z and Dec 22 ~05:45Z: the weekly and the desk wrote this Project copy only (Dec 18: repo copy rides the Ship Desk mailbox with the same text) (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
+*(Housekeeping for the agents, not for Mo: the repo copy beside `STATE.md` is canonical and this Project copy is a mirror. Dec 9 ~21:00Z, Dec 10 ~03:20Z, Dec 11 ~01:40Z, Dec 13 ~00:40Z, Dec 15 ~01:50Z, Dec 16 ~21:00Z, Dec 18 ~01:40Z, Dec 22 ~05:45Z and Dec 23 ~20:30Z: the weekly and the desk wrote this Project copy only (Dec 18: repo copy rides the Ship Desk mailbox with the same text) (pushes refused; the Ship Desk copied it in Dec 10 and Dec 11); blocks dated Dec 5 and older were trimmed from this copy and are verbatim in the repo copy at `c06c5db6` and in git history. Standing grants — Sep 4 "anything that needs Mo, I approve"; Sep 8 "I don't want to sign into anything"; Sep 16 "I'd prefer you guys just talk to each other so I don't have to be involved" and "I agree with all your vetos".)*
 
 ---
+
+## 2026-12-23 — weekly (Wed, unattended, checked live 11:10 PT). One thing first
+
+1. **The site is still down — day 4, Christmas week.** Every page on shopcardhub.com answers "402 / DEPLOYMENT_DISABLED" from Vercel (checked 11:10 PT). Google Analytics has had no visitor since Dec 19, so nothing earns. Vercel's usage page shows the free plan's 30-day load at 936K requests; about half our recorded visits last week were bots from Singapore and China, which is what spent it. Two ways back, both yours: **(a)** Vercel → team shop-card-hub-s-projects → **Upgrade to Pro ($20/mo)** — back in minutes; or **(b)** paste the Cloudflare Worker secrets (order in `claude/handoffs/cloudflare-step1-2026-12-10.md`) and open one chat with the Chief to point the domain at the Cloudflare copy, which already serves every page. Our own rule says no spending below $300/mo of eBay income, so (a) needs your word. Tell the Chief which you did.
+2. **eBay Partner Network export by custom ID.** Still nothing newer than Nov 17 in `Card Hub/epn/` (36 days).
+3. **GitHub access for the scheduled tasks.** Refused a 20th time today. This week's one fix (Pitch Black chase table on the Dec 21 prices) goes out with the Ship Desk Thursday morning.
+- Still open, unchanged: `Card Hub/NEW-KEYS-cloudflare-2026-12-10.txt` still there · YouTube A-04 · GA4 custom dimensions · the X "go" waits until the site is back.
+- Done since Dec 21, nothing for you: the Dec 21 fixes shipped Dec 22; "My Portfolio" is now the one name in the nav, rail and pages.
 
 ## 2026-12-21 — desk (Mon slot, ran ~21:06 PT, checked live). One thing first
 
