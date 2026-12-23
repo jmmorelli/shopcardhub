@@ -13,7 +13,7 @@
   function renderPortfolios(store, cfg) {
     var VS = (typeof self !== 'undefined' && self.SCH_VSCHEMA) || null;
     if (VS) return VS.railRows(store, { vaultHref: (cfg && cfg.vaultHref) || '/watchlist' });
-    return '<a class="rl pf-empty" href="' + esc((cfg && cfg.vaultHref) || '/watchlist') + '"><span class="ico">&rarr;</span><span class="lbl">' + esc((cfg && cfg.empty) || 'Start in the Vault →') + '</span></a>';
+    return '<a class="rl pf-empty" href="' + esc((cfg && cfg.vaultHref) || '/watchlist') + '"><span class="ico">&rarr;</span><span class="lbl">' + esc((cfg && cfg.empty) || 'Look up a card ›') + '</span></a>';
   }
   function hydrate() {
     var pf = document.querySelector('[data-rail="portfolios"]');

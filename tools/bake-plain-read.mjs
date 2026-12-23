@@ -159,6 +159,9 @@ function bake(html) {
     const priceLine = `<b>PRICE</b> — ungraded price built from recent sales, read ${MON[+mo - 1]} ${+dd}. ·`;
     html = html.replace(/<b>PRICE<\/b> — (?:sold comps only, dated per row; never asks, never blended, never estimated|ungraded price built from recent sales, read [A-Z][a-z]{2} \d{1,2})\. ·/, () => priceLine);
   }
+  // 6 · Q-201 part 3 (Build Loop, Dec 23 2026; Mo Dec 15 "Portfolio", R49 i): the legend's ★ line names the portfolio and its
+  //     tabs (Watching / Owned), not the old "Vault" (Hunting / I Own It). Visible text only; no key, id or event changes.
+  html = html.replace(/<b>★<\/b> — Track in your Vault \(free, no account\): Hunting or I Own It\. ·/, () => "<b>★</b> — Track in your portfolio (free, no account): Watching or Owned. ·");
   return { tk, html };
 }
 

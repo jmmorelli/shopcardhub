@@ -208,7 +208,7 @@
         '<th style="text-align:right"><button type="button" data-s="v" aria-sort="none" title="Latest recent-sales mark for the grade you picked — a median of dated sales, not one sale">Value<span class="ar">↕</span></button></th>' +
         '<th style="text-align:center"><span>Have</span></th><th style="text-align:center"><span>Want</span></th><th style="text-align:center"><span>Qty</span></th><th><span>Grade</span></th><th style="text-align:right"><span>Open</span></th>' +
       '</tr></thead><tbody></tbody></table></div>' +
-      '<div class="clw-foot"><span data-clw="foot"></span><span>Have = you own it (goes to your Vault as My cards). Want = still hunting (Vault: Hunting). Value = latest recent-sales mark for that grade; the bar above is a range, never a total.</span></div>';
+      '<div class="clw-foot"><span data-clw="foot"></span><span>Have = you own it (goes to your portfolio as Owned). Want = still hunting (portfolio: Watching). Value = latest recent-sales mark for that grade; the bar above is a range, never a total.</span></div>';
 
     var tbody = host.querySelector('tbody'), input = host.querySelector('input[type=search]');
     var snackEl = null, snackT = null;
@@ -304,7 +304,7 @@
         var want = t.getAttribute('data-t'), cur = rowState(rw);
         if (!t.checked) setStatus(rw, null); else setStatus(rw, want);
         var s = rowState(rw);
-        if (s && s.s === 'h' && cur && cur.s !== 'h') snack('★ In your Vault as My cards'); else if (s && s.s === 'w' && (!cur || cur.s !== 'w')) snack('Added to your Hunting list');
+        if (s && s.s === 'h' && cur && cur.s !== 'h') snack('★ In your portfolio as Owned'); else if (s && s.s === 'w' && (!cur || cur.s !== 'w')) snack('Added to your Watching list');
         draw();
       } else if (t.matches('select')) {
         var cur2 = rowState(rw);
@@ -338,7 +338,7 @@
       if (b.getAttribute('data-a') === 'import') { var fi = host.querySelector('.clw-act input[type=file]'); fi.value = ''; fi.click(); return; }
       if (b.getAttribute('data-a') === 'clear') {
         var n = Object.keys(st.rows).length; if (!n) { snack('Nothing to clear'); return; }
-        if (!confirm('Clear all ' + n + ' ticked cards on this checklist? They leave your Vault too.')) return;
+        if (!confirm('Clear all ' + n + ' ticked cards on this checklist? They leave your portfolio too.')) return;
         rows.forEach(function (rw) { if (rowState(rw)) setStatus(rw, null); });
         ga('checklist_clear', { set: slug }); draw(); snack('Checklist cleared'); return;
       }
