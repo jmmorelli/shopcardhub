@@ -13,7 +13,7 @@
 // row's #NNN/084), the banner's index level and #116 / #120 cells, the #116 "single" tile, the weekly-marks level line, and
 // the page's PB26 mark date wherever it is printed inside a region. Sealed asks, prose and links are left alone.
 // Guards (throws, writes nothing): a chase row held or missing in the basket; a chase row not on the newest mark date; the
-// table's printed rank order no longer descending; #116 not the set's top card or #120 not below it (the prose says both).
+// (the chase table is re-ordered by mark, Dec 23 — see below); #116 not the set's top card or #120 not below it (the prose says both).
 //
 // Usage: node tools/build-pb-guide-marks.mjs [--check]   (idempotent; re-run after each PB26 mark)
 import fs from "node:fs";
@@ -92,8 +92,33 @@ html = html.replace(regionRe, (whole, body) => {
   if (oldShort) b = b.replace(new RegExp(`\\b${oldShort}\\b(?!\\d)`, "g"), short(D));
   return S + b + E;
 });
-for (let i = 1; i < ranks.length; i++) if (ranks[i][1] > ranks[i - 1][1]) throw new Error(`rank order broken: #${ranks[i][2]} now above #${ranks[i - 1][2]}`);
 if (!rows) throw new Error("no chase-table row found inside PBMARK");
+
+// Rank order follows the dated mark (CoS weekly, Dec 23 2026 · pipeline price-exceptions-2026-12-21 (1), desk ruling Dec 21:
+// "ordering a ranked list by the dated mark is a generator rule, not a hand judgment"). The chase table's rows are re-ordered
+// by their PB26 sold mark, highest first, and the printed ranks renumbered 1..n; the "top" badge stays on ranks 1–2. Ties keep
+// their printed order. The #116-first / #120-below-#116 guards above still hold the prose. Only whole rows move; no row's
+// content changes here.
+html = html.replace(/(<tbody>)([\s\S]*?)(<\/tbody>)/g, (whole, a, body, z) => {
+  const trs = body.match(/<tr>[\s\S]*?<\/tr>/g) || [];
+  const chase = trs.filter((tr) => /#\d{3}\/084/.test(tr) && /roi-price/.test(tr) && /roi-rank/.test(tr));
+  if (chase.length < 2 || chase.length !== trs.length) return whole;
+  const price = (tr) => +((tr.match(/data-price="([\d.]+)"/) || [])[1] || 0);
+  const sorted = chase.map((tr, i) => [tr, i]).sort((x, y) => price(y[0]) - price(x[0]) || x[1] - y[1]).map((x) => x[0]);
+  if (sorted.every((tr, i) => tr === chase[i]) && chase.every((tr, i) => +((tr.match(/roi-rank[^>]*>(\d+)</) || [])[1]) === i + 1)) return whole;
+  let out = body, k = 0;
+  const renum = sorted.map((tr, i) => tr.replace(/<div class="roi-rank(?: top)?">\d+<\/div>/, `<div class="roi-rank${i < 2 ? " top" : ""}">${i + 1}</div>`));
+  out = body.replace(/<tr>[\s\S]*?<\/tr>/g, () => renum[k++]);
+  return a + out + z;
+});
+{
+  const rk = [...html.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => m[0]).filter((tr) => /#\d{3}\/084/.test(tr) && /roi-price/.test(tr))
+    .map((tr) => [+((tr.match(/roi-rank[^>]*>(\d+)</) || [])[1] || 0), +((tr.match(/data-price="([\d.]+)"/) || [])[1] || 0), (tr.match(/#(\d{3})\/084/) || [])[1]]);
+  for (let i = 1; i < rk.length; i++) if (rk[i][1] > rk[i - 1][1] || rk[i][0] !== rk[i - 1][0] + 1) throw new Error(`rank order broken after re-order: #${rk[i][2]}`);
+}
+// The footer note's source date (the disclosure moved into the generated footer, R47, outside PBMARK, and kept Nov 30):
+// only the date inside "PB26 index sold marks (PriceCharting, <date>)" is rewritten, to the newest PB26 mark date.
+html = html.replace(/(PB26 index sold marks \(PriceCharting, )[A-Z][a-z]{2} \d{1,2}, \d{4}(\))/g, (x, a, z) => a + long(D) + z);
 
 const changed = html !== before;
 if (CHECK) { if (changed) { console.error("pb-guide-marks: page out of date"); process.exit(1); } console.log("pb-guide-marks: up to date"); }
