@@ -186,6 +186,11 @@ export const VERIFIER_HOLDS = [
   // the Dec 7 read and printed from the Dec 14 read. Verifier needs_validation: the basket carries a German PSA 9 ($549.54 Nov 8)
   // next to English PSA 9s of $3,260 (Dec 6) and $5,699 (Oct 9); without it two sales remain (median $4,479.50). Held to the next read.
   { tk: "bs1e", key: "3", grade: "psa9", read: "2026-12-13", why: "v-verifier", note: "Price Truth Dec 21 2026: verifier needs_validation; German PSA 9 $549.54 in a 3-sale basket (English $3,260 / $5,699)" },
+  // Price Truth Dec 24 2026 (verifier confirmed): AQ03 Nidoking H18 PSA 10 $11,999.99 on 3 sales/90d (last on file Sep 24) vs
+  // PriceCharting PSA 10 $5,535.61, Jul-Sep sales $3,050-$8,999; NR1E Celebi #3 PSA 9 $2,500 (last on file Oct 15) misses the
+  // Dec 13 PSA 9 sales of $1,053.53 and $1,082.50 (PriceCharting Grade 9 $919.97). Both hold to the next read.
+  { tk: "aq03", key: "H18", grade: "psa10", read: "2026-12-13", why: "v-verifier", note: "Price Truth Dec 24 2026: verifier confirmed; PC PSA 10 $5,535.61 vs $11,999.99 median" },
+  { tk: "nr1e", key: "3", grade: "psa9", read: "2026-12-13", why: "v-verifier", note: "Price Truth Dec 24 2026: verifier confirmed; Dec 13 PSA 9 sales $1,053.53/$1,082.50 vs $2,500 median" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];
