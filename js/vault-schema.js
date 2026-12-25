@@ -89,6 +89,8 @@
   }
   /* rail rows for every portfolio — pure HTML. opts: { hrefFor(id) → href | null (null = in-page button), newHref, vaultHref, active }
      Never writes the store. */
+  /* Site Sweep Dec 25 2026: the rail shows the Q-201 names (Mo, Dec 15): the default list reads "Owned" unless renamed, and the
+     status-'watch' row reads "Watching", matching the generated rail (data/rail.json). Display only: no stored name, id or key changes. */
   function railRows(state, opts) {
     opts = opts || {};
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -102,11 +104,11 @@
       var pill = !s.n ? '—' : s.chgp != null ? pct(s.chgp) : (s.priced ? money(s.val) : String(s.n));
       var cls = !s.n || s.chgp == null ? '' : s.chgp > 0.05 ? ' up' : s.chgp < -0.05 ? ' dn' : ' flat';
       var href = opts.hrefFor ? opts.hrefFor(l.id) : (opts.vaultHref || '/watchlist') + '#pf=' + encodeURIComponent(l.id);
-      html += '<a class="rl pf' + (opts.active === l.id ? ' on' : '') + '" href="' + esc(href) + '" data-pf="' + esc(l.id) + '" title="' + esc(l.name) + ' · ' + s.n + ' card' + (s.n === 1 ? '' : 's') + (s.priced ? ' · ' + money(s.val) : '') + '"><span class="ico">◆</span><span class="lbl">' + esc(l.name) + '</span><span class="pill' + cls + '">' + esc(pill) + '</span></a>';
+      html += '<a class="rl pf' + (opts.active === l.id ? ' on' : '') + '" href="' + esc(href) + '" data-pf="' + esc(l.id) + '" title="' + esc(l.name) + ' · ' + s.n + ' card' + (s.n === 1 ? '' : 's') + (s.priced ? ' · ' + money(s.val) : '') + '"><span class="ico">◆</span><span class="lbl">' + esc(l.id === DEFAULT_ID && l.name === DEFAULT_NAME ? 'Owned' : l.name) + '</span><span class="pill' + cls + '">' + esc(pill) + '</span></a>';
     });
     var hunt = ok ? state.cards.filter(function (c) { return c && c.status === 'watch'; }).length : 0;
     var hhref = opts.hrefFor ? opts.hrefFor('hunting') : (opts.vaultHref || '/watchlist') + '#pf=hunting';
-    html += '<a class="rl pf' + (opts.active === 'hunting' ? ' on' : '') + '" href="' + esc(hhref) + '" data-pf="hunting"><span class="ico">◇</span><span class="lbl">Hunting</span><span class="pill' + (hunt ? ' on' : '') + '">' + (hunt ? hunt + ' target' + (hunt === 1 ? '' : 's') : '—') + '</span></a>';
+    html += '<a class="rl pf' + (opts.active === 'hunting' ? ' on' : '') + '" href="' + esc(hhref) + '" data-pf="hunting"><span class="ico">◇</span><span class="lbl">Watching</span><span class="pill' + (hunt ? ' on' : '') + '">' + (hunt ? hunt + ' target' + (hunt === 1 ? '' : 's') : '—') + '</span></a>';
     html += opts.newHref === null
       ? '<button type="button" class="rl pf-new" data-pf-new="1"><span class="ico">+</span><span class="lbl">New portfolio</span></button>'
       : '<a class="rl pf-new" href="' + esc(opts.newHref || (opts.vaultHref || '/watchlist') + '#pf=new') + '"><span class="ico">+</span><span class="lbl">New portfolio</span></a>';

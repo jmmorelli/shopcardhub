@@ -8084,6 +8084,16 @@
           "gates": "GATE PASS · prices 0/61 · site 0/3 · terminal 0/2 · base 61/3/2 · feed terminal (price-data) FAIL 0 / WARN 2 · price-truth sweep RED 1 / AMBER 29 / GREEN 153 — the RED is on origin/main 6bc4549 before this patch (GSTAR Team Magma's Groudon EX #15 PSA 9 $896.59 released from a c-last hold by the Dec 25 classic marks); this patch changes no price file",
           "liveVerified": "n/a (docs only; vercel ignoreCommand)",
           "note": "cloud push; Coverage Builder run 8 patch (f7ac70c3…) skipped by pending.md's own instruction"
+        },
+        {
+          "date": "2026-12-25",
+          "commits": [
+            "this commit (Task-key: site-sweep, 2026-12-25)"
+          ],
+          "by": "Site Sweep (scheduled, cloud, R48 a; Authority: Mo 2026-09-27)",
+          "gates": "GATE PASS · prices 0/61 · site 0/3 · terminal 0/2 · base 61/3/2 · audit-terminal --feed <price-data worktree>/data FAIL 0 / WARN 2 (feed day Dec 19 while www is 402; standing roman-anthony-sapphire)",
+          "liveVerified": "pending at commit time; checked on shopcardhub.shopcardhub.workers.dev (R49 j, www 402); see Project claude/cos/site-sweep-2026-12-25.md",
+          "note": "Rail portfolio names finish Q-201 (Mo, Dec 15): js/vault-schema.js railRows re-rendered the generated 'Owned · Watching' rail back to 'My cards · Hunting' on /, /indices, /watchlist, /bowman-bangers, /home-v2 after load; it now shows 'Owned' for the default list (unless the visitor renamed it) and 'Watching' (display only; no stored name, id or key changed; ?v=3 → ?v=4 on the 5 pages; qa test updated, 193/0). data/rail.json foot 'your watchlist stays on your device' → 'your portfolio stays on your device', tools/build-rail.mjs re-run (5 pages). No figure, link or CSS changed."
         }
       ]
     },

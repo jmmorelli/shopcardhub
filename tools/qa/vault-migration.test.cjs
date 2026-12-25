@@ -77,7 +77,7 @@ for (const [name, fx] of Object.entries(fixtures)) {
     const sm = V.summary(V.ownIn(state, "all"));
     ok(sm.n === 4 && Math.abs(sm.val - (165 * 2 + 187 + 1358.59 + 70 * 3)) < 1e-6, "summary value = Σ last × qty");
     ok(sm.chgp != null, "5D change computes from the 5th-previous point (or the first)");
-    ok(/data-pf="default"/.test(V.railRows(state, {})) && /Hunting/.test(V.railRows(state, {})), "railRows renders lists + Hunting");
+    ok(/data-pf="default"/.test(V.railRows(state, {})) && /Watching/.test(V.railRows(state, {})), "railRows renders lists + Watching");
   }
 }
 console.log(`\n${checks} checks · ${fails} failed`);
