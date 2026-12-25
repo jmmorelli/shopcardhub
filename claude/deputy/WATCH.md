@@ -6,6 +6,21 @@ Standing check that the agent loop is doing work, not just reporting "succeeded"
 
 ---
 
+## 2026-12-25 21:26Z — Fri watch (unattended) — SITE DOWN, day 6
+
+- **Site:** `/`, both sitemaps, the index feed and `/api/room` all answer **HTTP 402, `x-vercel-error: DEPLOYMENT_DISABLED`** (checked 21:26Z). Second watch running with the site down. Mo pushed once by this watch.
+- **Actions:** **auctions red, 10 of its last 10** (latest 19:22Z) and **price-snapshot red, 4 of 4** (latest 15:42Z); both hit the 402. ga4-snapshot, class-ladder, classic-marks, price-audit, indexnow green; site-gates latest green (5 non-success in 21).
+- **Tasks:** 19 Card Hub tasks enabled; all fired on their last slot, none failed. **Dungeon keeper is no longer in the enabled list** (it was on Dec 22), so its Fri 11:00 slot did not run; not established whether disabled or deleted.
+- **Repo:** gate on `f2880d1`: PASS · prices 0/61 · site 0/3 · terminal 0/2 (prices WARN base 58 → 61 since Dec 22). `tools/qa` 5/5. Sitemaps 126 + 685.
+- **Main since Dec 22 21:26Z:** Build Loop 11 (Q-218–Q-226, Q-201 parts 2–4: "My Portfolio" is the one name) · Ship Desk/desk carries 5 · price-engine bot 4 · CoS weekly 2 · Site Sweep 1 · CoS desk 1. All of it is live on the workers.dev test copy only; www re-checks are owed.
+- **Build Loop:** Dec 25 12:47Z run: queue empty, nothing shipped (about $1.27). 0 ready rows. Blocked: Q-205 (Price Truth) · Q-189, Q-190 (attended) · Q-089 (watchlist keys) · Q-204 (Mo: MailerLite "portfolio" group) · Q-199 (Mo: GA4 `customid` dimension).
+- **Intake:** control room unreachable again; Mo's answers there unread since Dec 19. Push refusals for the Mac lanes: 21st (Dec 24).
+- **Findings:**
+  1. *Day 6 with nothing public.* GA4 has no visitor since Dec 19. Per the weekly, the free plan's 30-day load was 936K requests, about half of recorded visits bots from SG/CN.
+  2. *Hard date Sun Jan 3.* With no ladder read, every graded cell from the Dec 13 read goes on hold (Price Truth run 43, O-231). The price pipeline cannot read until www answers or the workflows point at the test copy; that is a workflow edit and waits for an attended sitting.
+  3. *Coverage Builder run 8 is held at the gate* (O-228): the sweep is red on three Dec 24 graded prices Price Truth put on hold.
+- **Mo's list:** unchanged in kind: site down first, then the EPN export (37 days), then GitHub access. Q-204 adds a MailerLite group to create.
+
 ## 2026-12-22 21:26Z — Tue watch (unattended) — SITE DOWN, day 3
 
 - **Site:** `/`, both sitemaps, the index feed and the apex all answer **HTTP 402, `x-vercel-error: DEPLOYMENT_DISABLED`** (checked 21:26Z). Down since about Dec 20 (O-221). Mo pushed once by this watch.
