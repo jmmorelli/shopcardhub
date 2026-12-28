@@ -84,7 +84,11 @@ export function answerSentence(t) {
   const base = t.baseDate ? ` (${fmtMonth(t.baseDate)} = 100)` : "";
   const lv = typeof m.level === "number" ? m.level.toFixed(2) : m.level;
   const src = /PriceCharting/i.test(t.basisLabel || "") ? "eBay sold prices read on PriceCharting" : "dated sold prices";
-  const cost = typeof m.basketValue === "number" ? `, and one raw copy of each of the ${c.inLevel} cards ${c.off ? "in the level" : "it prices"} cost about ${usd(m.basketValue)} at ${src}${offNote(c)}` : `, across ${n} cards at ${src}`;
+  // P114 (Price Truth Dec 28 2026, CoS desk yes Dec 24): a mark that carries cards forward ("1 carried") still counts them in
+  // basketValue, so the sentence names the whole basket and the split (TR00 Dec 24: 83 cards, 82 priced, 1 carried). Display only.
+  const carried = !c.off && /(\d+) carried/.test(m.note || "") ? Number(/(\d+) carried/.exec(m.note)[1]) : 0;
+  const what = carried ? `the ${c.inLevel + carried} cards (${c.inLevel} priced this mark, ${carried} carried)` : `the ${c.inLevel} cards ${c.off ? "in the level" : "it prices"}`;
+  const cost = typeof m.basketValue === "number" ? `, and one raw copy of each of ${what} cost about ${usd(m.basketValue)} at ${src}${offNote(c)}` : `, across ${n} cards at ${src}`;
   return `On ${fmtDate(m.date)} the ${set} index (${t.ticker}) stood at ${lv}${base}${cost}. It is re-marked every Monday and Thursday.`;
 }
 export function applyIndexAnswer(html, t) {

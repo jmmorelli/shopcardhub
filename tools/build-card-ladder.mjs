@@ -66,6 +66,9 @@ const numRe = (num) => {
   return new RegExp(`\\b${n.replace(/[^a-z0-9]/gi, "")}\\b`, "i");
 };
 // WOTC tickers: the 2021 Celebrations Classic Collection and other modern reprints carry the old name and number
+// a graded sealed pack or box is not the card (Price Truth Dec 28 2026: GSTAR Umbreon Gold Star #17 PSA 9 basket carried a
+// "PSA 9" sealed POP Series 5 booster pack at $2,701). "pack fresh" is a card listing and stays.
+const SEALED_ROW = /\bbooster\b|\bsealed\b|\bblister\b|\bpack\b(?!\s*-?\s*fresh)/i;
 const WOTC_REPRINT = /classic\s*coll|class\.?\s*coll|celebrations?\b|\bceleb\b|25th|\b20[12]\d\b/i;
 export function numOk(t, opts) {
   if (!opts) return true;
@@ -80,7 +83,7 @@ export function ladderFromHtml(html, wotc, opts = null) {
   for (const [k, g] of Object.entries(GRADES)) {
     const t = tabs.find((x) => x.label.toLowerCase() === g.tab.toLowerCase());
     if (!t) { out[k] = null; continue; }
-    const rows = soldRows(html, t.cls).filter((r) => g.title(r.title) && !/\blot\b|proxy|custom|reprint/i.test(r.title) && edOk(r.title, wotc) && !(wotc && WOTC_REPRINT.test(r.title)) && numOk(r.title, opts) && !(opts && opts.xt && opts.xt.test(r.title)));
+    const rows = soldRows(html, t.cls).filter((r) => g.title(r.title) && !/\blot\b|proxy|custom|reprint/i.test(r.title) && !SEALED_ROW.test(r.title) && edOk(r.title, wotc) && !(wotc && WOTC_REPRINT.test(r.title)) && numOk(r.title, opts) && !(opts && opts.xt && opts.xt.test(r.title)));
     const r30 = rows.filter((r) => days(r.date) <= 30), r90 = rows.filter((r) => days(r.date) <= 90), r365 = rows.filter((r) => days(r.date) <= 365);
     const last = rows.slice().sort((a, b) => b.date.localeCompare(a.date))[0] || null;
     let m = null, basis = null, n = 0;

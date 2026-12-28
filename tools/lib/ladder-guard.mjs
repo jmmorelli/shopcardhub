@@ -28,7 +28,11 @@
 //           exempt, never to hold, because Grade 9 mixes graders) — then the lone last sale is the outlier, not the median
 //           (AH26 #226: 29-sale median $187.50, PriceCharting $190, last sale $51; BS1E #4 PSA 9 $44,056 vs Grade 9 $33,573,
 //           last "PSA 9" $6,850).
-export const GUARD = { v: 1, x15: 15, x15MinN: 3, x15PcBand: [0.5, 2], pcLo: 0.4, pcHi: 2.5, pcMaxAgeDays: 62, lastHi: 3, lastLo: 0.33, lastPcBand: [0.67, 1.5] };
+//   c-last (90d variant; Price Truth Dec 28 2026, CoS desk yes Dec 17 after one dry run) a 90-day median whose most recent
+//           title-verified sale is under 0.4x it AND falls inside the last 30 days of the read: the median is an old spike the
+//           market has left (TRK Arceus Gengar LV.X PSA 9 $9,500 on an October spike, last sale $3,550 Dec 11 = 0.37x, just inside
+//           c-last's 0.33). Same PriceCharting exemption as c-last. Hold only; no figure changes.
+export const GUARD = { v: 1, x15: 15, x15MinN: 3, x15PcBand: [0.5, 2], pcLo: 0.4, pcHi: 2.5, pcMaxAgeDays: 62, lastHi: 3, lastLo: 0.33, lastPcBand: [0.67, 1.5], last90Lo: 0.4, last90Days: 30 };
 const GR = ["psa9", "psa10", "tag10"];
 const fig = (x) => (x ? (x.m != null ? x.m : x.m365 != null ? x.m365 : null) : null);
 
@@ -79,7 +83,11 @@ export function guardCard(c, raw, pc) {
     const v = fig(x); if (v == null || !x.last || !Number.isFinite(x.last.p)) continue;
     const ref = !pc ? null : k === "psa10" ? pc.v : k === "psa9" ? pc.g9 : null;
     if (ref && inBand(v / ref, GUARD.lastPcBand)) continue;
-    if (x.last.p > GUARD.lastHi * v || x.last.p < GUARD.lastLo * v) out[k] = "c-last";
+    if (x.last.p > GUARD.lastHi * v || x.last.p < GUARD.lastLo * v) { out[k] = "c-last"; continue; }
+    // (c', 90d variant) a recent sale under 0.4x a 90-day median
+    const asOf = c.asOf, ld = x.last.d;
+    if (x.basis === "90d" && x.m != null && asOf && ld && (Date.parse(asOf) - Date.parse(ld)) / 864e5 <= GUARD.last90Days &&
+      x.last.p < GUARD.last90Lo * x.m) out[k] = "c-last";
   }
   return out;
 }
@@ -191,6 +199,14 @@ export const VERIFIER_HOLDS = [
   // Dec 13 PSA 9 sales of $1,053.53 and $1,082.50 (PriceCharting Grade 9 $919.97). Both hold to the next read.
   { tk: "aq03", key: "H18", grade: "psa10", read: "2026-12-13", why: "v-verifier", note: "Price Truth Dec 24 2026: verifier confirmed; PC PSA 10 $5,535.61 vs $11,999.99 median" },
   { tk: "nr1e", key: "3", grade: "psa9", read: "2026-12-13", why: "v-verifier", note: "Price Truth Dec 24 2026: verifier confirmed; Dec 13 PSA 9 sales $1,053.53/$1,082.50 vs $2,500 median" },
+  // Price Truth Dec 28 2026 (sweep [3b], verifier confirmed). The Dec 24 GSTAR board read released two PSA 9 cells:
+  //  - POP Series 5 Umbreon Gold Star #17 PSA 9 $33,850.50 (n4/90d, "last" $2,701 Dec 18): the basket carries a sealed PSA 9
+  //    booster pack ($2,701) and a Celebrations Classic Collection reprint ($129.14 Nov 22); the real PSA 9 sales were $65,000
+  //    Dec 4 and $76,100 Oct 5. The pack row is now dropped by the ladder's title filter (build-card-ladder.mjs); the reprint is open.
+  //  - Double Crisis Team Magma's Groudon EX #15 PSA 9 $896.59 (n3/30d, last $791.86 Dec 20): English PSA 9 sales Feb-Nov 2026 ran
+  //    $2,275-$9,875; the ~$1,000 rows carry Portuguese titles (a language leak). Held to the next board read.
+  { tk: "gstar", key: "popseries5-17", grade: "psa9", read: "2026-12-24", why: "v-verifier", note: "Price Truth Dec 28 2026: verifier confirmed; sealed pack + Celebrations reprint in a 4-sale basket, real PSA 9 $65,000 Dec 4" },
+  { tk: "gstar", key: "doublecrisis-15", grade: "psa9", read: "2026-12-24", why: "v-verifier", note: "Price Truth Dec 28 2026: verifier confirmed; English PSA 9 $2,275-$9,875 Feb-Nov vs $896.59 (Portuguese rows)" },
 ];
 export function verifierHoldTicker(tk, cards, fileDay) {
   const held = [];
