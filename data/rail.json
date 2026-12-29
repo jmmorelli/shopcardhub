@@ -1,32 +1,68 @@
 {
   "_comment": "TERMINAL RAIL (Terminal step 2, Sep 11 2026). Source of truth for the left rail on / — sections, order, labels. Guides groups are pulled from data/nav.json categories by label (guideCategories). Rendered by tools/build-rail.mjs into <!-- RAIL:START --> … <!-- RAIL:END -->. Every href must be a site path that exists in nav.json (or / /watchlist /indices /auctions); hash fragments allowed. Portfolios rows render client-side from the Vault mirror (read-only); screens switch the Screens panel via /#screen=<id>.",
   "nav": [
-    { "id": "home", "href": "/", "label": "Home", "ico": "α" },
-    { "id": "board", "href": "/bowman-bangers", "label": "Bowman Bangers board", "ico": "▤", "pill": "board" },
-    { "id": "indices", "href": "/indices", "label": "Set indices", "ico": "≋", "pill": "indices" },
-    { "id": "auctions", "href": "/auctions", "label": "Auction Desk", "ico": "⚒" },
-    { "id": "deals", "href": "/deals", "label": "Deals · below the mark", "ico": "▼" },
-    { "id": "record", "href": "/track-record", "label": "Track record", "ico": "✓", "pill": "record" },
-    { "id": "tape", "href": "/#tape", "label": "The Tuesday Tape", "ico": "✉", "pill": "Tue" }
+    {
+      "id": "home",
+      "href": "/",
+      "label": "Home",
+      "ico": "α"
+    },
+    {
+      "id": "indices",
+      "href": "/indices",
+      "label": "All sets",
+      "ico": "≋",
+      "pill": "indices"
+    }
   ],
-  "guides": { "label": "Guides", "allHref": "/research", "guideCategories": ["Sports", "Pokémon", "Tools & Guides"] },
+  "guides": {
+    "label": "Guides",
+    "allHref": "/research",
+    "guideCategories": [
+      "Pokémon",
+      "Guides"
+    ]
+  },
   "portfolios": {
     "label": "My Portfolio",
     "vaultHref": "/watchlist",
     "rows": [
-      { "status": "own", "label": "Owned", "ico": "◆" },
-      { "status": "watch", "label": "Watching", "ico": "◇" }
+      {
+        "status": "own",
+        "label": "Owned",
+        "ico": "◆"
+      },
+      {
+        "status": "watch",
+        "label": "Watching",
+        "ico": "◇"
+      }
     ],
     "empty": "Look up a card ›"
   },
   "screens": {
     "label": "Saved screens",
     "rows": [
-      { "id": "board", "label": "Full board" },
-      { "id": "under100", "label": "Autos under $100" },
-      { "id": "drying", "label": "Supply drying up" },
-      { "id": "z2", "label": "Unusual swings" },
-      { "id": "fat", "label": "Extreme movers" }
+      {
+        "id": "board",
+        "label": "Full board"
+      },
+      {
+        "id": "under100",
+        "label": "Autos under $100"
+      },
+      {
+        "id": "drying",
+        "label": "Supply drying up"
+      },
+      {
+        "id": "z2",
+        "label": "Unusual swings"
+      },
+      {
+        "id": "fat",
+        "label": "Extreme movers"
+      }
     ]
   },
   "foot": "Free · no account · your portfolio stays on your device"

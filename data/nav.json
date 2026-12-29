@@ -1,5 +1,5 @@
 {
-  "_comment": "SINGLE SOURCE OF TRUTH for the site nav (desktop dropdowns + mobile accordion drawer). Edit this file, then run `node tools/build-nav.js` from the repo root to regenerate the nav region (between <!-- NAV:START --> / <!-- NAV:END -->) on every *.html page. See tools/build-nav-README.md. ITERATION 3 (Sep 29 2026, Mo: \"go\"): Indices (mega: Pokémon new · Pokémon classic · Sports, matching the home board split) / Sports (mega, guides only) / Pokémon (mega: sets · Rip's Desk best-cards (persona renamed from Gengar, Nov 2 2026) · worth-it · compare & grade — Nov 2 2026, Mo: \"don't we have more Pokémon content than this?\") / Tools & Guides (mega: trackers · research · grading & supplies) / Watchlist CTA. Iteration 2 (Jul 7): Tools + Research / Sports / Pokémon / Grading + Supplies. Panels capped at ~5 links per column (exception: Sports → Baseball carries 6 since Oct 24 2026 — the Bowman Classes ladder sits beside the Bangers board, Mo Oct 23; Baseball 6 and Pokémon → Sets & Guides 6 since Dec 5 2026, CoS desk IX-8: the three Indexing priority pages that were linked from home only); overflow routes to 'All →' hub anchors (allLink:true). Pages cut from dropdowns are listed in searchExtra so site search still finds them. Sports panel carries a COMC inventory footer link (money path).",
+  "_comment": "SINGLE SOURCE OF TRUTH for the site nav (desktop dropdowns + mobile accordion drawer). Edit this file, then run `node tools/build-nav.js` from the repo root to regenerate the nav region (between <!-- NAV:START --> / <!-- NAV:END -->) on every *.html page. See tools/build-nav-README.md. ITERATION 3 (Sep 29 2026, Mo: \"go\"): Indices (mega: Pokémon new · Pokémon classic · Sports, matching the home board split) / Sports (mega, guides only) / Pokémon (mega: sets · Rip's Desk best-cards (persona renamed from Gengar, Nov 2 2026) · worth-it · compare & grade — Nov 2 2026, Mo: \"don't we have more Pokémon content than this?\") / Tools & Guides (mega: trackers · research · grading & supplies) / Watchlist CTA. Iteration 2 (Jul 7): Tools + Research / Sports / Pokémon / Grading + Supplies. Panels capped at ~5 links per column (exception: Sports → Baseball carries 6 since Oct 24 2026 — the Bowman Classes ladder sits beside the Bangers board, Mo Oct 23; Baseball 6 and Pokémon → Sets & Guides 6 since Dec 5 2026, CoS desk IX-8: the three Indexing priority pages that were linked from home only); overflow routes to 'All →' hub anchors (allLink:true). Pages cut from dropdowns are listed in searchExtra so site search still finds them. Sports panel carries a COMC inventory footer link (money path). ITERATION 4 (Dec 29 2026, Mo: \"I approve all. Do it.\"; ruling claude/cos/RULING-2026-12-29-hobby-first.md): one product, the Pokémon set page. Sports category, the Bowman index group, Bangers, best-hobby-boxes, Auctions, Deals, Track Record and the My Portfolio / Tuesday Tape CTAs are out of the nav (pages stay live, frozen, and stay in searchExtra). Set links carry plain set names, no tickers.",
   "brand": {
     "href": "/",
     "html": "Shop<span>Card</span>Hub"
@@ -9,267 +9,111 @@
     "label": "Home"
   },
   "cta": {
-    "href": "/watchlist",
-    "label": "My Portfolio",
-    "mobileLabel": "My Portfolio →"
+    "href": "/indices",
+    "label": "Pick your set",
+    "mobileLabel": "Pick your set →"
   },
   "categories": [
     {
-      "label": "Indices",
+      "label": "Sets",
       "href": "/indices",
       "mega": true,
       "groups": [
         {
-          "label": "Pokémon — New Sets",
+          "label": "New sets",
           "links": [
             {
               "href": "/pokemon-30th-anniversary-2026",
-              "label": "TH26 — 30th Celebration",
+              "label": "30th Celebration",
               "style": "color:#f5c800;"
             },
             {
               "href": "/pitch-black-index",
-              "label": "PB26 — Pitch Black",
+              "label": "Pitch Black",
               "style": "color:#a78bfa;"
             },
             {
               "href": "/chaos-rising-index",
-              "label": "CR26 — Chaos Rising",
+              "label": "Chaos Rising",
               "style": "color:#00e0c0;"
             },
             {
               "href": "/ascended-heroes-index",
-              "label": "AH26 — Ascended Heroes",
+              "label": "Ascended Heroes",
               "style": "color:#f5c800;"
             },
             {
               "href": "/prismatic-evolutions-index",
-              "label": "PRIS25 — Prismatic Evolutions",
+              "label": "Prismatic Evolutions",
               "style": "color:#e879f9;"
             },
             {
               "href": "/destined-rivals-index",
-              "label": "DR25 — Destined Rivals",
+              "label": "Destined Rivals",
               "style": "color:#ff2e55;"
             },
             {
               "href": "/phantasmal-flames-index",
-              "label": "PF25 — Phantasmal Flames",
+              "label": "Phantasmal Flames",
               "style": "color:#00ccf5;"
             },
             {
               "href": "/scarlet-violet-151-index",
-              "label": "SV151 — Scarlet & Violet 151",
+              "label": "Scarlet & Violet 151",
               "style": "color:#ff5a3c;"
             },
             {
               "href": "/surging-sparks-index",
-              "label": "SSP24 — Surging Sparks",
+              "label": "Surging Sparks",
               "style": "color:#f7d02c;"
             },
             {
               "href": "/mega-evolution-index",
-              "label": "MEG25 — Mega Evolution",
+              "label": "Mega Evolution",
               "style": "color:#5b8cff;"
             },
             {
               "href": "/indices#pokemon",
-              "label": "All Pokémon indices →",
+              "label": "All new sets →",
               "allLink": true
             }
           ]
         },
         {
-          "label": "Pokémon — Classic Sets",
+          "label": "Classic sets",
           "links": [
             {
               "href": "/pokemon-base-set-index",
-              "label": "BS99 — Base Set"
+              "label": "Base Set"
             },
             {
               "href": "/evolving-skies-index",
-              "label": "EVS21 — Evolving Skies"
+              "label": "Evolving Skies"
             },
             {
               "href": "/skyridge-index",
-              "label": "SK03 — Skyridge"
+              "label": "Skyridge"
             },
             {
               "href": "/neo-genesis-index",
-              "label": "NG00 — Neo Genesis"
+              "label": "Neo Genesis"
             },
             {
               "href": "/team-rocket-index",
-              "label": "TR00 — Team Rocket"
+              "label": "Team Rocket"
             },
             {
               "href": "/hidden-fates-index",
-              "label": "HF19 — Hidden Fates"
+              "label": "Hidden Fates"
             },
             {
               "href": "/gold-star-index",
-              "label": "GSTAR — Gold Star & Grails",
+              "label": "Gold Star & Grails",
               "style": "color:#f5c800;"
             },
             {
               "href": "/indices#classic",
               "label": "All 15 classic sets →",
-              "allLink": true
-            }
-          ]
-        },
-        {
-          "label": "Sports — 1st Bowman Chrome Autos",
-          "links": [
-            {
-              "href": "/bowman-1st-chrome-index",
-              "label": "BOW26 — 2026 1st Bowman Chrome Autos ⭐",
-              "style": "color:#00ccf5;"
-            },
-            {
-              "href": "/bowman-2026-index",
-              "label": "BB26 — Bowman (May) 1st Autos",
-              "style": "color:#00ccf5;"
-            },
-            {
-              "href": "/bowman-chrome-2026-index",
-              "label": "BCB26 — Bowman Chrome (Sep) 1st Autos",
-              "style": "color:#00ccf5;"
-            },
-            {
-              "href": "/how-prices-work",
-              "label": "How the indices are priced"
-            },
-            {
-              "href": "/indices",
-              "label": "All set indices →",
-              "allLink": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Sports",
-      "href": "/research",
-      "mega": true,
-      "groups": [
-        {
-          "label": "⚾ Baseball",
-          "links": [
-            {
-              "href": "/bowman-bangers",
-              "label": "2026 Bowman Bangers ⭐"
-            },
-            {
-              "href": "/bowman-classes",
-              "label": "Bowman 1st Auto Classes 2010–2026"
-            },
-            {
-              "href": "/mlb-cards",
-              "label": "MLB Cards — What to Buy ⭐"
-            },
-            {
-              "href": "/bowman-chrome-baseball-2026",
-              "label": "Bowman Chrome — Sep 9 ⭐"
-            },
-            {
-              "href": "/bowman-sapphire-2026",
-              "label": "Bowman Sapphire"
-            },
-            {
-              "href": "/topps-holiday-baseball-2026",
-              "label": "Topps Holiday Baseball"
-            },
-            {
-              "href": "/research#baseball",
-              "label": "All Baseball →",
-              "allLink": true
-            }
-          ]
-        },
-        {
-          "label": "🏀 Basketball",
-          "links": [
-            {
-              "href": "/cooper-flagg-rookie-cards",
-              "label": "Cooper Flagg Rookie Cards"
-            },
-            {
-              "href": "/victor-wembanyama-rookie-cards",
-              "label": "Victor Wembanyama"
-            },
-            {
-              "href": "/topps-chrome-basketball-2026",
-              "label": "Topps Chrome Basketball"
-            },
-            {
-              "href": "/best-basketball-cards-under-50",
-              "label": "Best Cards Under $50"
-            },
-            {
-              "href": "/research#basketball",
-              "label": "All Basketball →",
-              "allLink": true
-            }
-          ]
-        },
-        {
-          "label": "🏈 Football",
-          "links": [
-            {
-              "href": "/nfl-rookie-cards-2026",
-              "label": "2026 NFL Rookie Guide"
-            },
-            {
-              "href": "/topps-cosmic-chrome-football",
-              "label": "Cosmic Chrome"
-            },
-            {
-              "href": "/best-football-cards-under-50",
-              "label": "Best Cards Under $50"
-            },
-            {
-              "href": "/topps-flagship-football",
-              "label": "Flagship Football — Aug 21"
-            },
-            {
-              "href": "/bowman-football",
-              "label": "Bowman Football — Sep 30"
-            },
-            {
-              "href": "/research#football",
-              "label": "All Football →",
-              "allLink": true
-            }
-          ]
-        },
-        {
-          "label": "⚽ Soccer",
-          "links": [
-            {
-              "href": "/world-cup-2026-soccer-cards",
-              "label": "World Cup 2026 Cards"
-            },
-            {
-              "href": "/lamine-yamal-rookie-cards",
-              "label": "Lamine Yamal"
-            },
-            {
-              "href": "/erling-haaland-rookie-cards",
-              "label": "Erling Haaland"
-            },
-            {
-              "href": "/lionel-messi-cards",
-              "label": "Lionel Messi"
-            },
-            {
-              "href": "/cristiano-ronaldo-cards",
-              "label": "Cristiano Ronaldo"
-            },
-            {
-              "href": "/research#soccer",
-              "label": "All Soccer →",
               "allLink": true
             }
           ]
@@ -397,7 +241,7 @@
             },
             {
               "href": "/indices#pokemon",
-              "label": "Pokémon set indices →",
+              "label": "All Pokémon sets →",
               "allLink": true
             }
           ]
@@ -406,35 +250,17 @@
       "mega": true
     },
     {
-      "label": "Tools & Guides",
+      "label": "Guides",
       "href": "/research",
       "mega": true,
       "groups": [
         {
-          "label": "Trackers & Tools",
+          "label": "Tools",
           "links": [
-            {
-              "href": "/bowman-bangers",
-              "label": "Bowman Bangers ⭐"
-            },
-            {
-              "href": "/best-hobby-boxes-2026",
-              "label": "Best Boxes 2026 — Sold Prices by Box"
-            },
             {
               "href": "/cards",
               "label": "Card Charts — Every Tracked Card",
               "style": "color:#00ccf5;"
-            },
-            {
-              "href": "/auctions",
-              "label": "Auction Desk — Ending Under the Mark",
-              "style": "color:#00e07a;"
-            },
-            {
-              "href": "/deals",
-              "label": "Deals — Buy It Now Below the Mark",
-              "style": "color:#00e07a;"
             },
             {
               "href": "/release-calendar",
@@ -452,10 +278,6 @@
             {
               "href": "/how-prices-work",
               "label": "How Prices Work"
-            },
-            {
-              "href": "/track-record",
-              "label": "Track Record — Calls Graded"
             }
           ]
         },
@@ -836,11 +658,106 @@
     {
       "href": "/mlb-cards",
       "label": "MLB Cards — What to Buy (17 players)"
+    },
+    {
+      "href": "/bowman-1st-chrome-index",
+      "label": "BOW26 — 2026 1st Bowman Chrome Autos"
+    },
+    {
+      "href": "/bowman-2026-index",
+      "label": "BB26 — Bowman (May) 1st Autos"
+    },
+    {
+      "href": "/bowman-chrome-2026-index",
+      "label": "BCB26 — Bowman Chrome (Sep) 1st Autos"
+    },
+    {
+      "href": "/bowman-bangers",
+      "label": "2026 Bowman Bangers"
+    },
+    {
+      "href": "/bowman-classes",
+      "label": "Bowman 1st Auto Classes 2010–2026"
+    },
+    {
+      "href": "/bowman-chrome-baseball-2026",
+      "label": "Bowman Chrome — Sep 9"
+    },
+    {
+      "href": "/bowman-sapphire-2026",
+      "label": "Bowman Sapphire"
+    },
+    {
+      "href": "/cooper-flagg-rookie-cards",
+      "label": "Cooper Flagg Rookie Cards"
+    },
+    {
+      "href": "/victor-wembanyama-rookie-cards",
+      "label": "Victor Wembanyama"
+    },
+    {
+      "href": "/topps-chrome-basketball-2026",
+      "label": "Topps Chrome Basketball"
+    },
+    {
+      "href": "/best-basketball-cards-under-50",
+      "label": "Best Cards Under $50"
+    },
+    {
+      "href": "/nfl-rookie-cards-2026",
+      "label": "2026 NFL Rookie Guide"
+    },
+    {
+      "href": "/topps-cosmic-chrome-football",
+      "label": "Cosmic Chrome"
+    },
+    {
+      "href": "/best-football-cards-under-50",
+      "label": "Best Cards Under $50"
+    },
+    {
+      "href": "/topps-flagship-football",
+      "label": "Flagship Football — Aug 21"
+    },
+    {
+      "href": "/bowman-football",
+      "label": "Bowman Football — Sep 30"
+    },
+    {
+      "href": "/world-cup-2026-soccer-cards",
+      "label": "World Cup 2026 Cards"
+    },
+    {
+      "href": "/lamine-yamal-rookie-cards",
+      "label": "Lamine Yamal"
+    },
+    {
+      "href": "/erling-haaland-rookie-cards",
+      "label": "Erling Haaland"
+    },
+    {
+      "href": "/lionel-messi-cards",
+      "label": "Lionel Messi"
+    },
+    {
+      "href": "/best-hobby-boxes-2026",
+      "label": "Best Boxes 2026 — Sold Prices by Box"
+    },
+    {
+      "href": "/auctions",
+      "label": "Auction Desk — Ending Under the Mark"
+    },
+    {
+      "href": "/deals",
+      "label": "Deals — Buy It Now Below the Mark"
+    },
+    {
+      "href": "/track-record",
+      "label": "Track Record — Calls Graded"
+    },
+    {
+      "href": "/watchlist",
+      "label": "My Portfolio"
     }
-  ],
-  "cta2": {
-    "href": "/#newsletter",
-    "label": "📬 Tuesday Tape",
-    "mobileLabel": "📬 Tuesday Tape →"
-  }
+  ]
 }
