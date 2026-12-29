@@ -6,6 +6,22 @@ Standing check that the agent loop is doing work, not just reporting "succeeded"
 
 ---
 
+## 2026-12-29 21:26Z — Tue watch (unattended) — SITE DOWN, day 10
+
+- **Site:** `/`, both sitemaps, the index feed, `/api/room`, `/api/comps` and the apex all answer **HTTP 402, `x-vercel-error: DEPLOYMENT_DISABLED`** (checked 21:26Z). Third watch running with the site down. Mo pushed once by this watch.
+- **Actions:** **auctions red, 15 of its last 15** (latest 20:51Z) and **price-snapshot red, 5 of 5** (latest 16:30Z). ga4-snapshot, class-ladder, classic-marks, price-audit green; site-gates latest green (7 non-success in 18).
+- **Tasks:** 20 Card Hub tasks enabled (Dungeon keeper is back in the list; it ran Sat Dec 26, about 21 h after its Fri slot). All fired, none failed. The Monday Mac lanes fired late in two clusters (19:40Z Dec 28, 02:07Z Dec 29): X Weekly 3 h 20 min, Monday price lane about 95 min, daily review 92 min, desk 56 min.
+- **Repo:** gate on `7f9e6da`: PASS · prices 0/67 · site 0/3 · terminal 0/2 (prices WARN base 61 → 67 since Dec 25). `tools/qa` 5/5. Sitemaps 126 + 685.
+- **Main since Dec 25 21:26Z:** Ship Desk/desk carries 5 · price-engine bot 4 · Build Loop 3 (Q-227, Q-228, Q-229) · CoS desk 2. Live on the workers.dev test copy only.
+- **Build Loop:** Dec 29 12:47Z run shipped Q-229 (GA4 snapshot keeps its history row; tools only; about $2.01). 0 ready rows. Blocked list unchanged: Q-205 · Q-189 · Q-089 · Q-190 · Q-204 (Mo: MailerLite group) · Q-199 (Mo: GA4 dimension). www re-checks owed for Q-201, Q-218–Q-223, Q-225–Q-228.
+- **Intake:** control room dark since Dec 19; its Dec 29 run says the Cloudflare test address also failed for `/api/room`. New order **O-233**: a proposal from overnight sessions (buying guides, 685 card pages out of search, 18 tasks to 3, straight to Cloudflare) that waits on five decisions from Mo. Project at 85.1% of its size cap.
+- **Mo, in this session, Dec 25:** chose Cloudflare, "just haven't had the time". See the THREAD entry of this date.
+- **Findings:**
+  1. *Day 10 with nothing public*; GA4 still ends Dec 19; push refusals for the Mac lanes at 22.
+  2. *Sun Jan 3 hold* (O-231) is five days out and nothing on file moves it.
+  3. *Prices WARN base is climbing* (54 on Dec 18 → 67): expected while no ladder read runs, but it is the gate's base that rises, so the gate will not flag it.
+- **Mo's list:** same three (site, EPN export at 41 days, GitHub access) plus O-233's five decisions.
+
 ## 2026-12-25 21:26Z — Fri watch (unattended) — SITE DOWN, day 6
 
 - **Site:** `/`, both sitemaps, the index feed and `/api/room` all answer **HTTP 402, `x-vercel-error: DEPLOYMENT_DISABLED`** (checked 21:26Z). Second watch running with the site down. Mo pushed once by this watch.
