@@ -465,6 +465,12 @@ async function main() {
   const histPath = path.join(OUT, "ga4-history.json");
   let hist = { _comment: "One row per day (the 'day' the windows end on): the summary block of that night's ga4-latest.json. Trailing-median material for the Integrity Watch.", rows: [] };
   if (fs.existsSync(histPath)) { try { hist = JSON.parse(fs.readFileSync(histPath, "utf8")); } catch { /* start over */ } }
+  // Q-229 (Build Loop, Dec 29 2026; measure 12-28 defect row): while the site was down (www 402 from Dec 20) daily28's last row
+  // stayed on Dec 19, so every nightly run re-wrote the Dec 19 history row with an empty-window snapshot and lost its values.
+  // When the data day is behind the window end and the day already has a row, keep that row. A re-pull with --end <day> still replaces it.
+  const keepRow = day < END && (hist.rows || []).some((r) => r.day === day);
+  if (keepRow) console.log(`ga4-snapshot: history row ${day} kept (data day behind window end ${END}); ga4-latest.json written`);
+  else {
   hist.rows = (hist.rows || []).filter((r) => r.day !== day);
   // O-66 lists are cut to the top 10 in history (the full top 40 lives in ga4-latest.json) so the 400-night file stays small.
   const cut = (a) => (Array.isArray(a) ? a.slice(0, 10) : a);
@@ -473,6 +479,7 @@ async function main() {
   hist.rows.sort((a, b) => a.day.localeCompare(b.day));
   hist.rows = hist.rows.slice(-400);
   fs.writeFileSync(histPath, JSON.stringify(hist, null, 1) + "\n");
+  }
   console.log(`ga4-snapshot ${day}: sessions28 ${summary.sessions28} · KE28 ${summary.keyEvents28} (blended ${summary.blendedKeyEventRate28}% · organic ${summary.organicKeyEventRate28}%) · returning28 ${summary.returningShare28}% · clicks7 ${summary.clicks7} · card clicks7 ${summary.cardPageClicks7} · buystrip7 ${summary.buystripClicks7} · KE yesterday ${summary.keyEventsYesterday}`);
 }
 
