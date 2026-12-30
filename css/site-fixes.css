@@ -983,3 +983,8 @@ html body .cdp .cdp-n2k button{min-height:44px;padding:8px 14px;border-radius:98
 /* Site Sweep 2026-12-08: on a 390 phone the three auction cells on host-less card pages (build-card-pages.mjs)
    cut their labels to "HAMMERS · …" and "MEDIAN LA…". Let the label wrap instead of truncating. */
 @media (max-width:600px){html body .cp-hammers .cp-cell .l{white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:1px;line-height:1.3}}
+
+/* 0d. Rip-sheet pages (hobby-first ruling, Dec 29 2026; Ivan cut list + Cupertino review). On a page that has a rip sheet
+   the sheet is the product, so the older blocks that repeat it are hidden, not deleted: the price lane still reads and
+   re-marks the table underneath. The one sealed link left is the local-nav pill. To undo, delete this rule. */
+html:has(#rip-sheet) :is(.crumb,.strip,.pr-tiles,.chase,.sealed,.tabs,.tbl-scroll.chase-tbl){display:none !important;}

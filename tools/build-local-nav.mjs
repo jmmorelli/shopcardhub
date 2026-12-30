@@ -85,7 +85,7 @@ function block(tk, html) {
   if (!link) return { skip: "no EPN link in a SEALED/BUYBOX/BUYSTRIP block" };
   const chart = html.includes(`id="${t}"`) ? `#${t}` : null;
   if (!chart) return { skip: `no #${t} anchor (run tools/bake-plain-read.mjs first on the chase pages)` };
-  const cards = html.includes(`id="${t}-chase"`) ? `#${t}-chase` : (html.includes('id="chase"') ? "#chase" : null);
+  const cards = html.includes('id="rip-sheet"') ? "#rip-sheet" : html.includes(`id="${t}-chase"`) ? `#${t}-chase` : (html.includes('id="chase"') ? "#chase" : null);
   const name = shortName(r.name || tk);
   const links = [`<a href="${chart}">Chart</a>`];
   if (cards) links.push(`<a href="${cards}">Cards</a>`);
