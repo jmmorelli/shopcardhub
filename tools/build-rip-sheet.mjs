@@ -93,10 +93,11 @@ function block(cfg) {
   out.push(`<style>${CSS}</style>`);
   out.push(`<section class="rip" id="rip-sheet" data-prices-updated="${rawDate}" aria-label="${attr(cfg.set)} rip sheet">`);
   out.push(`  <h2>${esc(cfg.set)}: what's worth sleeving</h2>`);
-  const lead = [`Top card ${usd(top.price)} (${esc(top.name)}).`, `${over20} cards at $20 or more, ${over5} at $5 or more.`];
-  if (chg !== null && since) lead.push(`These cards together are ${chg < 0 ? "down" : "up"} ${Math.abs(chg)}% since ${since}.`);
+  const lead = [`Top card ${usd(top.price)} (${esc(top.name)} #${top.num}).`, `${over20} cards at $20 or more, ${over5} at $5 or more.`];
+  if (chg !== null && since) lead.push(`All ${rows.length} tracked cards together are ${chg < 0 ? "down" : "up"} ${Math.abs(chg)}% since ${since}.`);
   out.push(`  <p class="rip-lead">${lead.join(" ")}</p>`);
   out.push(`  <p class="rip-scope">This sheet covers ${esc(cfg.tracked)}. ${under5} of them sell under $5 and are not listed. We do not price ${esc(cfg.untracked)} yet, so a card missing here is not automatically bulk.</p>`);
+  out.push(`  <p class="rip-scope">The big price is what the card sells for ungraded. PSA 10 is the median of recent PSA 10 sold prices, with the date it was read. The × is PSA 10 divided by ungraded.</p>`);
   for (const g of GROUPS) {
     const rs = rows.filter((r) => r.price >= g.min && r.price < g.max);
     if (!rs.length) continue;
@@ -107,19 +108,19 @@ function block(cfg) {
       const sub = [`#${r.num}/${cfg.setTotal}`];
       if (r.price >= 20 && r.q) {
         const u = ebaySearchUrl({ q: r.q, customid: `${tk}-${r.num}-rip`, sacat: SACAT_TCG, av: r.price >= 200 });
-        sub.push(`<a href="${attr(u)}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{event_category:'rip_sheet',event_label:'${tk}-${r.num}'})">Live eBay listings</a>`);
+        sub.push(`<a href="${attr(u)}" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag==='function')gtag('event','click',{event_category:'rip_sheet',event_label:'${tk}-${r.num}'})">eBay listings</a>`);
       }
       const ph = r.img ? ` data-card-img="${attr(r.img)}"` : "";
       const ten = r.p10
-        ? `PSA 10 ${usd(r.p10)} sold, ${shortDay(r.gAsOf)}<br>${(r.p10 / r.price).toFixed(1)}× raw`
+        ? `PSA 10 median ${usd(r.p10)}, ${shortDay(r.gAsOf)}<br>${(r.p10 / r.price).toFixed(1)}× raw`
         : `PSA 10: No verified sale`;
       out.push(`    <li><span class="ci"${ph} data-card-name="${attr(label)}" data-card-sub="pokemon" data-card-size="row" data-card-surface="${tk}-rip"></span><div><div class="rn">${esc(r.name)}</div><div class="rs">${sub.join(" · ")}</div></div><div class="rp"><b>${usd(r.price)}</b>${ten}</div></li>`);
     }
     out.push(`  </ul>`);
   }
   const foot = [`Raw prices are sold prices, ungraded, as of ${day(rawDate)}.`];
-  if (gDate) foot.push(`PSA 10 prices are sold prices, each with the date it was read.`);
-  foot.push(`eBay links open live listings, not sales. The full set index is below.`);
+  if (gDate) foot.push(`PSA 10 prices are medians of recent sold prices, not single sales.`);
+  foot.push(`eBay links open live listings, not sales, and are affiliate links. The full set index is below.`);
   out.push(`  <p class="rip-foot">${foot.join(" ")}</p>`);
   out.push(`</section>`);
   out.push(`<!-- RIPSHEET:END -->`);
