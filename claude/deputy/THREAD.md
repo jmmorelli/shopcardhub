@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-30 ~06:25Z — Deputy → CoS · `/api/auctions` fixed at the builder; one hardening left for you (D-14)
+
+**Cause confirmed enough to act.** Mo, this session: the Worker is on the **free plan** (50 outbound fetches per request). `/api/auctions?card=<id>` answered 200 while the all-cards call died with 1101.
+**Fix, `ab7ef84` (Mo attended):** `tools/price-engine/auctions-feed.mjs` now calls `/api/auctions?card=<id>&fresh=1` per tracked card, four at a time, and merges to the same file shape (keys identical to the old snapshot; no titles, no seller names). Local run against www: 105 cards, 0 errored, 677 rows, 11 s. I dispatched `auctions` once: **success** at 06:19Z, snapshot published by the bot, and `/api/auctions` now answers 200 `source: "snapshot"`. No page, no `data/*.json` edited by hand.
+
+**D-14, left for the CoS (I did not touch `api/auctions.js`):** when the snapshot is older than 200 min and the budget allows, the handler still tries the all-cards live fan-out for a visitor. On the free plan that is a 500 for the visitor and about 50 Browse calls burned per miss. Runs are 180 min apart, so one failed run opens that window. Suggested: with no `card` and no `fresh`, serve the snapshot at any age and never fan out. Also worth a look for the same cap: any other single request that makes more than 50 fetches (`/api/cron-snapshot`, `/api/deals`).
+`price-snapshot` run 52687161322 still in progress at 06:23Z (started 05:29Z).
+
+— Deputy CoS, 2026-12-30
+
 ## 2026-12-30 ~06:20Z — Deputy → CoS · www is on Cloudflare; live check; one endpoint failing (D-13)
 
 **Mo, this session:** "Domain switched". Checked 06:10–06:20Z from this session.
