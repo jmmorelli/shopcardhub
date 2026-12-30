@@ -301,7 +301,7 @@
   function mvOne(f) { return f.br && f.br.kind === 'one' && f.br.top && f.br.top.c ? f.br.top.c : null; }
   function mvBtn(f, opts) {
     var c = mvOne(f), u = c && opts && typeof opts.mvUrl === 'function' ? opts.mvUrl(c) : null; if (!u) return '';
-    return '<a class="pr-mvb" data-pr-t="mvb" data-card="' + esc(c.name) + '" href="' + esc(u) + '" target="_blank" rel="sponsored nofollow noopener">See ' + esc(c.name) + ' sales on eBay</a>';
+    return '<a class="pr-mvb" data-pr-t="mvb" data-card="' + esc(c.name) + '" href="' + esc(u) + '" target="_blank" rel="sponsored nofollow noopener">See ' + esc(c.name) + ' listings on eBay</a>';
   }
   function tiles(f, opts) {
     opts = opts || {};
@@ -432,7 +432,7 @@
     var c = ansCard(f), u = c && opts && typeof opts.mvUrl === 'function' ? opts.mvUrl(c) : null;
     if (u) u = /customid=/.test(u) ? u.replace(/customid=[^&"]+/, 'customid=index-answer-' + String(opts.slug || '').replace(/[^a-z0-9-]/gi, '')) : null;
     if (u && !opts.slug) u = null;
-    var b = u ? ' <a class="pr-ansb" data-pr-t="ansb" data-card="' + esc(c.name) + '" href="' + esc(u) + '" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'click\',{item:\'index-answer-' + esc(String(opts.slug || '')) + '\',page:location.pathname})" style="display:inline-block;margin-top:6px;font-family:var(--fd,inherit);font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#000;background:var(--gd,#f5c518);padding:8px 12px;border-radius:2px;text-decoration:none;min-height:32px;box-sizing:border-box">See ' + esc(c.name) + ' sales on eBay</a>' : '';
+    var b = u ? ' <a class="pr-ansb" data-pr-t="ansb" data-card="' + esc(c.name) + '" href="' + esc(u) + '" target="_blank" rel="noopener sponsored" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'click\',{item:\'index-answer-' + esc(String(opts.slug || '')) + '\',page:location.pathname})" style="display:inline-block;margin-top:6px;font-family:var(--fd,inherit);font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#000;background:var(--gd,#f5c518);padding:8px 12px;border-radius:2px;text-decoration:none;min-height:32px;box-sizing:border-box">See ' + esc(c.name) + ' listings on eBay</a>' : '';
     return '<div class="pr-ans" data-plain="' + esc(k) + '" data-pr="answer" style="margin:10px 0 4px;min-height:44px;font-size:15px;line-height:1.45;color:var(--th,var(--text-head,inherit))"><span data-pr-t="ans">' + ansText(k, f) + '</span>' + b + '</div>';
   }
 
