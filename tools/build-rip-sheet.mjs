@@ -145,14 +145,14 @@ function block(cfg) {
       }
       const ph = r.img ? ` data-card-img="${attr(r.img)}"` : "";
       const ten = r.p10 ? `PSA 10 <b>${usd(r.p10)}</b>, ${shortDay(r.gAsOf)}` : `PSA 10: No verified sale`;
-      const mult = r.p10 ? `${(r.p10 / r.price).toFixed(1)}× ungraded` : "";
-      const third = link || mult ? `<div class="rr">${link || "<span></span>"}<span class="rg">${mult}</span></div>` : "";
+      // No PSA 10 multiple: Mo, Dec 29 2026: it reads as "grade this" next to a $5 card when grading costs more than the card.
+      const third = link ? `<div class="rr">${link}</div>` : "";
       out.push(`    <li><span class="ci"${ph} data-card-name="${attr(label)}" data-card-sub="pokemon" data-card-size="row" data-card-surface="${tk}-rip"></span><div><div class="rr"><span class="rn">${esc(r.name)}</span><span class="rp">${usd(r.price)}</span></div><div class="rr"><span class="rs">#${r.num}/${cfg.setTotal}</span><span class="rg">${ten}</span></div>${third}</div></li>`);
     }
     out.push(`  </ul>`);
   }
   const foot = [`The big price is what the card sells for ungraded, from sold prices as of ${day(rawDate)}.`];
-  if (gDate) foot.push(`PSA 10 is the median of recent PSA 10 sold prices, not a single sale, with the date it was read. The × is PSA 10 divided by ungraded.`);
+  if (gDate) foot.push(`PSA 10 is the median of recent PSA 10 sold prices, not a single sale, with the date it was read.`);
   foot.push(`eBay links open live listings, not sales, and are affiliate links. The full set index is below.`);
   out.push(`  <p class="rip-foot"><span>${foot.join(" ")}</span></p>`);
   out.push(`</section>`);
