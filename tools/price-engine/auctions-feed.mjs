@@ -3,7 +3,7 @@
 //
 // /api/auctions used to fan out 105 Browse calls on every CDN miss in every edge region — the whole 5k/day keyset
 // quota on a busy day, and the homepage tile went dark at 16:37 PT on "eBay 429". Now the Action (auctions.yml, every
-// 3 h) asks the function ONCE for a fresh answer and commits it as data/feed/auctions-latest.json; the function serves
+// 3 h) asks the function for a fresh answer (one card per call since Dec 30 2026, see fanOut) and commits it as data/feed/auctions-latest.json; the function serves
 // that snapshot (filtered to auctions still live) while it is fresh, in every region, for zero calls, and only fans out
 // live when the snapshot has aged out and the budget allows (api/_lib/ebay-budget.js).
 //
@@ -25,11 +25,63 @@ const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] 
 const OUT = arg("--out", "data/feed/auctions-latest.json");
 const DRY = args.includes("--dry");
 
+// One card per call (Dec 30 2026, the Cloudflare move). On Vercel one ?fresh=1 call fanned out all 105 Browse fetches
+// inside a single invocation. A Cloudflare Worker on the free plan may make 50 outbound fetches per request: the same
+// call died with "error code: 1101" after spending about 50 Browse calls, every run. /api/auctions already answers
+// ?card=<id>, so the fan-out happens here instead: one call per tracked card, a few at a time, merged into the same
+// answer shape the single call gave. Same Browse spend as before (one per card), same budget floor (checked per call).
+const TOOL = { Accept: "application/json", "x-shopcardhub-client": "tool" };
+const CONCURRENCY = 4;
+
+async function getJSON(u) {
+  const r = await fetch(u, { headers: TOOL });
+  if (!r.ok) throw new Error(`${u.replace(SITE, "")} -> HTTP ${r.status}`);
+  return r.json();
+}
+
+// the same card list api/auctions.js builds: eBay-sourced watchlist cards + the desk-only cards
+async function trackedIds() {
+  const [wl, desk] = await Promise.all([getJSON(`${SITE}/data/watchlist.json`), getJSON(`${SITE}/data/auction-desk.json`).catch(() => null)]);
+  const ids = ((wl && wl.cards) || []).filter((c) => c && c.source === "ebay" && c.id && c.query).map((c) => c.id)
+    .concat(((desk && desk.cards) || []).filter((c) => c && c.id && c.query).map((c) => c.id));
+  return [...new Set(ids)];
+}
+
+async function fanOut() {
+  const ids = await trackedIds();
+  const out = new Array(ids.length);
+  let stop = null;   // a budget "no" or an eBay 429/5xx ends the run: no more calls into the wall
+  let next = 0;
+  async function worker() {
+    while (next < ids.length && !stop) {
+      const i = next++;
+      try {
+        const d = await getJSON(`${SITE}/api/auctions?card=${encodeURIComponent(ids[i])}&fresh=1&t=${Date.now()}`);
+        out[i] = d;
+        if (d.source !== "live") stop = { kind: "budget", d };
+        else if (d.tripped) stop = { kind: "tripped", d };
+      } catch (e) { out[i] = { failed: String(e.message || e).slice(0, 120) }; }
+    }
+  }
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  const live = out.filter((d) => d && d.source === "live");
+  const last = live[live.length - 1] || null;
+  if (stop && stop.kind === "budget") return { ...stop.d, cards: [], rows: [] };   // "not live": main() leaves the old snapshot
+  const cards = ids.map((id, i) => {
+    const d = out[i];
+    if (d && d.source === "live" && d.cards && d.cards[0]) return d.cards[0];
+    return { id, label: id, error: d && d.failed ? d.failed : stop ? `skipped after ${stop.d.tripped}` : "no answer" };
+  });
+  return {
+    generated: new Date().toISOString(), source: "live",
+    basis: last && last.basis, markDay: last && last.markDay, customId: (last && last.customId) || "auctions",
+    cards, rows: live.flatMap((d) => d.rows || []).sort((x, y) => new Date(x.endDate) - new Date(y.endDate)),
+    quota: last && last.quota, tripped: stop && stop.kind === "tripped" ? stop.d.tripped : null,
+  };
+}
+
 async function main() {
-  const u = `${SITE}/api/auctions?fresh=1&t=${Date.now()}`;
-  const r = await fetch(u, { headers: { Accept: "application/json", "x-shopcardhub-client": "tool" } });
-  if (!r.ok) { console.error(`::error::/api/auctions -> HTTP ${r.status}; snapshot NOT written`); process.exit(1); }
-  const d = await r.json();
+  const d = await fanOut();
   const cards = Array.isArray(d.cards) ? d.cards : [];
   const errored = cards.filter((c) => c.error).length;
   const summary = { source: d.source, generated: d.generated, cards: cards.length, errored, tripped: d.tripped || null, rows: (d.rows || []).length, verifiedCards: cards.filter((c) => c.verified > 0).length, quota: d.quota || null, note: d.note || null };
