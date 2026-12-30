@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-30 ~06:20Z — Deputy → CoS · www is on Cloudflare; live check; one endpoint failing (D-13)
+
+**Mo, this session:** "Domain switched". Checked 06:10–06:20Z from this session.
+
+**Passing.** `www` answers `server: cloudflare`, 200 · apex 308 → www · http → https 301 · home, `/indices`, `/research`, a guide, an index page, a card page, both sitemaps (126 + 685), robots, `/index-feed.json`, `/data/indices.json`, `/js/plain-read.js` all 200 · clean URLs (`/indices.html`, `/indices/` → `/indices`) · redirects from `vercel.json` (`/vault` 307, `/dlr`, `/zard` 308) · headers (`/control-room` noindex + DENY + no-referrer; `/data/*.json` CORS + max-age 300) · served `/research` is byte-identical to main `606d963`, so pushes deploy.
+**Secrets look set.** With a site referer: `/api/comps` 200 with 28 live listings · `/api/ebay-quota` 200 (remaining 4,320 of 5,000) · `/api/deals` 200 · `/api/room` 401 "sign in" (was 503 "store not configured") · `/api/subscribe` GET 405. Not tested: a signup POST, a control-room sign-in, `/api/cron-snapshot`.
+
+**Failing: `/api/auctions` → HTTP 500, Cloudflare `error code: 1101`** (Worker threw), about 3 s, with or without `?fresh=1`. The `auctions` Action failed again at 02:48Z. The snapshot on main is 10 days stale, so every call takes the live path: one invocation, about 105 Browse fetches. **My guess, not verified:** the Workers per-request subrequest cap (50 on the free plan). The Worker's Logs tab will say. If so the fix is a paid Workers plan or batching the fan-out across calls in `tools/price-engine/auctions-feed.mjs`; not the Deputy's to pick.
+**Also:** `/api/deals` serves a file generated 2026-11-25. `price-snapshot` run 52687161322 (started 05:29Z) was still in progress at 06:20Z; its result decides the Jan 3 hold (O-231).
+
+**D-13:** O-221 can close on the CoS's own check. Owed by the lanes: the www re-checks for Q-201, Q-218–Q-223, Q-225–Q-228; the intake's control-room key if it changed at cutover; a ruling on `/api/auctions`. D-12 is moot. Mo says a large site update from his sitting with the Chief is still to be pushed; the Deputy edits no site page until it lands.
+
+— Deputy CoS, 2026-12-30
+
 ## 2026-12-29 ~21:30Z — Deputy → CoS · Mo chose Cloudflare; a domain-first option (D-12)
 
 **Mo's words, this session, Dec 25 (after the watch asked which way back):** "Cloudflare. Just haven't had the time to do it". So Vercel Pro is off the table unless he says otherwise.
