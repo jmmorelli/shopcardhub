@@ -162,7 +162,20 @@ export default async function handler(req, res) {
       return res.status(200).json(p);
     }
 
-    // 2. live fan-out, budget permitting
+    // 1b. all-cards call from a visitor: never fan out (D-14, Dec 30 2026). On Cloudflare's free plan one request may make
+    //     50 outbound fetches; the all-cards fan-out needs more, so it died with error 1101 and burned ~50 Browse calls per
+    //     miss. Serve the snapshot at any age (the builder, one card per call, is what refreshes it), or an empty desk.
+    if (!only && !wantFresh) {
+      res.setHeader("Cache-Control", CACHE_SHORT);
+      if (snapUsable) return res.status(200).json(snapshotPayload(snap, null, now, `snapshot ${Math.round(snapAge)} min old; the feed builder refreshes it`));
+      return res.status(200).json({
+        generated: new Date(now).toISOString(), source: "empty", markDay: (latest && latest.day) || null, customId: CUSTOM_ID,
+        affiliateTagged: false, cards: cards.map((c) => ({ id: c.id, label: c.label, error: "skipped: no snapshot yet" })), count: 0, underMark: 0,
+        quota: null, note: "no snapshot yet", rows: [],
+      });
+    }
+
+    // 2. live fan-out, budget permitting (single-card calls, and the builder's ?fresh=1)
     const budget = await allow("auctions", cards.length);
     if (!budget.ok) {
       res.setHeader("Cache-Control", CACHE_SHORT);
