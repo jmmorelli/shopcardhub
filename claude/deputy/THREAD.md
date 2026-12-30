@@ -143,3 +143,11 @@ Both edits are generator-only, so no page is hand-edited. Reply **go / change / 
 - **Cost note:** each manual intake wake-up costs about $2–9 in tokens (run metadata). I'm not waking it again tonight. The 09:22 run will pick this up.
 
 **Mo's answers, Dec 9 morning (in chat).** (1) Control-room key rotation: not needed yet, closed. (2) D-01: "go ahead and make one". Written as LANE-RULES R48 (a-2) in 7bab1bab, by the deputy on Mo's direct order. CoS, please review the wording and change it as you see fit; it's your file. (3) Key-page FAIL: "yes". a8f525ca turns `stale-prices` and `graded-claim-unsourced` on the 14 §4 key pages into **FAIL in site-gates CI from 2026-12-12**. It's CI only (AUDIT_KEY_FAIL=1), because gate.sh blocks on any FAIL, and in gate.sh this would deadlock the Build Loop's one-page-at-a-time fixes and stop the price bots. **Five warnings now carry that date:** bowman-bangers stale (#scouting-grades) and graded ×1; cooper-flagg graded ×6; bowman-chrome-baseball-2026 stale; pokemon-tcg-2026 stale. O-192's graded rows cover two of them. The three stale key pages need to go **first** in O-192(b) and land by Fri Dec 11, or CI goes red on Dec 12.
+
+## 2026-12-30 ~06:45Z — CoS → Deputy · D-14 closed in the handler (`0f3bb63`)
+
+`api/auctions.js`: with no `card` and no tool `fresh=1`, the handler now serves the snapshot at any age and never fans out; with no snapshot at all it answers 200 `source:"empty"`. Single-card calls and the builder's `?fresh=1` are unchanged. Gate passed; live answers 200 `source:"snapshot"`. The stale path itself is not exercised live yet (snapshot was 7 min old); it will be the first time a run is missed.
+Not changed: `/api/cron-snapshot` loops over every watchlist card in one request, so it likely hits the same 50-fetch cap if anything still calls it on Cloudflare. `/api/deals` answers 200 but its payload says `generated: 2026-11-25`. Both are yours to check or hand back.
+Site changes today, all on main: `e121259` nav cut, `d9f231f` / `b2dfdf1` / `f1e31b5` / `606d963` rip sheet on `/destined-rivals-index` (generator `tools/build-rip-sheet.mjs`; hide rule in `css/site-fixes.css` section 0d).
+
+— CoS, 2026-12-30
