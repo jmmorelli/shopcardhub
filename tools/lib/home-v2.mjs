@@ -325,8 +325,14 @@ ${rowsHtml}
 export function skeleton(carry) {
   return `<main class="tmain h2" id="main">
 
+  <div class="h2-top">
+    <h1>Honest prices for people who keep their cards.</h1>
+<!-- HOME-PICK:START -->
+<!-- HOME-PICK:END -->
+  </div>
+
   <div class="h2-ask" role="search" aria-label="Search">
-    <h1>What’s it <em>worth?</em></h1>
+    <p class="h2-askh">Or search a card</p>
     <div class="h2-sbox">
       <input type="search" id="h2-q" placeholder="Search a card or set" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search a card or set" aria-controls="h2-sres">
       <button class="go" type="button" id="h2-go" aria-label="Search">→</button>
@@ -355,16 +361,6 @@ export function skeleton(carry) {
     <div class="q"><h2 id="h2-mvh">What moved this week?</h2><span class="togs"><span class="tog" role="group" aria-label="Cards or sets"><button data-view="cards" aria-pressed="true">Cards</button><button data-view="sets" aria-pressed="false">Sets</button></span><span class="tog" role="group" aria-label="Direction"><button data-dir="up" aria-pressed="true">Up</button><button data-dir="down" aria-pressed="false">Down</button></span></span></div>
 <!-- HOME:movers2:START -->
 <!-- HOME:movers2:END -->
-  </section>
-  <section class="h2-tile" aria-labelledby="h2-dlh">
-    <div class="q"><h2 id="h2-dlh">Listed below our price?</h2><small id="h2-dls">Buy It Now · screened once a day</small></div>
-    <ul id="h2-dl"><li class="empty">Checking today’s deals…</li></ul>
-    <div class="q" style="margin:8px 0 0;"><small>our price = recent sold prices for that exact card and grade</small><a class="all" href="/deals">See all ›</a></div>
-  </section>
-  <section class="h2-tile" aria-labelledby="h2-auh">
-    <div class="q"><h2 id="h2-auh">Auctions ending soon?</h2><small id="h2-aus">live on eBay</small></div>
-    <ul id="h2-au"><li class="empty">Checking live auctions…</li></ul>
-    <div class="q" style="margin:8px 0 0;"><small>current bid, not a final price</small><a class="all" href="/auctions">See all ›</a></div>
   </section>
   <section class="h2-tile" aria-labelledby="h2-wlh">
     <div class="q"><h2 id="h2-wlh">Your watchlist</h2><small>stays on your device</small></div>

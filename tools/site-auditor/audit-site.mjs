@@ -477,6 +477,9 @@ for (const f of pages) {
    not commercial are named in CONVERSION_EXEMPT, so the exemption is a decision on the record
    rather than an accident. The fix is tools/build-buy-strip.mjs; the config is data/buy-strip.json. */
 const CONVERSION_EXEMPT = new Set([
+  // Dec 30 2026 (hobby-first ruling, build order 2): home-v2 is the noindex preview derived byte-for-byte from the exempt
+  // home (tools/lib/home-v2.mjs previewFromIndex); screen 1 is now the line and "Pick your set", so it gets the home's exemption.
+  "home-v2",
   // utility / app / legal — nothing to sell on them
   "about", "privacy", "affiliate-disclosure", "blog", "index", "research", "watchlist", "cards",
   "track-record", "how-prices-work", "set-index-preview", "indices",

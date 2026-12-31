@@ -159,7 +159,8 @@
     if (!nOk(r)) return 'recent sales ' + m;
     return r.markN >= 3 ? m + ' median of ' + r.markN + ' sales' : m + ' \u00b7 ' + r.markN + ' dated sale' + (r.markN === 1 ? '' : 's');
   };
-  fetch('/api/deals').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+  /* Dec 30 2026 (hobby-first ruling, cut list E): the deals and auctions tiles are off the home page; each fetch runs only if its tile is on the page */
+  if (document.getElementById('h2-dl')) fetch('/api/deals').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     var now = Date.now(), seen = {}, rows = (j.rows || []).filter(function (r) { return r && r.url && isFinite(r.total) && isFinite(r.mark) && (!r.ends || new Date(r.ends).getTime() > now) && (r.grade === 'raw' || r.grade === 'sealed' || nOk(r)); }).sort(function (a, b) { return a.disc - b.disc; }).filter(function (r) { var k = r.cardId + '|' + r.grade; if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 5);
     if (!rows.length) { document.getElementById('h2-dl').innerHTML = '<li class="empty">Nothing under our recent-sales price right now. A deal is the exception, not the shelf.</li>'; return; }
     document.getElementById('h2-dl').innerHTML = rows.map(function (r) { var href = r.cardHref || r.page;
@@ -172,7 +173,7 @@
   /* ---------- auctions ending soon: /api/auctions (the Auction Desk feed) ---------- */
   var au = document.getElementById('h2-au');
   var ends = function (iso) { var ms = new Date(iso).getTime() - Date.now(); if (!(ms > 0)) return 'ending'; var h = ms / 36e5; return h < 1 ? Math.max(1, Math.round(ms / 6e4)) + 'm' : h < 48 ? Math.round(h) + 'h' : Math.round(h / 24) + 'd'; };
-  fetch('/api/auctions').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+  if (au) fetch('/api/auctions').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     var now = Date.now(), rows = (j.rows || []).filter(function (r) { return r && r.url && r.endDate && new Date(r.endDate).getTime() > now && isFinite(r.total); }).sort(function (a, b) { return new Date(a.endDate) - new Date(b.endDate); }).slice(0, 5);
     if (!rows.length) { au.innerHTML = '<li class="empty">' + (j.source === 'empty' || j.tripped ? 'The live auction feed is resting (eBay call limit for today). ' : 'No verified auction is live right now. ') + '</li>'; return; }
     au.innerHTML = rows.map(function (r) { var nm = String(r.label || '').split(' \u2014 ')[0];
