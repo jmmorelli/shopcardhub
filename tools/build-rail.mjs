@@ -58,7 +58,12 @@ const pfRows = rail.portfolios.rows.map((r) => `      <a class="rl pf" href="${e
   `\n      <a class="rl pf-empty" href="${esc(pfCfg.vaultHref)}"><span class="ico">→</span><span class="lbl">${esc(lbl(rail.portfolios.empty))}</span></a>`;
 // Saved screens fold into a disclosure like the Guides groups (Cupertino run 19): five rows that only answer on / sit
 // closed under one row; the inline script below opens it when the page is showing a screen (/#screen=…).
-const screens = rail.screens.rows.map((s) => item(`/#screen=${s.id}`, s.label, "⌁", null, "sub sc"));
+// Dec 30 2026 (hobby-first ruling, cut list E): both sections are optional. rail.json without "screens" prints no Saved
+// screens block; portfolios.onlyWhenSaved prints the portfolio block hidden, and the inline script shows it only when
+// this browser's Vault mirror holds at least one real (non-demo) card.
+const scrRows = (rail.screens && rail.screens.rows) || [];
+const screens = scrRows.map((s) => item(`/#screen=${s.id}`, s.label, "⌁", null, "sub sc"));
+const pfHidden = !!rail.portfolios.onlyWhenSaved;
 
 const block = `<!-- RAIL:START -->
 <aside class="rail" id="rail" aria-label="Terminal rail">
@@ -70,19 +75,19 @@ ${navRows.join("\n")}
     <a class="rl rl-guides-chip" href="${esc(check(rail.guides.allHref))}"><span class="ico">✎</span><span class="lbl">${esc(rail.guides.label)}</span></a>
 ${guides.join("\n")}
   </div>
-  <div class="rl-sec">
+  <div class="rl-sec rl-pf"${pfHidden ? " hidden" : ""}>
     <h4>${esc(rail.portfolios.label)} <a href="${esc(pfCfg.vaultHref)}">Open\u00a0›</a></h4>
     <div data-rail="portfolios" data-cfg="${esc(JSON.stringify(pfCfg))}">
 ${pfRows}
     </div>
   </div>
-  <div class="rl-sec rl-screens">
+${scrRows.length ? `  <div class="rl-sec rl-screens">
     <details class="rl-grp" id="rl-screens">
-      <summary class="rl"><span class="ico">▸</span><span class="lbl">${esc(lbl(rail.screens.label))}</span><span class="pill">${rail.screens.rows.length}</span></summary>
+      <summary class="rl"><span class="ico">▸</span><span class="lbl">${esc(lbl(rail.screens.label))}</span><span class="pill">${scrRows.length}</span></summary>
 ${screens.map((r) => "  " + r).join("\n")}
     </details>
   </div>
-  <div class="rail-foot">${esc(rail.foot)}</div>
+` : ""}  <div class="rail-foot">${esc(rail.foot)}</div>
 </aside>
 <script>
 /* rail: mark the row for THIS page (the block is byte-identical on every page, so the active state is read from the URL) */
@@ -95,6 +100,8 @@ ${screens.map((r) => "  " + r).join("\n")}
     if (p === here) rows[i].classList.add("on");
   }
   if (/screen=/.test(location.hash || "")) { var sd = document.getElementById("rl-screens"); if (sd) sd.open = true; }
+  /* the portfolio block ships hidden: show it only when this browser has saved cards (read-only look at the Vault mirror); always shown on /watchlist, where it is the menu of that page */
+  try { var pfs = document.querySelector("#rail .rl-pf[hidden]"); if (pfs) { var st = JSON.parse(localStorage.getItem("sch_vault_v1") || "null"); if (here === "/watchlist" || (st && !st.demo && st.cards && st.cards.length)) pfs.hidden = false; } } catch (e) {}
   /* the phone chip row scrolls sideways: bring this page's chip into view (inside the row only, so nothing on the page moves) */
   var rl = document.getElementById("rail"), on = rl && rl.querySelector(".rl.on");
   if (on && rl.scrollWidth > rl.clientWidth && getComputedStyle(rl).display === "flex") { var pv = on.previousElementSibling && on.previousElementSibling.offsetWidth ? on.previousElementSibling : on, x = pv.offsetLeft - rl.offsetLeft - 16; if (on.offsetLeft - rl.offsetLeft + on.offsetWidth > rl.clientWidth - 16 && x > 0) rl.scrollLeft = x; }
@@ -109,6 +116,6 @@ for (const f of fs.readdirSync(REPO).filter((x) => x.endsWith(".html"))) {
   const out = html.replace(/<!-- RAIL:START -->[\s\S]*?<!-- RAIL:END -->/, block);
   if (!DRY && out !== html) fs.writeFileSync(path.join(REPO, f), out);
   n++;
-  console.log(`${f}: rail ${DRY ? "would be " : ""}${out === html ? "unchanged" : "rewritten"} (${rail.nav.length} nav · ${cats.length} guide groups · ${rail.screens.rows.length} screens)`);
+  console.log(`${f}: rail ${DRY ? "would be " : ""}${out === html ? "unchanged" : "rewritten"} (${rail.nav.length} nav · ${cats.length} guide groups · ${scrRows.length} screens)`);
 }
 if (!n) console.log("no page carries <!-- RAIL:START --> … <!-- RAIL:END --> yet — add the markers to index.html first");

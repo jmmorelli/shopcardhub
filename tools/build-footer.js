@@ -70,7 +70,6 @@ const DIR = [
   ['Tools', [
     ['/best-hobby-boxes-2026', 'Best hobby boxes 2026'],
     ['/watchlist', 'Watchlist'],
-    ['/deals', 'Deals'],
     ['/auctions', 'Auction desk'],
     ['/release-calendar', 'Release calendar'],
     ['/psa-grading-guide', 'PSA grading guide'],

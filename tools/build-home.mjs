@@ -133,9 +133,11 @@ if (INIT_V2 || !/<!-- HOME:idxbox:START -->/.test(html)) {
 // js v=10 Nov 27 2026: Build Loop Q-069, nicknames (data/search-aliases.json), guide pages and priced-first in the search box
 // js v=11 Nov 27 2026: Build Loop Q-070, unpriced cards are not listed in the search box
 // js v=12 Nov 27 2026: Build Loop Q-071, a miss shows the closest priced cards, the nearest set, then eBay last
-html = html.replace(/\/js\/home-v2\.js\?v=\d+/, "/js/home-v2.js?v=12");
+// js v=13 Dec 30 2026: hobby-first home (56d90cf); the pin was left at 12 that day, so the next bake would have rolled the page back
+html = html.replace(/\/js\/home-v2\.js\?v=\d+/, "/js/home-v2.js?v=13");
 // css v=12 Dec 18 2026: Build Loop Q-217, release names wrap to two lines (Site Sweep U-F36); every bake, so --releases-only carries it
-html = html.replace(/\/css\/home-v2\.css\?v=\d+/, "/css/home-v2.css?v=12");
+// css v=14 Dec 30 2026: screen-1 hold capped at 856px for tall monitors (v=13 was the hold itself, 56d90cf)
+html = html.replace(/\/css\/home-v2\.css\?v=\d+/, "/css/home-v2.css?v=14");
 if (!/\/js\/home-you\.js/.test(html)) html = html.replace(/(<script src="\/js\/scroll-flow\.js[^"]*" defer><\/script>)/, '$1\n<script src="/js/home-you.js?v=2" defer></script>');
 // B75 (Night Crew Oct 16, phone teardown): the Chart/markets, Upcoming releases and tape panels were removed from /.
 // Those keys are optional now: a missing block is skipped (logged), every other block still fails the bake when missing.

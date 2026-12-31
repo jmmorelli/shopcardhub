@@ -1,5 +1,5 @@
 {
-  "_comment": "TERMINAL RAIL (Terminal step 2, Sep 11 2026). Source of truth for the left rail on / — sections, order, labels. Guides groups are pulled from data/nav.json categories by label (guideCategories). Rendered by tools/build-rail.mjs into <!-- RAIL:START --> … <!-- RAIL:END -->. Every href must be a site path that exists in nav.json (or / /watchlist /indices /auctions); hash fragments allowed. Portfolios rows render client-side from the Vault mirror (read-only); screens switch the Screens panel via /#screen=<id>.",
+  "_comment": "TERMINAL RAIL (Terminal step 2, Sep 11 2026). Source of truth for the left rail on / — sections, order, labels. Guides groups are pulled from data/nav.json categories by label (guideCategories). Rendered by tools/build-rail.mjs into <!-- RAIL:START --> … <!-- RAIL:END -->. Every href must be a site path that exists in nav.json (or / /watchlist /indices /auctions); hash fragments allowed. Portfolios rows render client-side from the Vault mirror (read-only); screens switch the Screens panel via /#screen=<id>. Dec 30 2026 (CoS, hobby-first ruling cut list E, Mo in chat \"do what you want to do\"): the Saved screens section is gone from the rail, and the portfolio section is in the page but hidden until this browser has saved cards (portfolios.onlyWhenSaved), so a first-time visitor sees sets and guides only.",
   "nav": [
     {
       "id": "home",
@@ -38,32 +38,8 @@
         "ico": "◇"
       }
     ],
-    "empty": "Look up a card ›"
+    "empty": "Look up a card ›",
+    "onlyWhenSaved": true
   },
-  "screens": {
-    "label": "Saved screens",
-    "rows": [
-      {
-        "id": "board",
-        "label": "Full board"
-      },
-      {
-        "id": "under100",
-        "label": "Autos under $100"
-      },
-      {
-        "id": "drying",
-        "label": "Supply drying up"
-      },
-      {
-        "id": "z2",
-        "label": "Unusual swings"
-      },
-      {
-        "id": "fat",
-        "label": "Extreme movers"
-      }
-    ]
-  },
-  "foot": "Free · no account · your portfolio stays on your device"
+  "foot": "Free · no account"
 }
