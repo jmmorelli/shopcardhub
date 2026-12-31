@@ -11,7 +11,7 @@ import fs from "node:fs";
 import { compactNav, isTemplateCardPage } from "../lib/nav-compact.mjs";   // Q-098
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { sitemapText } from "../lib/sitemap-files.mjs"; // IX-1: the sitemap is sitemap.xml + sitemap-cards.xml
+import { sitemapText, CARDS_IN_SEARCH, isTemplateCardLoc } from "../lib/sitemap-files.mjs"; // IX-1: the sitemap is sitemap.xml + sitemap-cards.xml
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const JSON_OUT = process.argv.includes("--json");
@@ -221,6 +221,16 @@ try {
   for (const u of xml.matchAll(/<url>[\s\S]*?<\/url>/g)) {
     const loc = (u[0].match(/<loc>\s*([^<\s]+)/) || [])[1] || "?";
     if (!/<lastmod>\s*\d{4}-\d{2}-\d{2}/.test(u[0])) add("WARN", "sitemap-lastmod", "sitemap.xml", `${loc} has no dated <lastmod> — run tools/sitemap-lastmod.mjs`);
+  }
+  // Dec 30 2026 (hobby-first ruling, cut list E; tools/lib/sitemap-files.mjs CARDS_IN_SEARCH): while the card pages are out
+  // of search, no /card- URL may sit in a sitemap file and every generated card page (the template's <main class="cdp">
+  // pages) must carry noindex. Hand-built card pages are not this rule's.
+  if (!CARDS_IN_SEARCH) {
+    for (const loc of locs) if (isTemplateCardLoc(REPO, loc)) add("FAIL", "card-in-sitemap", "sitemap-cards.xml", `${loc} is listed but card pages are out of search`);
+    for (const f of fs.readdirSync(REPO).filter((x) => /^card-.*\.html$/.test(x))) {
+      const t = read(f);
+      if (/<main class="cdp" id="cdp" aria-live="polite" data-card-id=/.test(t) && !NOINDEX_RE.test(t.split(/<body[\s>]/i)[0])) add("FAIL", "card-indexable", f, `generated card page without noindex while card pages are out of search`);
+    }
   }
   for (const f of pages) {
     const slug = f.replace(/\.html$/, "");

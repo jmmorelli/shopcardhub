@@ -58,7 +58,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sitemapText } from './lib/sitemap-files.mjs'; // IX-1: sitemap.xml + sitemap-cards.xml
+import { sitemapText, linkablePaths } from './lib/sitemap-files.mjs'; // IX-1: sitemap.xml + sitemap-cards.xml
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.shopcardhub.com';
@@ -368,6 +368,7 @@ ${tr}
 }
 // ---------- a named list of Pokémon, one priced card each (optional pages[slug].searched, P11 Nov 24) ----------
 const SITEMAP = sitemapText(ROOT);
+const LINKABLE = linkablePaths(ROOT);   // Dec 30 2026: sitemap URLs plus the static card pages (out of search, still linked)
 const slugify = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ROW_CAP = 60; // the sold source caps its table at 60 rows: a count at the cap prints as "60+"
 function searchedAnswer(slug, p) {
@@ -398,7 +399,7 @@ function searchedAnswer(slug, p) {
     const ebay = m[1].replace(/&amp;/g, '&').replace(/customid=[^&"]*/, 'customid=' + slug);
     const setName = r.x.set.replace(/^Pokémon TCG /, '').replace(/ \(set \+ 25th-anniversary promos\)$/, '');
     const cslug = `card-${slugify(b.name)}-${slugify(b.num)}-${slugify(setName)}`;
-    const card = fs.existsSync(path.join(ROOT, cslug + '.html')) && SITEMAP.includes(`${SITE}/${cslug}<`) ? '/' + cslug : null;
+    const card = fs.existsSync(path.join(ROOT, cslug + '.html')) && LINKABLE.has('/' + cslug) ? '/' + cslug : null;
     const n = b.wn ?? b.n30;
     return { pk, r, b, ebay, card, setName, n: n >= ROW_CAP ? `${ROW_CAP}+` : String(n), label: `${setName} ${b.name} #${b.num}` };
   });

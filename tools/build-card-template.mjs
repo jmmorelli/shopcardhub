@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { sitemapText } from "./lib/sitemap-files.mjs"; // IX-1: sitemap.xml + sitemap-cards.xml
+import { sitemapText, CARDS_IN_SEARCH } from "./lib/sitemap-files.mjs"; // IX-1: sitemap.xml + sitemap-cards.xml
 import { ebaySearchUrl, SACAT_TCG } from "./lib/epn.mjs";
 import { rawNot, RAW_EXTRA } from "./lib/card-files.mjs";
 import { cardLocalNav, stubRawLink, cardCrumbHtml } from "./lib/local-nav.mjs";   // run 9: the sticky local nav on static card pages; run 11: the crumb
@@ -316,8 +316,8 @@ for (const tk of STATIC_TICKERS) {
     // it or keeps it; this build names it instead of flipping a URL that is in the GSC test.
     const kept = KEEP_ROBOTS ? robotsOnDisk(path.join(ROOT, `card-${slug}.html`)) : null;
     if (KEEP_ROBOTS && !kept) continue;   // --keep-robots: no page on disk (or no robots tag) → no new page tonight
-    const listed = !passes && SITEMAP.has(`/card-${slug}`), indexable = kept ? kept === "index,follow" : passes || listed;
-    if (listed && !kept) console.warn(`gate: /card-${slug} (${c.id}) is under the gate but listed in sitemap.xml: kept index,follow; sitemap owner to decide`);
+    const listed = !passes && SITEMAP.has(`/card-${slug}`), indexable = CARDS_IN_SEARCH && (kept ? kept === "index,follow" : passes || listed);   // Dec 30 2026: card pages out of search (lib/sitemap-files.mjs)
+    if (CARDS_IN_SEARCH && listed && !kept) console.warn(`gate: /card-${slug} (${c.id}) is under the gate but listed in sitemap.xml: kept index,follow; sitemap owner to decide`);
     const file = path.join(ROOT, `card-${slug}.html`), had = ours(file);
     if (had === false) { console.warn(`skip ${c.id}: card-${slug}.html is a hand-built page`); continue; }
     if (!indexable && !had) continue;
@@ -355,7 +355,7 @@ for (const tk of STATIC_TICKERS) {
 const byTk = new Map();
 for (const j of JOBS) { if (!byTk.has(j.tk)) byTk.set(j.tk, []); byTk.get(j.tk).push(j); }
 for (const j of JOBS) {
-  const sibs = byTk.get(j.tk).filter((x) => x !== j && SITEMAP.has(`/card-${x.slug}`)).sort((a, b) => (a.c.rank - b.c.rank) || String(a.slug).localeCompare(b.slug)).slice(0, 6);
+  const sibs = byTk.get(j.tk).filter((x) => x !== j && (!CARDS_IN_SEARCH || SITEMAP.has(`/card-${x.slug}`))).sort((a, b) => (a.c.rank - b.c.rank) || String(a.slug).localeCompare(b.slug)).slice(0, 6);
   const tracked = j.d.kind === "tracked", ixName = String(j.d.name || j.d.ticker);
   const head = tracked ? "More tracked cards" : `More from the ${esc(ixName)}`;
   const back = tracked ? `<a class="ix" href="/indices">All set indices →</a>` : `<a class="ix" href="${esc(j.d.page)}">All cards in the ${esc(ixName)} →</a>`;

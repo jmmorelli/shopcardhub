@@ -23,7 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { CARDS_FILE, isCardLoc } from "./lib/sitemap-files.mjs";
+import { CARDS_FILE, isCardLoc, isTemplateCardLoc, CARDS_IN_SEARCH } from "./lib/sitemap-files.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -139,12 +139,20 @@ const files = { main: path.join(REPO, "sitemap.xml"), cards: path.join(REPO, CAR
 const text = { main: fs.readFileSync(files.main, "utf8"), cards: fs.existsSync(files.cards) ? fs.readFileSync(files.cards, "utf8") : `${HEAD}\n</urlset>\n` };
 const orig = { ...text };
 const locOf = (u) => (u.match(/<loc>\s*([^<\s]+)\s*<\/loc>/) || [])[1] || "";
+// Dec 30 2026 (hobby-first ruling, cut list E): while the card pages are out of search, no template card page stays in either
+// file, and a hand-built /card- page that is listed (the October market report) goes back to sitemap.xml. sitemap-cards.xml is kept as an empty urlset so the workflows' `git add sitemap-cards.xml` still has a file.
+let dropped = 0;
+if (!CARDS_IN_SEARCH) for (const key of ["main", "cards"]) {
+  for (const m of [...text[key].matchAll(/[ \t]*<url>[\s\S]*?<\/url>\n?/g)]) if (isTemplateCardLoc(REPO, locOf(m[0]))) { text[key] = text[key].replace(m[0], ""); dropped++; }
+}
+if (dropped) console.log(`card pages out of search: ${dropped} /card- url(s) dropped from the sitemap files`);
+const cardSide = (loc) => CARDS_IN_SEARCH && isCardLoc(loc);
 let moved = 0;
 for (const [from, to, want] of [["main", "cards", true], ["cards", "main", false]]) {
   const have = new Set([...text[to].matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => locOf(m[0])));
   for (const m of [...text[from].matchAll(/[ \t]*<url>[\s\S]*?<\/url>\n?/g)]) {
     const loc = locOf(m[0]);
-    if (!loc || isCardLoc(loc) !== want) continue;
+    if (!loc || cardSide(loc) !== want) continue;
     text[from] = text[from].replace(m[0], "");
     if (!have.has(loc)) { text[to] = text[to].replace(/<\/urlset>\s*$/, `${m[0].endsWith("\n") ? m[0] : m[0] + "\n"}</urlset>\n`); have.add(loc); }
     moved++;
@@ -177,7 +185,7 @@ for (const key of ["main", "cards"]) {
 }
 for (const l of report) console.log(l);
 console.log(`sitemap-lastmod: ${total} urls · ${changed} to update · ${same} already right · ${missing} without a file${moved ? ` · ${moved} split` : ""}${shallow ? " · SHALLOW CLONE" : ""}`);
-if (CHECK) process.exit(changed || moved ? 1 : 0);
+if (CHECK) process.exit(changed || moved || dropped ? 1 : 0);
 // a shallow clone would date every page to the one commit it has: keep the split, skip the dates
 const out = shallow ? { main: text.main, cards: text.cards } : { main: text.mainDated, cards: text.cardsDated };
 if (shallow && changed) console.log("refusing to write dates from a shallow clone (every date would be the checkout commit) - fetch full history first");
