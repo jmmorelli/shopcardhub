@@ -17384,6 +17384,326 @@
     },
     "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
    }
+  },
+  {
+   "day": "2026-12-31",
+   "generatedAt": "2027-01-01T16:59:06.482Z",
+   "sessions28": 939,
+   "keyEvents28": 27,
+   "blendedKeyEventRate28": 1.6,
+   "blendedKeyEventRate7": 0,
+   "sessions7": 123,
+   "keyEvents7": 0,
+   "organicKeyEventRate28": 11.43,
+   "organicKeyEventRate7": 0,
+   "organicSessions28": 35,
+   "directSessions28": 858,
+   "directAvgSessionDurationSec28": 5,
+   "returningUsers28": 8,
+   "returningShare28": 0.86,
+   "returningShare7": 1.67,
+   "clicks7": 0,
+   "buystripClicks7": 0,
+   "buyboxClicks7": 0,
+   "trackCardFromPage7": 0,
+   "newsletterSignup7": 0,
+   "signupSubmit7": 0,
+   "signupView7": 2,
+   "searchHits7": 1,
+   "searchMisses7": 1,
+   "searchMissTerms28": [
+    {
+     "term": "Zorblax Prime 999",
+     "count": 2
+    },
+    {
+     "term": "3/3 ! 2026 Panini The National VIP Gold Shaquille O'Neal Auto Orlando Magic #SON",
+     "count": 1
+    },
+    {
+     "term": "Pikachu ex 234 Mega Dream TAG 8.5",
+     "count": 1
+    }
+   ],
+   "searchMissTermsNote": null,
+   "signupByBlock7": null,
+   "signupByBlockNote": "report skipped (GA4 rejected customEvent:variant / customEvent:location or the call failed): needs event-scoped custom dimensions variant and location registered in GA4 admin",
+   "returningByLanding7": [
+    {
+     "path": "/",
+     "sessions": 28,
+     "returningSessions": 2,
+     "keyEvents": 0
+    },
+    {
+     "path": "/card-mega-lucario-ex-188-mega-evolution",
+     "sessions": 2,
+     "returningSessions": 1,
+     "keyEvents": 0
+    }
+   ],
+   "returningByLandingNote": null,
+   "boxSort7": 0,
+   "boxFilter7": 0,
+   "boxProfile7": 0,
+   "keyEventsYesterday": 0,
+   "sessionsYesterday": 56,
+   "yesterdayProvisional": true,
+   "settledDay": {
+    "date": "20261230",
+    "keyEvents": 0,
+    "sessions": 55
+   },
+   "topCountry7": "Singapore",
+   "nonUSTopCountry7": {
+    "country": "Singapore",
+    "activeUsers": 46,
+    "sessions": 46,
+    "keyEvents": 0,
+    "averageSessionDuration": 0.20778926086956523
+   },
+   "bots": {
+    "rule": "avg session < 2s over >= 10 sessions, OR 0 key events + avg < 10s over >= 30 sessions; 7d, by country",
+    "suspects": [
+     {
+      "country": "Singapore",
+      "sessions": 46,
+      "keyEvents": 0,
+      "avgSessionSec": 0.208
+     },
+     {
+      "country": "China",
+      "sessions": 30,
+      "keyEvents": 0,
+      "avgSessionSec": 1.201
+     }
+    ],
+    "botSessions7": 76,
+    "botShare7": 61.29,
+    "cleanSessions7": 48,
+    "cleanKeyEvents7": 0,
+    "cleanKeyEventsPerSession7": 0,
+    "rawKeyEventsPerSession7": 0
+   },
+   "retentionSplit28": {
+    "surfaces": {
+     "views": 267,
+     "returningViews": 8,
+     "keyEvents": 1,
+     "landings": 256,
+     "returningLandings": 4,
+     "views7": 51,
+     "engagementSec7": 244,
+     "returningViewShare": 3,
+     "returningLandingShare": 1.56,
+     "engagementSecPerView7": 4.8,
+     "keyEventsPer100Views": 0.37
+    },
+    "guides": {
+     "views": 694,
+     "returningViews": 5,
+     "keyEvents": 26,
+     "landings": 685,
+     "returningLandings": 5,
+     "views7": 74,
+     "engagementSec7": 61,
+     "returningViewShare": 0.72,
+     "returningLandingShare": 0.73,
+     "engagementSecPerView7": 0.8,
+     "keyEventsPer100Views": 3.75
+    },
+    "rule": "surfaces = / · /indices · *-index · /watchlist · /bowman-bangers; guides = every other path; 28d unless noted"
+   },
+   "activeUsers7": 119,
+   "activeUsers28": 928,
+   "returningUsers7": 2,
+   "cardPageClicks7": 0,
+   "cardPageViews7": 13,
+   "cardPageClicksByEvent7": {},
+   "cardLanding7": {
+    "sessions": 29,
+    "keyEvents": 0,
+    "botSessions": 23,
+    "cleanSessions": 6,
+    "cleanKeyEvents": 0,
+    "cleanCountries": [
+     {
+      "country": "United States",
+      "sessions": 6,
+      "keyEvents": 0,
+      "avgSessionSec": 272.236
+     }
+    ],
+    "rule": "landingPage matches /card* (7d, landingCountry7 top 500); bot = country flagged by summary.bots (countries7)"
+   },
+   "cardViews7Clean": 6,
+   "cardViews7Bot": 23,
+   "cardViews7CleanExCN": 6,
+   "cardViews7CleanExCNRule": "cardViews7Clean minus pageCountry7 rows with country \"China\"",
+   "cardViews7Rule": "screenPageViews on pagePath matching /card* (7d, pageCountry7 top 500) minus countries flagged by summary.bots (countries7)",
+   "o66": {
+    "buystripByPage7": [],
+    "buystripByPage28": [
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 2
+     },
+     {
+      "page": "/topps-chrome-basketball-2026",
+      "n": 1
+     }
+    ],
+    "ebayClicksByLanding7": [],
+    "ebayClicksByLanding28": [
+     {
+      "page": "/mcdonalds-pokemon-cards-2026",
+      "n": 9
+     },
+     {
+      "page": "/kylian-mbappe-rookie-cards",
+      "n": 5
+     },
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 5
+     },
+     {
+      "page": "/pokemon-30th-celebration-binder-collection",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-booster-box-prices",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-winter-releases",
+      "n": 2
+     },
+     {
+      "page": "/nfl-rookie-cards-2026",
+      "n": 2
+     },
+     {
+      "page": "/topps-chrome-basketball-2026",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-base-set-index",
+      "n": 1
+     },
+     {
+      "page": "/topps-series-1-2026",
+      "n": 1
+     }
+    ],
+    "aiByLanding": {
+     "sessions28": 35,
+     "keyEvents28": 13,
+     "bySource28": [
+      {
+       "source": "chatgpt.com",
+       "sessions": 34
+      },
+      {
+       "source": "perplexity",
+       "sessions": 1
+      }
+     ],
+     "byLanding28": [
+      {
+       "page": "/mcdonalds-pokemon-cards-2026",
+       "sessions": 10,
+       "engagedSessions": 4,
+       "keyEvents": 9,
+       "sources": {
+        "chatgpt.com": 10
+       }
+      },
+      {
+       "page": "/pokemon-30th-celebration-binder-collection",
+       "sessions": 5,
+       "engagedSessions": 2,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 5
+       }
+      },
+      {
+       "page": "/mega-darkrai-ex-worth",
+       "sessions": 3,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 3
+       }
+      },
+      {
+       "page": "/moonbreon-worth",
+       "sessions": 3,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 3
+       }
+      },
+      {
+       "page": "/delta-reign-vs-pitch-black",
+       "sessions": 2,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "/pokemon-booster-box-prices",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 2,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "/pokemon-delta-reign-2026",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "(not set)",
+       "sessions": 1,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 1
+       }
+      },
+      {
+       "page": "/card-blastoise-shadowless-2-base-set",
+       "sessions": 1,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 1
+       }
+      },
+      {
+       "page": "/card-kingdra-1st-edition-8-neo-genesis",
+       "sessions": 1,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 1
+       }
+      }
+     ]
+    },
+    "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
+   }
   }
  ]
 }
