@@ -17704,6 +17704,362 @@
     },
     "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
    }
+  },
+  {
+   "day": "2027-01-01",
+   "generatedAt": "2027-01-02T15:55:22.449Z",
+   "sessions28": 969,
+   "keyEvents28": 31,
+   "blendedKeyEventRate28": 1.86,
+   "blendedKeyEventRate7": 1.37,
+   "sessions7": 219,
+   "keyEvents7": 4,
+   "organicKeyEventRate28": 13.16,
+   "organicKeyEventRate7": 16.67,
+   "organicSessions28": 38,
+   "directSessions28": 890,
+   "directAvgSessionDurationSec28": 4,
+   "returningUsers28": 7,
+   "returningShare28": 0.73,
+   "returningShare7": 0.93,
+   "clicks7": 4,
+   "buystripClicks7": 1,
+   "buyboxClicks7": 0,
+   "trackCardFromPage7": 0,
+   "newsletterSignup7": 0,
+   "signupSubmit7": 0,
+   "signupView7": 2,
+   "searchHits7": 1,
+   "searchMisses7": 1,
+   "searchMissTerms28": [
+    {
+     "term": "Zorblax Prime 999",
+     "count": 2
+    },
+    {
+     "term": "Pikachu ex 234 Mega Dream TAG 8.5",
+     "count": 1
+    }
+   ],
+   "searchMissTermsNote": null,
+   "signupByBlock7": null,
+   "signupByBlockNote": "report skipped (GA4 rejected customEvent:variant / customEvent:location or the call failed): needs event-scoped custom dimensions variant and location registered in GA4 admin",
+   "returningByLanding7": [
+    {
+     "path": "/",
+     "sessions": 40,
+     "returningSessions": 2,
+     "keyEvents": 0
+    },
+    {
+     "path": "/card-mega-lucario-ex-188-mega-evolution",
+     "sessions": 2,
+     "returningSessions": 1,
+     "keyEvents": 0
+    }
+   ],
+   "returningByLandingNote": null,
+   "boxSort7": 0,
+   "boxFilter7": 0,
+   "boxProfile7": 0,
+   "keyEventsYesterday": 4,
+   "sessionsYesterday": 96,
+   "yesterdayProvisional": true,
+   "settledDay": {
+    "date": "20261231",
+    "keyEvents": 0,
+    "sessions": 56
+   },
+   "topCountry7": "Singapore",
+   "nonUSTopCountry7": {
+    "country": "Singapore",
+    "activeUsers": 109,
+    "sessions": 109,
+    "keyEvents": 0,
+    "averageSessionDuration": 0.10246328440366972
+   },
+   "bots": {
+    "rule": "avg session < 2s over >= 10 sessions, OR 0 key events + avg < 10s over >= 30 sessions; 7d, by country",
+    "suspects": [
+     {
+      "country": "Singapore",
+      "sessions": 109,
+      "keyEvents": 0,
+      "avgSessionSec": 0.102
+     },
+     {
+      "country": "China",
+      "sessions": 34,
+      "keyEvents": 0,
+      "avgSessionSec": 1.135
+     }
+    ],
+    "botSessions7": 143,
+    "botShare7": 64.71,
+    "cleanSessions7": 78,
+    "cleanKeyEvents7": 4,
+    "cleanKeyEventsPerSession7": 5.13,
+    "rawKeyEventsPerSession7": 1.81
+   },
+   "retentionSplit28": {
+    "surfaces": {
+     "views": 266,
+     "returningViews": 8,
+     "keyEvents": 1,
+     "landings": 256,
+     "returningLandings": 4,
+     "views7": 69,
+     "engagementSec7": 276,
+     "returningViewShare": 3.01,
+     "returningLandingShare": 1.56,
+     "engagementSecPerView7": 4,
+     "keyEventsPer100Views": 0.38
+    },
+    "guides": {
+     "views": 723,
+     "returningViews": 4,
+     "keyEvents": 30,
+     "landings": 714,
+     "returningLandings": 4,
+     "views7": 154,
+     "engagementSec7": 109,
+     "returningViewShare": 0.55,
+     "returningLandingShare": 0.56,
+     "engagementSecPerView7": 0.7,
+     "keyEventsPer100Views": 4.15
+    },
+    "rule": "surfaces = / · /indices · *-index · /watchlist · /bowman-bangers; guides = every other path; 28d unless noted"
+   },
+   "activeUsers7": 213,
+   "activeUsers28": 956,
+   "returningUsers7": 2,
+   "cardPageClicks7": 0,
+   "cardPageViews7": 19,
+   "cardPageClicksByEvent7": {},
+   "cardLanding7": {
+    "sessions": 87,
+    "keyEvents": 0,
+    "botSessions": 78,
+    "cleanSessions": 9,
+    "cleanKeyEvents": 0,
+    "cleanCountries": [
+     {
+      "country": "United States",
+      "sessions": 6,
+      "keyEvents": 0,
+      "avgSessionSec": 272.236
+     },
+     {
+      "country": "Brazil",
+      "sessions": 1,
+      "keyEvents": 0,
+      "avgSessionSec": 0.631
+     },
+     {
+      "country": "Uzbekistan",
+      "sessions": 1,
+      "keyEvents": 0,
+      "avgSessionSec": 5.198
+     },
+     {
+      "country": "Italy",
+      "sessions": 1,
+      "keyEvents": 0,
+      "avgSessionSec": 4.493
+     }
+    ],
+    "rule": "landingPage matches /card* (7d, landingCountry7 top 500); bot = country flagged by summary.bots (countries7)"
+   },
+   "cardViews7Clean": 8,
+   "cardViews7Bot": 81,
+   "cardViews7CleanExCN": 8,
+   "cardViews7CleanExCNRule": "cardViews7Clean minus pageCountry7 rows with country \"China\"",
+   "cardViews7Rule": "screenPageViews on pagePath matching /card* (7d, pageCountry7 top 500) minus countries flagged by summary.bots (countries7)",
+   "o66": {
+    "buystripByPage7": [
+     {
+      "page": "/bowman-football",
+      "n": 1
+     }
+    ],
+    "buystripByPage28": [
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 2
+     },
+     {
+      "page": "/bowman-football",
+      "n": 1
+     },
+     {
+      "page": "/topps-chrome-basketball-2026",
+      "n": 1
+     }
+    ],
+    "ebayClicksByLanding7": [
+     {
+      "page": "/pokemon-winter-releases",
+      "n": 2
+     },
+     {
+      "page": "/bowman-football",
+      "n": 2
+     },
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 1
+     }
+    ],
+    "ebayClicksByLanding28": [
+     {
+      "page": "/mcdonalds-pokemon-cards-2026",
+      "n": 9
+     },
+     {
+      "page": "/best-hobby-boxes-2026",
+      "n": 6
+     },
+     {
+      "page": "/kylian-mbappe-rookie-cards",
+      "n": 5
+     },
+     {
+      "page": "/pokemon-winter-releases",
+      "n": 4
+     },
+     {
+      "page": "/pokemon-30th-celebration-binder-collection",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-booster-box-prices",
+      "n": 2
+     },
+     {
+      "page": "/bowman-football",
+      "n": 2
+     },
+     {
+      "page": "/nfl-rookie-cards-2026",
+      "n": 2
+     },
+     {
+      "page": "/topps-chrome-basketball-2026",
+      "n": 2
+     },
+     {
+      "page": "/pokemon-base-set-index",
+      "n": 1
+     }
+    ],
+    "aiByLanding": {
+     "sessions28": 30,
+     "keyEvents28": 13,
+     "bySource28": [
+      {
+       "source": "chatgpt.com",
+       "sessions": 29
+      },
+      {
+       "source": "perplexity",
+       "sessions": 1
+      }
+     ],
+     "byLanding28": [
+      {
+       "page": "/mcdonalds-pokemon-cards-2026",
+       "sessions": 10,
+       "engagedSessions": 4,
+       "keyEvents": 9,
+       "sources": {
+        "chatgpt.com": 10
+       }
+      },
+      {
+       "page": "/mega-darkrai-ex-worth",
+       "sessions": 3,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 3
+       }
+      },
+      {
+       "page": "/moonbreon-worth",
+       "sessions": 3,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 3
+       }
+      },
+      {
+       "page": "/delta-reign-vs-pitch-black",
+       "sessions": 2,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "/pokemon-booster-box-prices",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 2,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "/pokemon-delta-reign-2026",
+       "sessions": 2,
+       "engagedSessions": 1,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 2
+       }
+      },
+      {
+       "page": "(not set)",
+       "sessions": 1,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 1
+       }
+      },
+      {
+       "page": "/card-blastoise-shadowless-2-base-set",
+       "sessions": 1,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 1
+       }
+      },
+      {
+       "page": "/card-kingdra-1st-edition-8-neo-genesis",
+       "sessions": 1,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 1
+       }
+      },
+      {
+       "page": "/card-m-rayquaza-ex-76-celebrations",
+       "sessions": 1,
+       "engagedSessions": 0,
+       "keyEvents": 0,
+       "sources": {
+        "chatgpt.com": 1
+       }
+      }
+     ]
+    },
+    "rule": "outbound = OUTBOUND_EVENTS; by landing = the page the session started on; AI = sessionSource matching AI_SOURCE_RE (28d); raw counts, no bot filter (apply summary.bots when reading)"
+   }
   }
  ]
 }
